@@ -57,3 +57,6 @@ Nach jeder erfolgreichen Anwendung eines Limit Breaks wird `Battle.LimitBreakPer
 
 ## Rage
 Die Section `[Rage]` enthält `RageBar=0` und `RageCountDown=0`. Beide Felder stammen aus einem früheren Entwicklungsentwurf und bleiben unverändert im Template vorgesehen. Das Wutsystem wurde bislang nicht implementiert oder verbindlich konzipiert. Bedeutung der einzelnen Werte, Berechnungen und Mechaniken bleiben offen. Keine Implementierung im ersten Kampfprototyp.
+
+## Descriptions
+`[Descriptions]` enthält die individuellen Charakterbeschreibungen. Der Schlüssel `Char` speichert die vom Spieler über `!cdesc <Beschreibung>` festgelegte Beschreibung. `!rdesc <Spielername>` liest die Beschreibung des angegebenen Spielers aus und zeigt sie an. Beim Kampfbeitritt wird die Charakterbeschreibung ebenfalls automatisch ausgegeben. Begleitende Systemmeldungen stammen gemäß Architekturregel aus `translation.dat`; der individuell verfasste Inhalt stammt aus der Charakterdatei. Die konkrete Formatierung bleibt offen. Der Schlüssel `Rage` und seine genaue spätere Verwendung sind noch abzustimmen; das Wutsystem ist bisher ein offener Entwurf.
