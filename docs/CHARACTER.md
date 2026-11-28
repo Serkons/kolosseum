@@ -198,3 +198,6 @@ Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhäl
 
 ### PotionEffect und Allied-Notes-Sperre
 `PotionEffect=none` speichert den aktuell aktiven Trankeffekt. `alliednotes.lock=false` ist eine gezielte Sicherheitssperre: Während einer laufenden Auktion verhindert sie den Umtausch von Allied Notes im Shop. Sie ist kein eigentlicher Kampfeffekt. Aktivierung, Freigabe und technische Details werden später bei der Entwicklung des Auktionshauses und Shops abgestimmt. Die Besprechung der Section Status ist damit vorerst abgeschlossen; offene Detailmechaniken bleiben offen. Keine Template- oder Codeänderung.
+
+## Weapons
+`[Weapons]` verwaltet die individuell erworbenen Waffen eines Charakters. `Equipped` enthält den Namen der aktuell ausgerüsteten Waffe. Jede erworbene Waffe besitzt einen eigenen Schlüssel, dessen numerischer Wert die individuelle Waffenstufe angibt. Standard bei Charaktererstellung: `Equipped=Fists` und `Fists=1`. Allgemeine Waffendefinitionen sind separat in `dbs/weapons.db` vorgesehen. Schadensberechnungen, Verbesserungsmechanik und Kosten bleiben offen. Die Section Weapons ist besprochen. Keine Template- oder Codeänderung.
