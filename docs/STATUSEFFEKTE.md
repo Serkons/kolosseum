@@ -1,0 +1,41 @@
+# Statuseffekte
+
+Stand: 28.11.2026. Spätere Erweiterung, nicht Teil des ersten Kampfprototyps. Konkrete Formeln und nicht ausdrücklich genannte Dauern bleiben offen.
+
+## Negative Effekte
+- Poison / HeavyPoison: Anteil der HP pro Zug abziehen; bis zu zwei Stapel, zweite Stufe verursacht schwereren Schaden. Timer in Kampfrunden.
+- Blind / Stun: einen Zug aussetzen.
+- Stagger: einen Zug aussetzen; bestimmte Monster und Bosse können nach Erreichen einer Schadensschwelle taumeln.
+- Virus: Boosts und Ignitions für einige Runden gesperrt.
+- Charm: Angreifer kontrolliert das Opfer für einige Runden; Selbstangriffe und Angriffe auf Verbündete möglich.
+- Amnesia: keine Techniken oder Skills.
+- Paralysis: für einige Runden bewegungs- und handlungsunfähig.
+- Bored: mehrere Züge wegen Langeweile aussetzen.
+- Drunk: mehrere Runden kampfunfähig.
+- Zombie: Schwäche gegen Feuer und Licht, heilende Wirkungen verursachen Schaden, zusätzlich HP-Regeneration.
+- Slow: erhebliche temporäre Geschwindigkeitsreduktion.
+- Confuse: zufällige Angriffe für einige Runden, auch Selbstverletzung möglich.
+- Curse: TP auf 0 setzen und normale TP-Regeneration für einige Runden sperren.
+- Sleep: einige Züge aussetzen; ein erlittenener Treffer beendet den Effekt.
+- StrengthDown, DefenseDown, IntDown: jeweiliges Attribut für einige Runden um drei Viertel reduzieren (Lesart der Formulierung, noch zu bestätigen). Gespeicherte Attribute und !stats-Anzeige unverändert; Effekt erst bei Bedarf in battleformulas.als berechnen.
+- Elementar Dmg: Feuer-, Eis-, Blitz-, Wasser-, Erd- und Windzauber verursachen bei ausreichend hohem Spielerlevel in der nächsten Runde zusätzliche 5 % der maximalen HP des Opfers.
+- Bereits bestätigt: Frozen verhindert Aktionen; Shock, Burning und Drowning verursachen Schaden pro Runde. Verhältnis zum späteren Elementarschadenssystem noch offen.
+
+## Positive Effekte
+- Reflect: einen magischen Angriff auf den Anwender zurückwerfen.
+- Protect: gewöhnlichen Nahkampfschaden erheblich reduzieren.
+- Shell: magischen Schaden erheblich reduzieren.
+- En-Spell: Standardangriffe elementar verstärken, kann Elementarschaden auslösen und Angriffskraft gegen elementarschwache Monster erhöhen.
+- Auto Revive: nach dem Fallen mit der Hälfte der maximalen HP wiederbeleben.
+- Ethereal: für einige Runden Immunität gegen die meisten körperlichen Angriffe.
+- Invincible: vollständige Immunität gegen Angriffe.
+- Regenerating: bereits bestätigte HP-Regeneration pro Runde, begrenzt auf maximale HP.
+
+## Solo-Schutz
+Bei allein kämpfenden Spielern wird die Dauer von Statuseffekten stark reduziert, um dauerhaftes Sperren von Spieler oder Ziel zu vermeiden. Genaue Dauer und betroffene Effekte noch festlegen.
+
+## Geist des Helden
+Automatischer Buff bei ausreichendem Abstand des Spielerlevels unter der aktuellen Kampfserie. Erhöht Attribute, möglicherweise HP, und beeinflusst die Orb-Belohnung am Kampfende. Schwellen und Formeln offen.
+
+## Template-Bereinigung
+`weight` stammt aus früherem Code und wird entfernt; kein Gewichtssystem vorgesehen. Zuordnung weiterer Schlüssel, Timer und doppelte Zustände noch abzustimmen. Stagger ist als Mechanik vorgesehen, aber ein konkreter Template-Schlüssel wurde noch nicht festgelegt.
