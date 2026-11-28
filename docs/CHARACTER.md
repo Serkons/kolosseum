@@ -78,3 +78,8 @@ Beide Werte beginnen bei 0 und erfassen statistisch die insgesamt vom jeweiligen
 
 ## Stuff – DoubleDollars
 `DoubleDollars=100` ist eine spezielle virtuelle Spielwährung für Wetten auf automatische KI-gegen-KI-Kämpfe. Spieler können durch erfolgreiche Wetten Double Dollars gewinnen und diese später im Shop gegen Allied Notes eintauschen. Die damit erwerbbaren besonderen Gegenstände, Umtauschkurse und Wettregeln sind noch festzulegen. Kein Bestandteil des ersten Kampfprototyps.
+
+## Stuff – CapacityPoints und EnhancementPoints
+`CapacityPoints=0` und `EnhancementPoints=0` bilden ein späteres Fortschrittssystem, insbesondere für den Endgame-Bereich. Capacity Points werden nach gewonnenen Monster- und Bosskämpfen erworben, insbesondere bei höherstufigen Gegnern, Torment-Stufen und Spezialkämpfen. Der Achievement-Bonus beträgt Anzahl freigeschalteter Achievements × 2. Die genaue Einbindung des Bonus in die Belohnungsformel bleibt offen.
+
+Beim Erreichen des Maximums einer Capacity-Points-Stufe erfolgt automatisch die Umwandlung in genau einen Enhancement Point; die Capacity-Points-Leiste beginnt erneut. Grenzwerte, Behandlung überschüssiger Punkte und Grundbelohnungen bleiben offen. Enhancement Points werden im besonderen Enhancement Point Shop für dauerhafte Charakterverbesserungen und exklusive Skills ausgegeben. Genannte Beispiele: `Overwhelm` (+2 % Gesamtschaden pro Level), `DragonHunter` (Wirkung offen), `AccessorySlot2` (zweiter Accessoire-Slot). Preise und weitere Mechaniken bleiben offen. `EnhancementPointsSpent=0` ist im Template vorgesehen; seine genaue Funktion ist noch zu bestätigen. Diese Systeme gehören nicht zum ersten Kampfprototyp.
