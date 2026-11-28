@@ -392,3 +392,13 @@ Ignition1(Lv.3) Ignition2(Lv.10) Ignition3(Lv.1)
 ```
 
 Die Beispielnamen und Stufen sind fiktiv. Die Aktivierung und Wirkungsmechanik werden später beim Ignition-System ausgearbeitet. Die Meldung bei leerer Liste bleibt offen. Keine Template- oder Scriptänderung.
+
+### Limit-Break-Übersicht: !limitbreaks
+Der verbindliche Befehl `!limitbreaks` erfordert Zugriffslevel 3 und gibt die Übersicht entsprechend dem Eingabeort im Hauptkanal oder privat aus. Ausschließlich erworbene Limit Breaks aus `[LimitBreaks]` werden kompakt nebeneinander mit ihrem Namen angezeigt. Stufen und benötigte Limit-Break-Energie werden nicht in der Liste angezeigt. Detailinformationen sind über `!view-info limitbreak <name>` abrufbar.
+
+```text
+Deine Limit Breaks sind:
+LimitBreak1 LimitBreak2 LimitBreak3
+```
+
+Die Beispielnamen sind Platzhalter. Die Meldung bei leerer Liste sowie die konkrete Aktivierungs- und Wirkungsmechanik bleiben offen. Keine Template- oder Scriptänderung.
