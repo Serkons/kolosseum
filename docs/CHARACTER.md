@@ -65,3 +65,10 @@ Die Section `[Rage]` enthält `RageBar=0` und `RageCountDown=0`. Beide Felder st
 - `RedOrbs` (Startwert 0): virtuelle Währung für bestimmte Gegenstände, Charakterattribute und weitere spätere Angebote. Normale Monsterkämpfe gewähren Red Orbs; die genaue Menge bleibt offen.
 - `BlackOrbs` (Startwert 1): spezielle virtuelle Währung für Waffen, Ignitions und weitere exklusive Gegenstände oder Bereiche. Bei einem gewonnenen Bosskampf erhält ein Spieler genau eine Black Orb, niemals mehrere als reguläre Bosskampfbelohnung.
 - Preise, Red-Orb-Belohnungen bei Bosskämpfen und weitere Bezugsquellen sind noch nicht festgelegt. Keine Implementierung der Wirtschaft im ersten Kampfprototyp.
+
+## Stuff – ShopLevel und erweiterte Währungsregeln
+`ShopLevel=1.0` ist die kaufbasierte Charakterstufe. Jeder Kauf außer einer neuen Waffe oder einem Item erhöht sie. Sie beeinflusst die Preise aller Angebote außer neuen Waffen und Items. Steigerungsbeträge, Preisformeln und die genaue Einordnung von Sonderangeboten bleiben offen.
+
+Red Orbs erhält man durch besiegte Gegner, Kampfteilnahme und rote Truhen; sie dienen den meisten Anschaffungen. Black Orbs werden für Waffen, Schilde, Stile und Ignitions benötigt; genau eine pro erfolgreichem überlebtem Bosskampf, außerdem zufällige Funde in Goldtruhen. Siegel für Portalgegenstände stammen aus Truhen oder zufälliger Gegnerbeute. `alliednotes` dienen Edelsteinen und Alchemieartikeln und stammen von besonderen Gegnern in Portalgegenständen. Trankeffekte benötigen bestimmte Monsterbeute. `LoginPoints` werden bei Anmeldung an einem neuen Tag gesammelt und dienen NPC-Trust-Gegenständen, die einem allein kämpfenden Spieler einen NPC-Gefährten beschwören.
+
+Der Shop ist während eines laufenden Kampfes für alle Spieler gesperrt, auch für unbeteiligte. Technikangebote werden anhand der aktuell ausgerüsteten Waffe gefiltert; für eine andere Waffe muss diese zuerst ausgerüstet werden. Alle genannten Systeme bleiben außerhalb des ersten Kampfprototyps. Preise, genaue Belohnungsmengen und Datenformate sind offen.
