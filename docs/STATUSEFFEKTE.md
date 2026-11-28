@@ -60,3 +60,6 @@ Die acht Statusschlüssel `resist-fire`, `resist-lightning`, `resist-ice`, `resi
 
 ### Resistenz-Timer
 Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhält einen eigenen Timer mit Startwert 0 und einheitlicher Kleinschreibung: `resist-fire.timer`, `resist-lightning.timer`, `resist-ice.timer`, `resist-earth.timer`, `resist-wind.timer`, `resist-water.timer`, `resist-light.timer`, `resist-dark.timer`. Die Timer ermöglichen unabhängiges Abklingen. Die Entscheidung bleibt bei der späteren Implementierung revidierbar. Das eigentliche Template wurde noch nicht geändert.
+
+### Orbbonus
+`orbbonus=no` ist der Standardwert. Der Orb-Bonus wird als Statuseffekt erst durch die Anwendung des Skills `!gamble` vergeben. Die genaue Skill-Mechanik, Bonushöhe und Wirkungsdauer werden später festgelegt. Keine Template- oder Codeänderung.
