@@ -177,3 +177,6 @@ Die ausführlich beschriebenen negativen und positiven Effekte, Solo-Schutz und 
 
 ### Silence und weitere bestätigte Statusfelder
 `silence` verhindert ausschließlich die Ausführung magischer Techniken; das magische Attribut der ausgewählten Technik entscheidet. Nichtmagische Techniken bleiben möglich. `amnesia` verhindert hingegen die Anwendung von Techniken und Skills grundsätzlich. `earthquake` verursacht Erdschaden pro Kampfrunde, `tornado` Windschaden pro Kampfrunde. `charmer` speichert den Namen des Angreifers, der das Opfer kontrolliert. Schadenswerte, Dauer und weitere Ausführungsdetails bleiben offen.
+
+### Weitere Statusfelder und Bereinigung
+`stop` verhindert vorübergehend sämtliche Aktionen. `boosted` ist ein Kontrollwert zur Sicherheitsprüfung im Ignition-System, ob der Charakter bereits geboostet ist bzw. die Ignition aktiv hat. Die genaue zweite Sicherheitsprüfung bleibt abzustimmen. `TPRegenerating` regeneriert Technikpunkte pro Kampfrunde. `MPRegenerating`, `KiRegenerating` und `freezing` werden als Überbleibsel bei der späteren Template-Erstellung entfernt; `Frozen` bleibt bestehen. Konkrete Wirkungsdauer und Regenerationsmenge bleiben offen. Das Template selbst wurde noch nicht geändert.
