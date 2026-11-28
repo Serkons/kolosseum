@@ -39,3 +39,6 @@ Die mathematischen Schadensformeln und Multiplikatoren sind noch offen. Die Form
 
 ## Zugreihenfolge bei Gleichstand
 Bei identischen Spd-Werten entscheidet das System zufällig und mit gleicher Wahrscheinlichkeit, welcher Teilnehmer zuerst handelt (im 1-gegen-1-Prototyp). Bei unterschiedlichen Werten handelt der schnellere Teilnehmer zuerst. Die Reihenfolge wird beim Kampfbeginn ermittelt und bleibt unter normalen Bedingungen über alle Runden erhalten. Bei Gleichstand wird nur initial gewürfelt. Die Behandlung tatsächlicher Geschwindigkeitsänderungen bleibt offen.
+
+## Battle.Status
+Spieler verwenden hauptsächlich `alive` und `dead`. Monster besitzen zusätzlich einen inaktiven Zustand. Der genaue Schlüsselwert und die Bedeutung bzw. Übergänge des inaktiven Zustands sind noch zu klären. Battle.Status ist von der Section [Status] für Statuseffekte zu unterscheiden.
