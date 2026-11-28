@@ -25,3 +25,14 @@ BaseStats, Battle, Rage, Descriptions, Stuff, Info, Status, Weapons, Skills, Sty
 
 ## Offene Prüfungen vor Veröffentlichung des Templates
 Doppelter Schlüssel ChestsOpened; potenziell redundante Statuseffekte; vorgegebener Passwortwert muss vor öffentlicher Speicherung geklärt bzw. entfernt werden (hier bewusst nicht wiedergegeben); feste Beschreibungstexte und ihre Beziehung zur translation.dat. Keine eigenständige Änderung des Nutzer-Templates vorgenommen.
+
+## Verbindliche Attributfunktionen
+- `Hp`: Lebenspunkte. Bei null wird der Charakter als tot eingestuft; im ersten 1-gegen-1-Prototyp endet der Kampf.
+- `Tp`: Technikpunkte. Bei null können keine Techniken ausgeführt werden, der Kampf läuft jedoch weiter.
+- `Str`: Bestimmt die Stärke von Nahkampfangriffen.
+- `Def`: Verteidigung gegen Nahkampfangriffe; beteiligt sich auch an der Technikabwehr.
+- `Int`: Bestimmt Technikschaden und wird bei der Technikabwehr mit Def summiert.
+- `Spd`: Bestimmt die Zugreihenfolge; höhere Geschwindigkeit bedeutet einen früheren Zug.
+- `IgnitionGauge`: Späteres Booster- und Schubkraftsystem; im ersten Prototyp ohne aktive Mechanik.
+
+Die mathematischen Schadensformeln, Multiplikatoren und die Behandlung gleicher Geschwindigkeitswerte sind noch offen. Die Formeln werden in `battleformulas.als` implementiert.
