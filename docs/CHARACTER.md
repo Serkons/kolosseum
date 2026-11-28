@@ -411,3 +411,6 @@ Alle vier Währungsbefehle (`!orbs`, `!allied Notes`, `!doubleDollars`, `!KillCO
 
 ### Verbindliche Verwaltung der Charakterbeschreibung
 `!cdesc <Beschreibung>` legt die eigene Charakterbeschreibung fest oder überschreibt die bisherige Beschreibung vollständig. Änderungen sind nur außerhalb eines Kampfes zulässig. `!rdesc <nickname>` ruft die Beschreibung eines Spielercharakters ab, öffentlich oder privat mit Ausgabe entsprechend dem Eingabeort. Beide Befehle erfordern Zugriffslevel 3. Die maximale Beschreibungslänge beträgt 300 Zeichen. Die Beschreibung wird unter `[Descriptions]` im Schlüssel `Char` gespeichert und beim Beitritt zu einem Kampf automatisch ausgegeben. Benutzereingaben sind als unvertrauenswürdiger Text zu behandeln und dürfen nicht als MSL-Ausdrücke ausgewertet werden. Technische Validierung und IRC-Nachrichtenlängen bleiben bei der Implementierung zu berücksichtigen. Keine Template- oder Scriptänderung.
+
+## Charakterlöschung
+Ausschließlich BotAdmins mit Zugriffslevel 50 dürfen Spielercharaktere löschen. Eine selbstständige Charakterlöschung durch normale Spieler ist nicht vorgesehen. Der administrative Löschbefehl, Sicherheitsprüfungen, Bestätigung und mögliche Sicherung vor der Löschung bleiben für die nächste Besprechung offen. Keine Template- oder Scriptänderung.
