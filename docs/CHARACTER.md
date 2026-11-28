@@ -150,3 +150,6 @@ Die beiden Felder dienen der geschlechtsspezifischen dynamischen Textausgabe fü
 
 ## Info – ShowTutorial und WelcomeBoxReceived
 `ShowTutorial=true` aktiviert standardmäßig Tutorialmeldungen. `WelcomeBoxReceived=true` kennzeichnet die bereits bei Charaktererstellung zugeteilte Willkommensbox (`Item_Amount.WelcomeBox=1`); eine erneute Anforderung ist nicht vorgesehen. Die Box enthält später Anfangsausrüstung. Konkrete Inhalte und Implementierung bleiben offen. Die Section Info ist damit besprochen.
+
+## Status – Vergiftungsschlüssel
+`Poison=no`, `HeavyPoison=no` und `poison.timer=0` bleiben im Template vorgesehen. Die redundanten Schlüssel `Heavy-Poison` und `poison-heavy` sind Überbleibsel einer früheren Entwicklung und werden bei der späteren Erstellung bzw. Bereinigung des Templates entfernt. Die genaue Wirkung, Dauer und Timer-Verarbeitung der Vergiftungen sind noch abzustimmen. Das eigentliche Template wurde in diesem Schritt nicht verändert.
