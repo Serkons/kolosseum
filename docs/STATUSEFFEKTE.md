@@ -63,3 +63,6 @@ Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhäl
 
 ### Orbbonus
 `orbbonus=no` ist der Standardwert. Der Orb-Bonus wird als Statuseffekt erst durch die Anwendung des Skills `!gamble` vergeben. Die genaue Skill-Mechanik, Bonushöhe und Wirkungsdauer werden später festgelegt. Keine Template- oder Codeänderung.
+
+### PotionEffect und Allied-Notes-Sperre
+`PotionEffect=none` speichert den aktuell aktiven Trankeffekt. `alliednotes.lock=false` ist eine gezielte Sicherheitssperre: Während einer laufenden Auktion verhindert sie den Umtausch von Allied Notes im Shop. Sie ist kein eigentlicher Kampfeffekt. Aktivierung, Freigabe und technische Details werden später bei der Entwicklung des Auktionshauses und Shops abgestimmt. Die Besprechung der Section Status ist damit vorerst abgeschlossen; offene Detailmechaniken bleiben offen. Keine Template- oder Codeänderung.
