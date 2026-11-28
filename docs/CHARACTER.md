@@ -60,3 +60,8 @@ Die Section `[Rage]` enthält `RageBar=0` und `RageCountDown=0`. Beide Felder st
 
 ## Descriptions
 `[Descriptions]` enthält die individuellen Charakterbeschreibungen. Der Schlüssel `Char` speichert die vom Spieler über `!cdesc <Beschreibung>` festgelegte Beschreibung. `!rdesc <Spielername>` liest die Beschreibung des angegebenen Spielers aus und zeigt sie an. Beim Kampfbeitritt wird die Charakterbeschreibung ebenfalls automatisch ausgegeben. Begleitende Systemmeldungen stammen gemäß Architekturregel aus `translation.dat`; der individuell verfasste Inhalt stammt aus der Charakterdatei. Die konkrete Formatierung bleibt offen. Der Schlüssel `Rage` und seine genaue spätere Verwendung sind noch abzustimmen; das Wutsystem ist bisher ein offener Entwurf.
+
+## Stuff – Währungen
+- `RedOrbs` (Startwert 0): virtuelle Währung für bestimmte Gegenstände, Charakterattribute und weitere spätere Angebote. Normale Monsterkämpfe gewähren Red Orbs; die genaue Menge bleibt offen.
+- `BlackOrbs` (Startwert 1): spezielle virtuelle Währung für Waffen, Ignitions und weitere exklusive Gegenstände oder Bereiche. Bei einem gewonnenen Bosskampf erhält ein Spieler genau eine Black Orb, niemals mehrere als reguläre Bosskampfbelohnung.
+- Preise, Red-Orb-Belohnungen bei Bosskämpfen und weitere Bezugsquellen sind noch nicht festgelegt. Keine Implementierung der Wirtschaft im ersten Kampfprototyp.
