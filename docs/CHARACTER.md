@@ -45,3 +45,6 @@ Spieler verwenden hauptsächlich `alive` und `dead`. Monster besitzen zusätzlic
 
 ### Inaktive Monster
 Ein inaktives Monster kann bereits Bestandteil einer Kampfinstanz und angreifbar sein, erhält aber keine eigenen Züge und führt keine Aktionen aus. Ein Spielerangriff kann es aktivieren. Ab der nächsten Runde nimmt es regulär am Kampf teil und kann entsprechend seinen später definierten Fähigkeiten angreifen, Techniken und Gegenstände nutzen. Beispiel: eine zunächst regungslose Rüstungsstatue. Diese Mechanik ist für spätere Mehrmonsterkämpfe vorgesehen, nicht für den ersten Prototyp. Die genaue interne Statusbezeichnung und weitere Aktivierungsbedingungen bleiben offen.
+
+## Battle.LimitBreakPercent
+Prozentuale Aufladeanzeige für Limit Breaks. Limit Breaks sind stärkere Spezialangriffe als normale Angriffe und werden später im Ingame-Shop erworben. Jeder besitzt eine individuelle prozentuale Ladeanforderung. Der vorgesehene Befehl `!limitbreaks` zeigt erworbene Limit Breaks an (Schreibweise als vorläufige Interpretation). Nach jedem Kampf wird ein noch festzulegender Anteil aufgeladen. Ladehöhe, Abhängigkeiten, Obergrenze, Verbrauch bei Nutzung und Behandlung bei der Wiederherstellung der Battle-Werte bleiben offen. Keine Implementierung im ersten Kampfprototyp.
