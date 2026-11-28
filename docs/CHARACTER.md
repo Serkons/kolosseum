@@ -35,4 +35,7 @@ Doppelter Schlüssel ChestsOpened; potenziell redundante Statuseffekte; vorgegeb
 - `Spd`: Bestimmt die Zugreihenfolge; höhere Geschwindigkeit bedeutet einen früheren Zug.
 - `IgnitionGauge`: Späteres Booster- und Schubkraftsystem; im ersten Prototyp ohne aktive Mechanik.
 
-Die mathematischen Schadensformeln, Multiplikatoren und die Behandlung gleicher Geschwindigkeitswerte sind noch offen. Die Formeln werden in `battleformulas.als` implementiert.
+Die mathematischen Schadensformeln und Multiplikatoren sind noch offen. Die Formeln werden in `battleformulas.als` implementiert.
+
+## Zugreihenfolge bei Gleichstand
+Bei identischen Spd-Werten entscheidet das System zufällig und mit gleicher Wahrscheinlichkeit, welcher Teilnehmer zuerst handelt (im 1-gegen-1-Prototyp). Bei unterschiedlichen Werten handelt der schnellere Teilnehmer zuerst. Ob die Reihenfolge einmal pro Kampf oder erneut pro Runde ermittelt wird, bleibt noch offen.
