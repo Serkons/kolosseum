@@ -368,3 +368,14 @@ Die vollständige Übersicht `!skills` ohne Parameter wird ausschließlich priva
 
 ### Verbindlicher Zugverbrauch der Skillverwaltung
 Das Ablegen eines aktiven Skills mittels `!skills unequip <skillname>` ist auch im Kampf kostenlos und beendet den Kampfzug nicht. Erfolgreiches Ausrüsten mittels `!skills equip <skillname>` während des eigenen Kampfzuges verbraucht einen vollständigen Zug. Außerhalb eines Kampfes sind beide Aktionen ohne Zugverbrauch möglich. Ein Spieler kann somit innerhalb seines eigenen Zuges einen Skill ablegen und einen anderen ausrüsten; der vollständige Wechsel kostet einen Zug. Reine Listenabfragen sind keine Kampfaktionen. Die maximale Anzahl von fünf ausgerüsteten aktiven Skills bleibt bestehen. Ob Ablegen auch außerhalb des eigenen Zuges zulässig ist, bleibt offen. Keine Template- oder Scriptänderung.
+
+### Kampfstilübersicht und Verwaltung: !styles
+Verbindliche Befehlsstruktur: `!styles` listet die Kampfstile mit ihren individuellen Stufen kompakt nebeneinander auf und nennt den aktiven Kampfstil separat. `!styles equip <stylename>` wechselt den aktiven Kampfstil. `!view-info style <stylename>` liefert Detailinformationen. Es kann nur ein Kampfstil gleichzeitig aktiv sein. Beim Wechsel bleiben die individuellen Stufen und Erfahrungspunkte erhalten.
+
+```text
+Deine Kampfstile sind:
+Trickster(Lv.3) WeaponMaster(Lv.5) Guardian(Lv.2)
+Aktiver Kampfstil: WeaponMaster(Lv.5)
+```
+
+Die Beispielstufen sind fiktiv. Zugriffslevel, Eingabe- und Ausgabeort sowie die Zulässigkeit und der Zugverbrauch eines Stilwechsels im Kampf bleiben ausdrücklich abzustimmen. Individuelle Vor- und Nachteile und XP-Mechaniken werden später beim Kampfstilsystem besprochen. Keine Template- oder Scriptänderung.
