@@ -237,3 +237,6 @@ Der aktuelle IRC-Nickname wird als Charaktername übernommen. Vor dem Kopieren v
 
 ### Registrierungsbefehl
 Der verbindliche Registrierungsbefehl lautet `!neuer charakter` ohne zusätzliche Parameter. Der aktuelle IRC-Nickname dient als Charaktername. Die bereits festgelegte Namensprüfung ist vor der Charaktererstellung durchzuführen. Zuständiges Befehlsmodul ist `character.mrc`. Passwortvergabe, weitere Registrierungsschritte und Ausführungskontext (Kanal oder private Nachricht) bleiben offen. Keine Code- oder Templateänderung.
+
+### Automatische Passwortvergabe und Begrüßung
+Bei erfolgreicher Registrierung generiert der Bot automatisch ein zufälliges Kennwort. Dieses wird dem Spieler ausschließlich privat im Klartext mitgeteilt, zusammen mit einer freundlichen, atmosphärischen Willkommensnachricht. In der individuellen Charakterdatei wird ausschließlich ein Passwort-Hash gespeichert, niemals das Klartextkennwort. Empfohlen werden eine kryptografisch sichere Zufallsquelle und ein geeignetes Passwort-Hashverfahren mit individuellem Salt; die konkrete MSL-kompatible Umsetzung, Kennwortlänge und das Verfahren bleiben offen. Die Begrüßung und weitere benutzerseitige Meldungen werden über `translation.dat` verwaltet. Der genaue Begrüßungstext sowie der Anmeldestatus nach Registrierung bleiben offen. Keine Template- oder Codeänderung.
