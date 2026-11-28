@@ -8,6 +8,7 @@ Stand: 28.11.2026. Alle MRC- und ALS-Dateien liegen direkt im Hauptverzeichnis. 
 | `Characters/` | Spielerdateien und aktive Kampfgegner |
 | `dbs/` | Spieldatenbanken |
 | `documentation/` | Hilfsdokumentation |
+| `Dungeons/` | Vorlagen und Templates für Dungeons |
 | `help-files/` | Themenbezogene Ingame-Hilfedateien |
 | `lst/` | Für den Code benötigte Listendateien; dürfen im späteren Betrieb nicht fehlen |
 | `monsters/` | Normale Monster-Templates im `.char`-Format |
@@ -46,5 +47,8 @@ Das interne Datenformat ist noch offen.
 ## Angriffstexte
 `txts/` enthält externe Angriffstexte, die bei Aktionen wie `/me angriff monstername` abhängig von der Spielerwaffe bzw. dem Monster bei `/me attacks` gelesen werden. Beispiele: `angriff_faust.txt` (unbewaffnet), `angriff_axt.txt` (Axt; Endung analog zum Faust-Beispiel angenommen), `angriff_Zombie.txt` (Zombie). Die Auswahlmechanik ist noch offen.
 
+## Zentrale Dateien
+`translation.dat` und `system.dat.default` liegen ebenfalls direkt im Hauptverzeichnis neben den MRC- und ALS-Dateien.
+
 ## Offene Pfade
-Die Speicherorte von `translation.dat` und `system.dat.default` sind noch festzulegen. Ob die vorhandenen GitHub-Projektdokumente aus `docs/` nach `documentation/` verschoben werden oder getrennt bleiben, ist noch abzustimmen. Schreibweisen und Groß-/Kleinschreibung wurden aus der Vorgabe übernommen.
+ Ob die vorhandenen GitHub-Projektdokumente aus `docs/` nach `documentation/` verschoben werden oder getrennt bleiben, ist noch abzustimmen. Schreibweisen und Groß-/Kleinschreibung wurden aus der Vorgabe übernommen.
