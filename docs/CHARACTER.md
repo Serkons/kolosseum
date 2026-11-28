@@ -295,3 +295,6 @@ Der Befehl `!stats` zeigt das allgemeine Spielerprofil in mehreren übersichtlic
 
 ### Ausgabeort von !stats
 Sämtliche Charakterprofilinformationen werden ausschließlich als private Nachricht an den anfragenden Spieler ausgegeben, niemals im öffentlichen Hauptkanal. Ob der Befehl selbst auch im Hauptkanal eingegeben werden darf und ob fremde Charakterprofile abgefragt werden dürfen, bleibt offen. Keine Template- oder Scriptänderung.
+
+### Eigene und fremde Charakterprofile
+`!stats` zeigt das eigene Profil, `!stats <nickname>` das Profil eines anderen Spielercharakters. Beide Varianten sind erlaubt; die Ausgabe erfolgt ausschließlich privat an den Anfragenden. Abfragbar sind ausschließlich echte Spielercharaktere, keine Monster, Bossgegner, NPCs, Beschwörungen oder temporären Kampfkopien. Ungültige Ziele werden mit einer Fehlermeldung abgelehnt. Vertrauliche Daten (Passwort-Hashes, Hostadressen usw.) sind von der Ausgabe ausgeschlossen. Ob der Befehl öffentlich eingegeben werden darf und welches Zugriffslevel erforderlich ist, bleibt abzustimmen. Keine Template- oder Scriptänderung.
