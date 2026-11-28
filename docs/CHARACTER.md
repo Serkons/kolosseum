@@ -38,4 +38,4 @@ Doppelter Schlüssel ChestsOpened; potenziell redundante Statuseffekte; vorgegeb
 Die mathematischen Schadensformeln und Multiplikatoren sind noch offen. Die Formeln werden in `battleformulas.als` implementiert.
 
 ## Zugreihenfolge bei Gleichstand
-Bei identischen Spd-Werten entscheidet das System zufällig und mit gleicher Wahrscheinlichkeit, welcher Teilnehmer zuerst handelt (im 1-gegen-1-Prototyp). Bei unterschiedlichen Werten handelt der schnellere Teilnehmer zuerst. Ob die Reihenfolge einmal pro Kampf oder erneut pro Runde ermittelt wird, bleibt noch offen.
+Bei identischen Spd-Werten entscheidet das System zufällig und mit gleicher Wahrscheinlichkeit, welcher Teilnehmer zuerst handelt (im 1-gegen-1-Prototyp). Bei unterschiedlichen Werten handelt der schnellere Teilnehmer zuerst. Die Reihenfolge wird beim Kampfbeginn ermittelt und bleibt unter normalen Bedingungen über alle Runden erhalten. Bei Gleichstand wird nur initial gewürfelt. Die Behandlung tatsächlicher Geschwindigkeitsänderungen bleibt offen.
