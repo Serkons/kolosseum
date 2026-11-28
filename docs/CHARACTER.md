@@ -142,3 +142,8 @@ Damit sind alle Einträge der Section Stuff besprochen. Die bereits gekennzeichn
 
 ## Info – Gender und Gender2
 Die beiden Felder dienen der geschlechtsspezifischen dynamischen Textausgabe für männliche und weibliche Spielercharaktere. `Gender` enthält das Possessivpronomen (männlich `his`, weiblich beispielsweise `her`), `Gender2` das Objektpronomen (männlich `him`, weiblich beispielsweise `her`). Die deutschen grammatikalischen Fälle und die genaue sprachabhängige Auflösung der Pronomen sind bei der späteren Textimplementierung noch abzustimmen. Die englischen weiblichen Werte sind naheliegende Zuordnungen, noch nicht ausdrücklich bestätigt.
+
+## Info – Anmeldung und Datenschutz
+`password` dient der Charakteranmeldung; `passhurt` zählt fehlgeschlagene Anmeldeversuche (aus dem Zusammenhang bestätigt). Das im Entwurf enthaltene Kennwort ist laut Nutzer ausschließlich ein Vorlagenwert, kein Spielerkennwort. Das Template darf veröffentlicht werden, tatsächliche Spielerdateien und personenbezogene Laufzeitdaten nicht. Sichere Passwortspeicherung bleibt abzustimmen; kein gemeinsames gültiges Standardpasswort verwenden.
+
+`LastSeen`, `LastIP` und `Created` beginnen bei `N/a` und erfassen den Zeitpunkt der letzten erfolgreichen Anmeldung, deren IP-Adresse bzw. den Erstellungszeitpunkt. LastIP soll zusätzlich zur Verhinderung von Mehrfachaccounts berücksichtigt werden. Technische Umsetzung bleibt offen; gemeinsam genutzte und dynamische IP-Adressen sind zu berücksichtigen. Spielerdateien und aktive Kampfkopien unter Characters bleiben privat; Vorlagen unter Characters/to_make dürfen veröffentlicht werden.
