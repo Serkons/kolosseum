@@ -54,3 +54,6 @@ Bei jedem neuen Kampf wird `Battle.LimitBreakPercent` auf 0 gesetzt; keine kampf
 
 ### Verbindliche Zurücksetzung
 Nach jeder erfolgreichen Anwendung eines Limit Breaks wird `Battle.LimitBreakPercent` vollständig auf 0 gesetzt, ebenso bei Kampfende unabhängig vom Ergebnis. Die Aufladung bleibt nach Anwendung nicht bestehen. Ein neuer Kampf beginnt bei 0. Auslöser und Höhe der Aufladung bleiben offen.
+
+## Rage
+Die Section `[Rage]` enthält `RageBar=0` und `RageCountDown=0`. Beide Felder stammen aus einem früheren Entwicklungsentwurf und bleiben unverändert im Template vorgesehen. Das Wutsystem wurde bislang nicht implementiert oder verbindlich konzipiert. Bedeutung der einzelnen Werte, Berechnungen und Mechaniken bleiben offen. Keine Implementierung im ersten Kampfprototyp.
