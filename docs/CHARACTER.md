@@ -339,3 +339,14 @@ Eigenschaften einzelner Rüstungsteile werden separat über `!view-info armor <r
 
 ### Verbindliche Ausgaberegeln für !equipment
 `!equipment` erfordert Zugriffslevel 3. Der Befehl kann im Hauptkanal oder privat eingegeben werden; die Ausgabe erfolgt entsprechend dem Eingabeort. Es werden ausschließlich tatsächlich vorhandene Rüstungsteile mit einer Stückzahl größer als 0 angezeigt. Leere Kategorien werden vollständig ausgeblendet. Die Kategorie `Hände:` für den Hands-Ausrüstungsplatz wird nur bei entsprechendem Bestand angezeigt. Kategoriebezeichnung und Rüstungsteile stehen nebeneinander in derselben IRC-Nachricht, im Format Rüstungsname(Anzahl). Nullbestände bleiben in der Charakterdatei gespeichert. Die konkrete Behandlung angelegter Exemplare bei der Bestandszählung und die Meldung bei vollständig leerem Rüstungsinventar bleiben offen. Keine Template- oder Scriptänderung.
+
+### Waffenübersicht: !weapons
+Der verbindliche Befehl `!weapons` erfordert Zugriffslevel 3 und kann im Hauptkanal oder privat eingegeben werden. Die Ausgabe erfolgt entsprechend dem Eingabeort. Es werden ausschließlich erworbene Waffen aus `[Weapons]` mit ihrer individuellen Waffenstufe kompakt nebeneinander im Format Waffenname(Lv.Stufe) angezeigt. Die aktuell ausgerüstete Waffe wird zusätzlich in einer eigenen Zeile genannt. Nicht erworbene Waffen werden ausgeblendet. Detailinformationen sind über `!view-info weapon <waffenname>` abrufbar.
+
+```text
+Deine Waffen sind:
+Fists(Lv.1) Sword(Lv.5) Axe(Lv.3) Dagger(Lv.2)
+Ausgerüstete Waffe: Sword(Lv.5)
+```
+
+Die Beispielwerte sind fiktiv. Die technische Behandlung außergewöhnlich langer Waffenlisten bleibt offen. Keine Template- oder Scriptänderung.
