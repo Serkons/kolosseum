@@ -301,3 +301,6 @@ Sämtliche Charakterprofilinformationen werden ausschließlich als private Nachr
 
 ### Zugriffsberechtigung von !stats
 Für `!stats` und `!stats <nickname>` gilt verbindlich Zugriffslevel 3 mit gültiger Spielersitzung. Gäste mit Level 1 sind nicht berechtigt. Die Ausgabe bleibt ausschließlich privat und auf echte Spielercharaktere beschränkt. Eingabeort und Abfrage offline befindlicher Charaktere sind noch nicht ausdrücklich bestätigt. Keine Template- oder Scriptänderung.
+
+### Allgemeiner Informationsbefehl !info
+`!info` ist ein reiner Informationsbefehl zum Nachschlagen von Spielinhalten, beispielsweise Gegenständen, Fähigkeiten, Waffen und Techniken sowie weiteren Inhaltstypen. Er ist von `!stats` (individuelles Spielerprofil) abzugrenzen. Die Zuordnung zu `help.mrc` und das Auslesen der jeweiligen Datendateien sind Umsetzungsvorschläge. Syntax, Zugriffslevel, Ausgabeort, konkrete Informationsfelder und Verhältnis zum früher vorgesehenen `!view-info` bleiben offen. Keine Template- oder Scriptänderung.
