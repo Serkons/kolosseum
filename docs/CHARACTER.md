@@ -323,3 +323,16 @@ Weitere gegenstände: !keys !gems !ingridents !misc !seals !portals !instruments
 ```
 
 Die Behandlung außergewöhnlich langer Kategorien innerhalb der IRC-Nachrichtenlängenbegrenzung sowie die Detailbefehle bleiben der späteren Implementierung vorbehalten. Keine Template- oder Scriptänderung.
+
+### Rüstungsübersicht: !equipment
+`!equipment` listet ausschließlich die vorhandenen Rüstungsteile des Spielers auf, gruppiert nach Körperbereich. Mehrere verschiedene oder gleiche Rüstungsteile können durch Herstellung und andere Erwerbswege vorhanden sein. Die Ausgabe verwendet wie das Inventar eine kompakte Kategoriezeile mit nebeneinanderstehenden Gegenstandsnamen und Stückzahlen in Klammern. Beispiel des Nutzers (Namen unverändert):
+
+```text
+Deine Rüstungen sind:
+Kopf: LederHelm(1) EisenHelm(3) Kettencappe(2)
+Brust: Kettenharmisch(3)
+Beine: Lederhose(1)
+Füße: Eisenschuhe(3)
+```
+
+Eigenschaften einzelner Rüstungsteile werden separat über `!view-info armor <rüstungsname>` abgefragt. `!stats` zeigt dagegen die aktuell angelegte Ausrüstung. Zugriffslevel, Eingabe- und Ausgabeort sowie die Behandlung des Hands-Slots, leerer Kategorien und angelegter Exemplare in der Bestandsanzeige bleiben abzustimmen. Keine Template- oder Scriptänderung.
