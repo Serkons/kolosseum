@@ -180,3 +180,6 @@ Die ausführlich beschriebenen negativen und positiven Effekte, Solo-Schutz und 
 
 ### Weitere Statusfelder und Bereinigung
 `stop` verhindert vorübergehend sämtliche Aktionen. `boosted` ist ein Kontrollwert zur Sicherheitsprüfung im Ignition-System, ob der Charakter bereits geboostet ist bzw. die Ignition aktiv hat. Die genaue zweite Sicherheitsprüfung bleibt abzustimmen. `TPRegenerating` regeneriert Technikpunkte pro Kampfrunde. `MPRegenerating`, `KiRegenerating` und `freezing` werden als Überbleibsel bei der späteren Template-Erstellung entfernt; `Frozen` bleibt bestehen. Konkrete Wirkungsdauer und Regenerationsmenge bleiben offen. Das Template selbst wurde noch nicht geändert.
+
+### Weitere bestätigte Statusfelder
+Alle sechs Einträge bleiben unverändert im Template: `conservetp.on=off` (Kontrollwert für aktive TP-Einsparung), `conservetp=no` (geringerer TP-Verbrauch), `ignition.on=off` (aktive Ignition), `FinalGetsuga=no` (spezieller Zustand einer Fähigkeit), `zombieregenerating=no` (HP-Regeneration im Zombie-Zustand), `petrified=no` (Versteinerung verhindert Aktionen). Konkrete Berechnungen, Aktivierungsbedingungen und Sicherheitsprüfungen bleiben offen. Keine Template- oder Codeänderung.
