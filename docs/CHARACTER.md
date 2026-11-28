@@ -93,3 +93,12 @@ Bestätigte Funktionen (jeweils Startwert 0):
 - `TotalDeaths`: Anzahl erlittener Tode.
 - `MonsterKills`: Anzahl besiegter Monster.
 - `DiscountsUsed`: Anzahl verwendeter Rabatte.
+
+### Weitere bestätigte Statistikwerte
+Alle beginnen bei 0:
+- `ItemsSold`: Anzahl verkaufter Gegenstände.
+- `TimesFled`: Anzahl der Fluchten aus Kämpfen.
+- `ItemsGiven`: Anzahl verschenkter Gegenstände.
+- `ChestsOpened`: Anzahl geöffneter Schatztruhen. Der doppelte Eintrag im ursprünglichen Template ist ein Schreibfehler. Ausschließlich der eindeutige Schlüssel `[Stuff] ChestsOpened` ist zu verwenden; bei Erstellung des Templates den doppelten Eintrag entfernen.
+- `TotalNumberOfKeys`: Gesamtanzahl aller gesammelten Schlüssel, nicht der aktuelle Bestand. Schlüsselverbrauch reduziert die Statistik nicht.
+- `RevivedTimes`: Anzahl der Wiederbelebungen.
