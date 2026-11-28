@@ -109,3 +109,6 @@ Alle beginnen bei 0:
 - `TotalBattles`: Gesamtanzahl absolvierter Kämpfe (bisherige Zuordnung, noch ausdrücklich zu bestätigen).
 - `TimesHitByBattlefieldEvent`: Anzahl der Betroffenheiten durch Schlachtfeldereignisse (bisherige Zuordnung, noch ausdrücklich zu bestätigen).
 Die Sondermechaniken gehören nicht zum ersten Kampfprototyp.
+
+### Elementare Anwendungsstatistiken
+`LightSpellsCasted`, `DarkSpellsCasted`, `EarthSpellsCasted`, `FireSpellsCasted`, `WindSpellsCasted`, `WaterSpellsCasted`, `IceSpellsCasted` und `LightningSpellsCasted` beginnen jeweils bei 0 und zählen ausschließlich die Anwendungen von Zaubern des jeweiligen Elements durch den Spieler. Keine eigenständige spielmechanische Funktion oder Freischaltmechanik festgelegt.
