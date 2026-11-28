@@ -127,3 +127,6 @@ Startwert jeweils 0: `TotalBets` (abgeschlossene Wetten), `TotalBetAmount` (insg
 
 ### Vorgemerktes Gartensystem
 Optionales späteres Minispiel: Der vernachlässigte Garten des Hauptquartiers der Alliierten wird nach der Rettung eines von Monstern gefangenen Mugels wieder gepflegt. Der Mugel bleibt im Garten, während Abenteurer Samen und Blumenstücke von Monstern sammeln und einpflanzen. Wachstum wird im 24-Stunden-Rhythmus geprüft; der Gartenstatus-Befehl verarbeitet fällige Fortschritte (z. B. Samen zu Setzlingen, Setzlinge zu Bäumen, Blumenblüte). Der Garten besitzt eigene Stufen und erhält XP durch das Pflanzen der Spieler. Vorgesehene Befehle, Schreibweise vorläufig: `!garten hilfe`, `!garten status`, `!garten pflanzen <Gegenstandsname>`. Pflanzen, XP, Stufengrenzen, genaue Zeitverarbeitung und weitere Regeln bleiben offen. Nicht Bestandteil des ersten Kampfprototyps.
+
+### Glücksrad und NPC-Katalog
+`WheelsSpun=0` zählt die Drehungen am Glücksrad. Dodoh schaltet dieses nach seiner Rettung frei; 500 Red Orbs pro Drehung, einmal je 12 Stunden. Siehe [NPC-System](NPCS.md) für die weiteren NPCs, Freischaltungen, Entführungen und Rettungen. `TrustsUsed`, `DropsRewarded` und `DungeonsCleared` sind noch ausdrücklich zu bestätigen.
