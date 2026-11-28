@@ -41,4 +41,7 @@ Die mathematischen Schadensformeln und Multiplikatoren sind noch offen. Die Form
 Bei identischen Spd-Werten entscheidet das System zufällig und mit gleicher Wahrscheinlichkeit, welcher Teilnehmer zuerst handelt (im 1-gegen-1-Prototyp). Bei unterschiedlichen Werten handelt der schnellere Teilnehmer zuerst. Die Reihenfolge wird beim Kampfbeginn ermittelt und bleibt unter normalen Bedingungen über alle Runden erhalten. Bei Gleichstand wird nur initial gewürfelt. Die Behandlung tatsächlicher Geschwindigkeitsänderungen bleibt offen.
 
 ## Battle.Status
-Spieler verwenden hauptsächlich `alive` und `dead`. Monster besitzen zusätzlich einen inaktiven Zustand. Der genaue Schlüsselwert und die Bedeutung bzw. Übergänge des inaktiven Zustands sind noch zu klären. Battle.Status ist von der Section [Status] für Statuseffekte zu unterscheiden.
+Spieler verwenden hauptsächlich `alive` und `dead`. Monster besitzen zusätzlich einen inaktiven Zustand. Die genaue Schreibweise des inaktiven Zustands bleibt offen. Battle.Status ist von der Section [Status] für Statuseffekte zu unterscheiden.
+
+### Inaktive Monster
+Ein inaktives Monster kann bereits Bestandteil einer Kampfinstanz und angreifbar sein, erhält aber keine eigenen Züge und führt keine Aktionen aus. Ein Spielerangriff kann es aktivieren. Ab der nächsten Runde nimmt es regulär am Kampf teil und kann entsprechend seinen später definierten Fähigkeiten angreifen, Techniken und Gegenstände nutzen. Beispiel: eine zunächst regungslose Rüstungsstatue. Diese Mechanik ist für spätere Mehrmonsterkämpfe vorgesehen, nicht für den ersten Prototyp. Die genaue interne Statusbezeichnung und weitere Aktivierungsbedingungen bleiben offen.
