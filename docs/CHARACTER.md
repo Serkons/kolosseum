@@ -402,3 +402,6 @@ LimitBreak1 LimitBreak2 LimitBreak3
 ```
 
 Die Beispielnamen sind Platzhalter. Die Meldung bei leerer Liste sowie die konkrete Aktivierungs- und Wirkungsmechanik bleiben offen. Keine Template- oder Scriptänderung.
+
+### Währungsübersichten
+Jede Währungsgruppe besitzt einen eigenen Informationsbefehl. `!orbs` zeigt Red Orbs und Black Orbs (`RedOrbs`, `BlackOrbs`); `!allied Notes` zeigt Allied Notes (`alliednotes`); `!doubleDollars` zeigt Double Dollars ($$, `DoubleDollars`); `!KillCOins` zeigt Kill Coins (`KillCoins`). Alle Bestände stammen aus `[Stuff]`. Die Befehlsschreibweisen wurden entsprechend der Nutzervorgabe übernommen. Ein zentraler `!wallet`-Befehl ist nicht vorgesehen. Kompakte einzeilige Ausgaben sind ein Gestaltungsvorschlag; genaue Texte, Zahlenformat, Zugriffslevel, Eingabe- und Ausgabeort bleiben abzustimmen. Keine Template- oder Scriptänderung.
