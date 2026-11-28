@@ -168,3 +168,6 @@ Schadensmengen, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. `
 
 ### Regenerating
 `Regenerating=no` ist der Standardzustand. Der positive Statuseffekt stellt pro Kampfrunde einen gewissen Anteil der Lebenspunkte wieder her, begrenzt auf die maximalen HP. Ein späterer Regenerationstrank soll diesen Effekt ermöglichen. Heilungsmenge, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. Keine Implementierung im ersten Kampfprototyp.
+
+### Erweiterter Statuseffektkatalog
+Die ausführlich beschriebenen negativen und positiven Effekte, Solo-Schutz und der Buff Geist des Helden sind in [STATUSEFFEKTE.md](STATUSEFFEKTE.md) dokumentiert. `weight` ist ein Überbleibsel und wird aus dem späteren Template entfernt; ein Gewichtssystem ist nicht vorgesehen. Nicht beschriebene Schlüssel und genaue Zuordnungen bleiben offen. Das Template selbst wurde noch nicht erstellt bzw. verändert.
