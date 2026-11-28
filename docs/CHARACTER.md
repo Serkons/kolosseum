@@ -156,3 +156,12 @@ Die beiden Felder dienen der geschlechtsspezifischen dynamischen Textausgabe fü
 
 ### Vergiftungswirkung
 `Poison` verursacht normalen Vergiftungsschaden; `HeavyPoison` verursacht höheren Vergiftungsschaden. `poison.timer` gibt die verbleibende Anzahl an Kampfrunden bis zum Abklingen der Vergiftung an, nicht die verstrichene Echtzeit. Konkrete Schadenswerte, Dauer, Zeitpunkt der Schadensauslösung und Behandlung gleichzeitig aktiver Vergiftungsarten bleiben offen.
+
+### Blind, Frozen, Shock, Burning und Drowning
+- `Blind`: verhindert Aktionen; der eigene Zug wird automatisch übersprungen. Keine Trefferwahrscheinlichkeitsberechnung für Blindheit vorgesehen.
+- `Frozen`: verhindert Aktionen während des eingefrorenen Zustands; der eigene Zug wird automatisch übersprungen.
+- Blind und Frozen haben dieselbe grundsätzliche Auswirkung auf die Zugverwaltung, aber unterschiedliche Textphrasen aus translation.dat.
+- `Shock`: elektrischer Schaden pro Kampfrunde.
+- `Burning`: Feuerschaden pro Kampfrunde.
+- `Drowning`: Schaden durch Ertrinken pro Kampfrunde.
+Schadensmengen, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. `Regenerating` ist noch ausdrücklich zu bestätigen. Keine Implementierung dieser Effekte erfolgt.
