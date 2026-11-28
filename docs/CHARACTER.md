@@ -382,3 +382,13 @@ Die Beispielstufen sind fiktiv. Zugriffslevel, Eingabe- und Ausgabeort sowie die
 
 ### Verbindlicher Zugverbrauch beim Kampfstilwechsel
 `!styles equip <stylename>` ist innerhalb und außerhalb eines Kampfes zulässig. Außerhalb eines Kampfes entsteht kein Zugverbrauch. Innerhalb eines Kampfes verbraucht ein erfolgreicher Stilwechsel einen vollständigen Kampfzug und ist entsprechend der allgemeinen Zugverwaltung nur während des eigenen Zuges zulässig. Weitere Nachteile des Stilwechsels wurden angekündigt, aber noch nicht konkretisiert; diese werden beim Kampfstilsystem besprochen. Die reine Informationsabfrage `!styles` ist keine Kampfaktion. Zugriffslevel, Eingabe- und Ausgabeort sowie die Behandlung der erneuten Auswahl des bereits aktiven Stils bleiben noch ausdrücklich zu bestätigen. Keine Template- oder Scriptänderung.
+
+### Kraftschubübersicht: !ignitions
+Der verbindliche Befehl `!ignitions` erfordert Zugriffslevel 3 und gibt die Übersicht entsprechend dem Eingabeort im Hauptkanal oder privat aus. Ausschließlich erworbene Ignitions aus `[Ignitions]` werden kompakt nebeneinander mit ihrer individuellen Stufe angezeigt, im Format Name(Lv.Stufe). Die maximale Ausbaustufe beträgt 10. Detailinformationen sind über `!view-info ignition <name>` abrufbar.
+
+```text
+Deine Kraftschübe sind:
+Ignition1(Lv.3) Ignition2(Lv.10) Ignition3(Lv.1)
+```
+
+Die Beispielnamen und Stufen sind fiktiv. Die Aktivierung und Wirkungsmechanik werden später beim Ignition-System ausgearbeitet. Die Meldung bei leerer Liste bleibt offen. Keine Template- oder Scriptänderung.
