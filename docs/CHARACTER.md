@@ -335,4 +335,7 @@ Beine: Lederhose(1)
 Füße: Eisenschuhe(3)
 ```
 
-Eigenschaften einzelner Rüstungsteile werden separat über `!view-info armor <rüstungsname>` abgefragt. `!stats` zeigt dagegen die aktuell angelegte Ausrüstung. Zugriffslevel, Eingabe- und Ausgabeort sowie die Behandlung des Hands-Slots, leerer Kategorien und angelegter Exemplare in der Bestandsanzeige bleiben abzustimmen. Keine Template- oder Scriptänderung.
+Eigenschaften einzelner Rüstungsteile werden separat über `!view-info armor <rüstungsname>` abgefragt. `!stats` zeigt dagegen die aktuell angelegte Ausrüstung. Zugriffslevel, Eingabe- und Ausgabeort sowie die Behandlung des Hands-Slots und leerer Kategorien sind nachfolgend verbindlich festgelegt. Die Behandlung angelegter Exemplare in der Bestandsanzeige bleibt offen. Keine Template- oder Scriptänderung.
+
+### Verbindliche Ausgaberegeln für !equipment
+`!equipment` erfordert Zugriffslevel 3. Der Befehl kann im Hauptkanal oder privat eingegeben werden; die Ausgabe erfolgt entsprechend dem Eingabeort. Es werden ausschließlich tatsächlich vorhandene Rüstungsteile mit einer Stückzahl größer als 0 angezeigt. Leere Kategorien werden vollständig ausgeblendet. Die Kategorie `Hände:` für den Hands-Ausrüstungsplatz wird nur bei entsprechendem Bestand angezeigt. Kategoriebezeichnung und Rüstungsteile stehen nebeneinander in derselben IRC-Nachricht, im Format Rüstungsname(Anzahl). Nullbestände bleiben in der Charakterdatei gespeichert. Die konkrete Behandlung angelegter Exemplare bei der Bestandszählung und die Meldung bei vollständig leerem Rüstungsinventar bleiben offen. Keine Template- oder Scriptänderung.
