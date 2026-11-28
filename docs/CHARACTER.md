@@ -222,3 +222,6 @@ Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhäl
 
 ## scoreboard
 `[scoreboard]` speichert mit `score=0` den persönlichen Ranglistenpunktestand eines neuen Charakters. Punkte sollen für unterschiedliche Aktivitäten vergeben werden. Das Modul `scoreboard.als` ist für die spätere Scoreboard-Verwaltung vorgesehen. Welche Aktivitäten wie viele Punkte vergeben, wie die Rangliste generiert wird und wie das Balancing erfolgt, ist ausdrücklich noch offen. Die Section bleibt unverändert. Keine Template- oder Codeänderung.
+
+## equipment
+`[equipment]` speichert ausschließlich die aktuell angelegte Ausrüstung. Nicht angelegte Ausrüstungsgegenstände werden unter `[Item_Amount]` verwaltet. Die sechs Startplätze bleiben unverändert: `accessory=none`, `Head=nothing`, `Body=nothing`, `Legs=nothing`, `Feet=nothing`, `Hands=nothing`. Allgemeine Ausrüstungsdefinitionen sind in `dbs/equipment.db` vorgesehen. Ein weiterer Accessoire-Platz kann später durch das Enhancement `AccessorySlot2` freigeschaltet werden. Ausrüstungsboni, An- und Ablegemechanik sowie die konkrete Verwaltung der Stückzahlen beim Anlegen bleiben offen. Keine Template- oder Codeänderung.
