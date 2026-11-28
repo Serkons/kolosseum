@@ -48,3 +48,6 @@ Ein inaktives Monster kann bereits Bestandteil einer Kampfinstanz und angreifbar
 
 ## Battle.LimitBreakPercent
 Prozentuale Aufladeanzeige für Limit Breaks. Limit Breaks sind stärkere Spezialangriffe als normale Angriffe und werden später im Ingame-Shop erworben. Jeder besitzt eine individuelle prozentuale Ladeanforderung. Der vorgesehene Befehl `!limitbreaks` zeigt erworbene Limit Breaks an (Schreibweise als vorläufige Interpretation). Nach jedem Kampf wird ein noch festzulegender Anteil aufgeladen. Ladehöhe, Abhängigkeiten, Obergrenze, Verbrauch bei Nutzung und Behandlung bei der Wiederherstellung der Battle-Werte bleiben offen. Keine Implementierung im ersten Kampfprototyp.
+
+### Präzisierung der Limit Breaks
+Bei jedem neuen Kampf wird `Battle.LimitBreakPercent` auf 0 gesetzt; keine kampfübergreifende Aufladung. Die frühere Aussage zur Aufladung nach jedem Kampf steht hierzu im Widerspruch; der genaue Zeitpunkt der Aufladung muss noch geklärt werden. Limit Breaks werden später in `dbs/limitbreak.db` definiert. Der hinterlegte Schadenswert ist ein Multiplikator, kein absoluter Schaden. Datenbankstruktur, Bezugswert und Berechnungsformel bleiben offen.
