@@ -225,3 +225,6 @@ Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhäl
 
 ## equipment
 `[equipment]` speichert ausschließlich die aktuell angelegte Ausrüstung. Nicht angelegte Ausrüstungsgegenstände werden unter `[Item_Amount]` verwaltet. Die sechs Startplätze bleiben unverändert: `accessory=none`, `Head=nothing`, `Body=nothing`, `Legs=nothing`, `Feet=nothing`, `Hands=nothing`. Allgemeine Ausrüstungsdefinitionen sind in `dbs/equipment.db` vorgesehen. Ein weiterer Accessoire-Platz kann später durch das Enhancement `AccessorySlot2` freigeschaltet werden. Ausrüstungsboni, An- und Ablegemechanik sowie die konkrete Verwaltung der Stückzahlen beim Anlegen bleiben offen. Keine Template- oder Codeänderung.
+
+## dungeons
+`[dungeons]` verwaltet die individuellen Dungeon-Zutritte. Die Section ist bei Charaktererstellung leer. Der Dungeonname dient als Schlüssel, der numerische Wert zählt die bisherigen Zutritte innerhalb des laufenden 24-Stunden-Zeitraums. Pro Spieler und Dungeon sind maximal zehn Zutritte erlaubt. Nach 24 Stunden werden die Zähler für alle Spieler zurückgesetzt. Die genaue Uhrzeit und technische Umsetzung der gemeinsamen Zurücksetzung bleiben offen. `DungeonsCleared` unter `[Stuff]` ist davon unabhängig und zählt abgeschlossene Dungeons. Keine Template- oder Codeänderung.
