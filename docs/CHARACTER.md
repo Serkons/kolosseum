@@ -102,3 +102,10 @@ Alle beginnen bei 0:
 - `ChestsOpened`: Anzahl geöffneter Schatztruhen. Der doppelte Eintrag im ursprünglichen Template ist ein Schreibfehler. Ausschließlich der eindeutige Schlüssel `[Stuff] ChestsOpened` ist zu verwenden; bei Erstellung des Templates den doppelten Eintrag entfernen.
 - `TotalNumberOfKeys`: Gesamtanzahl aller gesammelten Schlüssel, nicht der aktuelle Bestand. Schlüsselverbrauch reduziert die Statistik nicht.
 - `RevivedTimes`: Anzahl der Wiederbelebungen.
+
+### Monsterumwandlung und Charakterzurücksetzungen
+- `MonstersToGems=0`: Anzahl der in Edelsteine umgewandelten Monster. Das spätere Waffen-Spezialattribut bzw. Augment `gemconvert` bewirkt beim Besiegen eines Monsters mit dieser Waffe, dass der Spieler einen zufälligen Edelstein anstelle der normalen Monsterbeute erhält. Der Statistikwert steigt bei der Umwandlung. Edelsteinauswahl und weitere Detailregeln bleiben offen.
+- `NumberOfResets=0`: Anzahl der Charakterzurücksetzungen auf Stufe 1 durch eine später vorgesehene spezielle Ignition. Welche weiteren Charakterdaten zurückgesetzt oder beibehalten werden, ist noch offen.
+- `TotalBattles`: Gesamtanzahl absolvierter Kämpfe (bisherige Zuordnung, noch ausdrücklich zu bestätigen).
+- `TimesHitByBattlefieldEvent`: Anzahl der Betroffenheiten durch Schlachtfeldereignisse (bisherige Zuordnung, noch ausdrücklich zu bestätigen).
+Die Sondermechaniken gehören nicht zum ersten Kampfprototyp.
