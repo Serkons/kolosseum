@@ -310,3 +310,16 @@ Die Inventarabfrage darf sowohl privat als auch im Hauptkanal eingegeben werden.
 
 ### Verbindliche Inventargestaltung und Klassenfreiheit
 Kolosseum besitzt kein Klassensystem und keine klassenspezifischen Charakterbezeichnungen. Spieler entwickeln ihre Charaktere individuell über Attribute, Waffen, Techniken, Skills und Kampfstile. Die Hauptinventarübersicht verwendet die Überschrift `===== Deine Gegenstände ======` und listet wichtige Gegenstände kompakt mit Namen und Stückzahl in Klammern auf: `Heilgegenstände: X-Potion(4) Senzu(2) Potion(4)`, `Kampfgegenstände: Dynamite(3) Bomb(1)`, `DiscountKarten: DiscountCardX(4)`. Die abschließende Zeile `Weitere gegenstände:` verweist auf eigenständige Detailbefehle: `!keys !gems !ingridents !misc !seals !portals !instruments !trusts !trading-cards !mech items !runes !ammo`. Die Schreibweise `!ingridents` ist vorerst exakt wie vorgegeben übernommen. Die Ausgabe erfolgt abhängig vom Eingabeort öffentlich im Hauptkanal oder privat. Diese Festlegung ersetzt die frühere vorgeschlagene zahlenbasierte Kategorieübersicht, Kategorieparameter und ausschließlich private Ausgabe. Der Hauptbefehl `!inventory` bleibt ein Vorschlag; Zugriffslevel und Abfrage fremder Inventare sind nicht ausdrücklich bestätigt. Konkrete Detailmechaniken werden später ausgearbeitet. Keine Template- oder Scriptänderung.
+
+### Verbindliche Syntax und Zeilenstruktur der Inventarausgabe
+Der Hauptbefehl lautet `!inventory` und erfordert Zugriffslevel 3. Die Ausgabe erfolgt entsprechend dem Eingabeort im Hauptkanal oder privat. Die vom Nutzer vorgegebene kompakte Zeilenstruktur ist verbindlich: Kategoriebezeichnung und sämtliche zugehörigen Gegenstände stehen nebeneinander in derselben IRC-Nachricht, nicht in separaten Zeilen. Das Mengenformat lautet Gegenstandsname(Anzahl). Keine zusätzlichen Kategorie-Zusammenfassungen oder Einzelzeilen pro Gegenstand. Beispiel:
+
+```text
+===== Deine Gegenstände ======
+Heilgegenstände: X-Potion(4) Senzu(2) Potion(4)
+Kampfgegenstände: Dynamite(3) Bomb(1)
+DiscountKarten: DiscountCardX(4)
+Weitere gegenstände: !keys !gems !ingridents !misc !seals !portals !instruments !trusts !trading-cards !mech items !runes !ammo
+```
+
+Die Behandlung außergewöhnlich langer Kategorien innerhalb der IRC-Nachrichtenlängenbegrenzung sowie die Detailbefehle bleiben der späteren Implementierung vorbehalten. Keine Template- oder Scriptänderung.
