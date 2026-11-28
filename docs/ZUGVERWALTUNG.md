@@ -23,3 +23,6 @@ Eine rotierende Warteschlange ist ein möglicher Ansatz, noch keine bestätigte 
 - `lst/turnorder.lst`: aktive Zugwarteschlange.
 
 Die Namen und Speicherorte sind für die Planung angenommen, aber ausdrücklich revidierbar, falls die spätere Implementierung oder praktische Tests eine bessere Lösung ergeben. Die interne Organisation bleibt offen.
+
+## Verbindliche Rundendefinition
+Eine Runde umfasst jeweils einen Zug aller noch lebenden Kampfteilnehmer, unabhängig davon, ob Spieler oder Monster zuerst handeln. Nach dem ersten Zug eines 1-gegen-1-Kampfes bleibt der Rundenzähler unverändert. Erst nach Abschluss beider Züge beginnt die nächste Runde, sofern der Kampf nicht bereits entschieden ist. Die Zugreihenfolge kann sich zwischen Runden unterscheiden. Eine abarbeitende Warteschlange, deren Leerzustand das Rundenende signalisiert, ist der bevorzugte Umsetzungsvorschlag des Assistenten; die genaue interne Verarbeitung bleibt noch abzustimmen.
