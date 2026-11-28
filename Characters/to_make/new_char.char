@@ -89,6 +89,7 @@ password=
 passhurt=0
 passhurt.stage=0
 LastSeen=N/a
+CreatedIP=N/a
 LastIP=N/a
 Created=N/a
 ShowTutorial=true
