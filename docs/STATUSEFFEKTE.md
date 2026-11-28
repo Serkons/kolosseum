@@ -39,3 +39,6 @@ Automatischer Buff bei ausreichendem Abstand des Spielerlevels unter der aktuell
 
 ## Template-Bereinigung
 `weight` stammt aus früherem Code und wird entfernt; kein Gewichtssystem vorgesehen. Zuordnung weiterer Schlüssel, Timer und doppelte Zustände noch abzustimmen. Stagger ist als Mechanik vorgesehen, aber ein konkreter Template-Schlüssel wurde noch nicht festgelegt.
+
+### Einschüchterung und Charme – bestätigte Schlüssel
+`intimidated` bezeichnet Einschüchterung und führt zum Überspringen des eigenen Zuges. `charmed` bezeichnet den bereits beschriebenen Charme-Effekt: Der Angreifer übernimmt für einige Runden die Kontrolle über das Opfer und kann es zu Angriffen auf sich selbst oder Verbündete bringen. Die alten Schlüssel `intimidate` und `Charm` sind Namensüberbleibsel und werden bei der späteren Erstellung des Templates entfernt. Das Template selbst wurde noch nicht geändert. Die genaue Verwendung von `charmer` bleibt noch zu bestätigen.
