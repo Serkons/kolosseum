@@ -379,3 +379,6 @@ Aktiver Kampfstil: WeaponMaster(Lv.5)
 ```
 
 Die Beispielstufen sind fiktiv. Zugriffslevel, Eingabe- und Ausgabeort sowie die Zulässigkeit und der Zugverbrauch eines Stilwechsels im Kampf bleiben ausdrücklich abzustimmen. Individuelle Vor- und Nachteile und XP-Mechaniken werden später beim Kampfstilsystem besprochen. Keine Template- oder Scriptänderung.
+
+### Verbindlicher Zugverbrauch beim Kampfstilwechsel
+`!styles equip <stylename>` ist innerhalb und außerhalb eines Kampfes zulässig. Außerhalb eines Kampfes entsteht kein Zugverbrauch. Innerhalb eines Kampfes verbraucht ein erfolgreicher Stilwechsel einen vollständigen Kampfzug und ist entsprechend der allgemeinen Zugverwaltung nur während des eigenen Zuges zulässig. Weitere Nachteile des Stilwechsels wurden angekündigt, aber noch nicht konkretisiert; diese werden beim Kampfstilsystem besprochen. Die reine Informationsabfrage `!styles` ist keine Kampfaktion. Zugriffslevel, Eingabe- und Ausgabeort sowie die Behandlung der erneuten Auswahl des bereits aktiven Stils bleiben noch ausdrücklich zu bestätigen. Keine Template- oder Scriptänderung.
