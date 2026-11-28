@@ -75,3 +75,6 @@ Der Shop ist während eines laufenden Kampfes für alle Spieler gesperrt, auch f
 
 ## Stuff – RedOrbsSpent und BlackOrbsSpent
 Beide Werte beginnen bei 0 und erfassen statistisch die insgesamt vom jeweiligen Charakter ausgegebenen Red bzw. Black Orbs. Später sollen die Statistiken im Mehrspielerkonzept auch zur Ermittlung des Startguthabens neuer Spieler beitragen. Vorgesehen ist ein Durchschnittswert der registrierten Spieler unter Berücksichtigung gespendeter Red Orbs sowie einer konfigurierbaren Max-Red-Orbs-Grenze in der System-Standardkonfiguration (`system.dat.default`, bisher vereinbarter Dateiname). Die genaue Formel, die Behandlung der Spenden und das Verhältnis von Durchschnitt und Obergrenze bleiben offen. Kein Bestandteil des ersten Prototyps.
+
+## Stuff – DoubleDollars
+`DoubleDollars=100` ist eine spezielle virtuelle Spielwährung für Wetten auf automatische KI-gegen-KI-Kämpfe. Spieler können durch erfolgreiche Wetten Double Dollars gewinnen und diese später im Shop gegen Allied Notes eintauschen. Die damit erwerbbaren besonderen Gegenstände, Umtauschkurse und Wettregeln sind noch festzulegen. Kein Bestandteil des ersten Kampfprototyps.
