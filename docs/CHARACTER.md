@@ -153,3 +153,6 @@ Die beiden Felder dienen der geschlechtsspezifischen dynamischen Textausgabe fü
 
 ## Status – Vergiftungsschlüssel
 `Poison=no`, `HeavyPoison=no` und `poison.timer=0` bleiben im Template vorgesehen. Die redundanten Schlüssel `Heavy-Poison` und `poison-heavy` sind Überbleibsel einer früheren Entwicklung und werden bei der späteren Erstellung bzw. Bereinigung des Templates entfernt. Die genaue Wirkung, Dauer und Timer-Verarbeitung der Vergiftungen sind noch abzustimmen. Das eigentliche Template wurde in diesem Schritt nicht verändert.
+
+### Vergiftungswirkung
+`Poison` verursacht normalen Vergiftungsschaden; `HeavyPoison` verursacht höheren Vergiftungsschaden. `poison.timer` gibt die verbleibende Anzahl an Kampfrunden bis zum Abklingen der Vergiftung an, nicht die verstrichene Echtzeit. Konkrete Schadenswerte, Dauer, Zeitpunkt der Schadensauslösung und Behandlung gleichzeitig aktiver Vergiftungsarten bleiben offen.
