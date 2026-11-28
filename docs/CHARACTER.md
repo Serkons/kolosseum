@@ -139,3 +139,6 @@ Bestätigte Funktionen, Startwert jeweils 0:
 - `TechHits`: Anzahl erfolgreicher Techniktreffer.
 - `LimitBreaksPerformed`: Anzahl ausgeführter Limit Breaks.
 Damit sind alle Einträge der Section Stuff besprochen. Die bereits gekennzeichneten noch nicht ausdrücklich bestätigten Zuordnungen und offenen Detailmechaniken bleiben als solche bestehen.
+
+## Info – Gender und Gender2
+Die beiden Felder dienen der geschlechtsspezifischen dynamischen Textausgabe für männliche und weibliche Spielercharaktere. `Gender` enthält das Possessivpronomen (männlich `his`, weiblich beispielsweise `her`), `Gender2` das Objektpronomen (männlich `him`, weiblich beispielsweise `her`). Die deutschen grammatikalischen Fälle und die genaue sprachabhängige Auflösung der Pronomen sind bei der späteren Textimplementierung noch abzustimmen. Die englischen weiblichen Werte sind naheliegende Zuordnungen, noch nicht ausdrücklich bestätigt.
