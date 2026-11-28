@@ -219,3 +219,6 @@ Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhäl
 
 ## Item_Amount
 `[Item_Amount]` speichert Gegenstände als individuelle Schlüssel mit der jeweiligen vorhandenen Stückzahl als Zahlenwert. Startbestand: `WelcomeBox=1`, `potion=1`, `MiniDiscountCard=1`. Erwerb erhöht die Menge, Verbrauch oder Verkauf verringert sie. Bei Menge 0 bleibt der Schlüssel ausdrücklich in der Charakterdatei erhalten. Bei erneutem Erwerb wird der vorhandene Wert erhöht. Für die spätere Besitz- und Verfügbarkeitsprüfung ist daher eine positive Menge erforderlich; die bloße Existenz des Schlüssels reicht nicht. Konkrete Inventarbefehle und Gegenstandseffekte werden später festgelegt. Die Section bleibt unverändert; keine Template- oder Codeänderung.
+
+## scoreboard
+`[scoreboard]` speichert mit `score=0` den persönlichen Ranglistenpunktestand eines neuen Charakters. Punkte sollen für unterschiedliche Aktivitäten vergeben werden. Das Modul `scoreboard.als` ist für die spätere Scoreboard-Verwaltung vorgesehen. Welche Aktivitäten wie viele Punkte vergeben, wie die Rangliste generiert wird und wie das Balancing erfolgt, ist ausdrücklich noch offen. Die Section bleibt unverändert. Keine Template- oder Codeänderung.
