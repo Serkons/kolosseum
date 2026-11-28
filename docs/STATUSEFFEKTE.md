@@ -17,7 +17,7 @@ Stand: 28.11.2026. Spätere Erweiterung, nicht Teil des ersten Kampfprototyps. K
 - Confuse: zufällige Angriffe für einige Runden, auch Selbstverletzung möglich.
 - Curse: TP auf 0 setzen und normale TP-Regeneration für einige Runden sperren.
 - Sleep: einige Züge aussetzen; ein erlittenener Treffer beendet den Effekt.
-- StrengthDown, DefenseDown, IntDown: jeweiliges Attribut für einige Runden um drei Viertel reduzieren (Lesart der Formulierung, noch zu bestätigen). Gespeicherte Attribute und !stats-Anzeige unverändert; Effekt erst bei Bedarf in battleformulas.als berechnen.
+- StrengthDown, DefenseDown, IntDown: jeweiliges Attribut für einige Runden um drei Viertel (75 %) reduzieren; wirksamer Wert = aktueller Attributwert × 0,25. Vom Nutzer ausdrücklich bestätigt; Rundungsregeln bleiben offen. Gespeicherte Attribute und !stats-Anzeige unverändert; Effekt erst bei Bedarf in battleformulas.als berechnen.
 - Elementar Dmg: Feuer-, Eis-, Blitz-, Wasser-, Erd- und Windzauber verursachen bei ausreichend hohem Spielerlevel in der nächsten Runde zusätzliche 5 % der maximalen HP des Opfers.
 - Bereits bestätigt: Frozen verhindert Aktionen; Shock, Burning und Drowning verursachen Schaden pro Runde. Verhältnis zum späteren Elementarschadenssystem noch offen.
 
