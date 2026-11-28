@@ -164,4 +164,7 @@ Die beiden Felder dienen der geschlechtsspezifischen dynamischen Textausgabe fü
 - `Shock`: elektrischer Schaden pro Kampfrunde.
 - `Burning`: Feuerschaden pro Kampfrunde.
 - `Drowning`: Schaden durch Ertrinken pro Kampfrunde.
-Schadensmengen, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. `Regenerating` ist noch ausdrücklich zu bestätigen. Keine Implementierung dieser Effekte erfolgt.
+Schadensmengen, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. `Regenerating` ist bestätigt; siehe nachfolgenden Abschnitt. Keine Implementierung dieser Effekte erfolgt.
+
+### Regenerating
+`Regenerating=no` ist der Standardzustand. Der positive Statuseffekt stellt pro Kampfrunde einen gewissen Anteil der Lebenspunkte wieder her, begrenzt auf die maximalen HP. Ein späterer Regenerationstrank soll diesen Effekt ermöglichen. Heilungsmenge, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. Keine Implementierung im ersten Kampfprototyp.
