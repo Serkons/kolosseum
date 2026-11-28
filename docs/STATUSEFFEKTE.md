@@ -51,3 +51,6 @@ Automatischer Buff bei ausreichendem Abstand des Spielerlevels unter der aktuell
 
 ### Weitere bestätigte Statusfelder
 Alle sechs Einträge bleiben unverändert im Template: `conservetp.on=off` (Kontrollwert für aktive TP-Einsparung), `conservetp=no` (geringerer TP-Verbrauch), `ignition.on=off` (aktive Ignition), `FinalGetsuga=no` (spezieller Zustand einer Fähigkeit), `zombieregenerating=no` (HP-Regeneration im Zombie-Zustand), `petrified=no` (Versteinerung verhindert Aktionen). Konkrete Berechnungen, Aktivierungsbedingungen und Sicherheitsprüfungen bleiben offen. Keine Template- oder Codeänderung.
+
+### Third Eye, Verteidigungsbonus und Boost-Entfernung
+Bestätigte Felder: `thirdeye.turn=0` (verbleibende Wirkungsdauer der Third-Eye-Fähigkeit), `defenseup=no` (temporäre Verteidigungserhöhung), `defenseup.timer=0` (verbleibende Wirkungsdauer), `removeboost=no` (Entfernung eines aktiven Boosts), `removeboost.timer=0` (Kontrolltimer für die Boost-Entfernung). `lockpicking=10` ist ein Überbleibsel und wird bei der späteren Template-Erstellung aus `[Status]` entfernt. Eine mögliche spätere Verwendung außerhalb dieser Section bleibt offen. Keine Template- oder Codeänderung.
