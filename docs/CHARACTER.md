@@ -112,3 +112,12 @@ Die Sondermechaniken gehören nicht zum ersten Kampfprototyp.
 
 ### Elementare Anwendungsstatistiken
 `LightSpellsCasted`, `DarkSpellsCasted`, `EarthSpellsCasted`, `FireSpellsCasted`, `WindSpellsCasted`, `WaterSpellsCasted`, `IceSpellsCasted` und `LightningSpellsCasted` beginnen jeweils bei 0 und zählen ausschließlich die Anwendungen von Zaubern des jeweiligen Elements durch den Spieler. Keine eigenständige spielmechanische Funktion oder Freischaltmechanik festgelegt.
+
+### Portal- und Kampfstatistiken
+Alle beginnen bei 0 und sind reine Statistikzähler:
+- `PortalBattlesWon`: gewonnene Portalkämpfe.
+- `TimesDodged`: erfolgreich ausgewichene Angriffe.
+- `TimesCountered`: ausgeführte Konterangriffe.
+- `TimesParried`: erfolgreich parierte Angriffe.
+- `TimesBlocked`: erfolgreich geblockte Angriffe.
+Diese Werte können später als Voraussetzungen für Achievements dienen, deren Belohnungen beispielsweise besondere Gegenstände oder Waffen umfassen können. Grenzwerte, konkrete Belohnungen und Freischaltbedingungen bleiben offen.
