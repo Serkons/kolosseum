@@ -207,3 +207,6 @@ Vorläufig vereinbart: Jeder der acht elementaren Resistenz-Statuseffekte erhäl
 
 ## Styles
 `[Styles]` verwaltet die Kampfstile des Charakters. `Equipped` enthält genau einen aktiven Kampfstil. Jeder Kampfstil besitzt eine eigene Stufe und eigene Erfahrungspunkte sowie individuelle Vor- und Nachteile. Bei Charaktererstellung ist `Equipped=Trickster`; `Trickster`, `WeaponMaster` und `Guardian` beginnen jeweils auf Stufe 1, ihre jeweiligen XP-Schlüssel auf 0. Die Section bleibt unverändert. Konkrete Vor- und Nachteile, Erfahrungspunktevergabe, Stufenaufstieg und Aktivierungsmechanik werden erst bei der Besprechung des Kampfstilsystems festgelegt. Keine Template- oder Codeänderung.
+
+## Techniques
+`[Techniques]` speichert erlernte Techniken als eigene Schlüssel mit individueller Technikstufe als Zahlenwert. Starttechnik: `DoublePunch=1`. Ein separater Equipped-Schlüssel ist nicht erforderlich. Nur Techniken der aktuell ausgerüsteten Waffe können aufgelistet und angewendet werden. Die Zuordnung zwischen Waffe und Technik wird über `dbs/weapons.db` verwaltet und bei der Anwendung geprüft. Ein Waffenwechsel verändert weder Besitz noch Stufe erlernter Techniken. Konkrete Datenbankstruktur, Befehle und Schadensberechnungen werden später festgelegt. Die Section bleibt unverändert; keine Template- oder Codeänderung.
