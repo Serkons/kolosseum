@@ -171,3 +171,6 @@ Schadensmengen, Wirkungsdauer und genauer Ausführungszeitpunkt bleiben offen. `
 
 ### Erweiterter Statuseffektkatalog
 Die ausführlich beschriebenen negativen und positiven Effekte, Solo-Schutz und der Buff Geist des Helden sind in [STATUSEFFEKTE.md](STATUSEFFEKTE.md) dokumentiert. `weight` ist ein Überbleibsel und wird aus dem späteren Template entfernt; ein Gewichtssystem ist nicht vorgesehen. Nicht beschriebene Schlüssel und genaue Zuordnungen bleiben offen. Das Template selbst wurde noch nicht erstellt bzw. verändert.
+
+### Einschüchterung und Charme – bestätigte Schlüssel
+`intimidated` bezeichnet Einschüchterung und führt zum Überspringen des eigenen Zuges. `charmed` bezeichnet den bereits beschriebenen Charme-Effekt: Der Angreifer übernimmt für einige Runden die Kontrolle über das Opfer und kann es zu Angriffen auf sich selbst oder Verbündete bringen. Die alten Schlüssel `intimidate` und `Charm` sind Namensüberbleibsel und werden bei der späteren Erstellung des Templates entfernt. Das Template selbst wurde noch nicht geändert. Die genaue Verwendung von `charmer` bleibt noch zu bestätigen.
