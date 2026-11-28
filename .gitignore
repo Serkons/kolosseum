@@ -16,3 +16,7 @@ perform.ini
 
 # Projektbezogene Laufzeitdaten werden nach Festlegung ihrer Pfade ergänzt.
 # DAT- und INI-Dateien nicht pauschal ausschließen: Sie können Spielinhalte enthalten.
+
+# Charakter-Laufzeitdaten privat halten; Vorlagen veröffentlichen
+/Characters/*
+!/Characters/to_make/
