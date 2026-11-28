@@ -350,3 +350,6 @@ Ausgerüstete Waffe: Sword(Lv.5)
 ```
 
 Die Beispielwerte sind fiktiv. Die technische Behandlung außergewöhnlich langer Waffenlisten bleibt offen. Keine Template- oder Scriptänderung.
+
+### Technikübersicht: !techs
+Die Technikübersicht zeigt ausschließlich erlernte Techniken der aktuell ausgerüsteten Waffe mit individueller Technikstufe kompakt nebeneinander im Format Technikname(Lv.Stufe). Grundlage sind `[Techniques]` und die Waffenzuordnung in `dbs/weapons.db`. TP-Kosten werden ausdrücklich nicht in der Übersicht angezeigt, sondern sind über den Informationsbefehl abrufbar. Vorgesehene Syntax: `!techs`, Zugriffslevel 3, Ausgabe entsprechend dem Eingabeort und Detailabfrage `!view-info tech <technikname>` gemäß bisherigem Vorschlag. Beispiel: `Deine Techniken für Fists:` gefolgt von `DoublePunch(Lv.3) Uppercut(Lv.2) PowerPunch(Lv.1)` (fiktive Werte). Keine Template- oder Scriptänderung.
