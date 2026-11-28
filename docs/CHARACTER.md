@@ -130,3 +130,12 @@ Optionales späteres Minispiel: Der vernachlässigte Garten des Hauptquartiers d
 
 ### Glücksrad und NPC-Katalog
 `WheelsSpun=0` zählt die Drehungen am Glücksrad. Dodoh schaltet dieses nach seiner Rettung frei; 500 Red Orbs pro Drehung, einmal je 12 Stunden. Siehe [NPC-System](NPCS.md) für die weiteren NPCs, Freischaltungen, Entführungen und Rettungen. `TrustsUsed`, `DropsRewarded` und `DungeonsCleared` sind bestätigt (Startwert jeweils 0): Anzahl verwendeter NPC-Trust-Gegenstände, Anzahl erhaltener Beutegegenstände bzw. Anzahl erfolgreich abgeschlossener Dungeons. Die ausführliche Funktionsweise der Trust-NPCs wird später besprochen.
+
+### Schadens- und Angriffsstatistiken
+Bestätigte Funktionen, Startwert jeweils 0:
+- `TotalDmg.Melee`: insgesamt verursachter Nahkampfschaden.
+- `MeleeHits`: Anzahl erfolgreicher Nahkampftreffer.
+- `TotalDmg.Tech`: insgesamt verursachter Technikschaden.
+- `TechHits`: Anzahl erfolgreicher Techniktreffer.
+- `LimitBreaksPerformed`: Anzahl ausgeführter Limit Breaks.
+Damit sind alle Einträge der Section Stuff besprochen. Die bereits gekennzeichneten noch nicht ausdrücklich bestätigten Zuordnungen und offenen Detailmechaniken bleiben als solche bestehen.
