@@ -1,4 +1,5 @@
 [system]
+AutomatedBattleSystem=on
 EnableDNSCheck=true
 MaxCharacters=2
 EnableAutoZap=true
