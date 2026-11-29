@@ -404,3 +404,30 @@ Keine zusätzlichen Aktionen oder Meldungen im PART-Event. Behandlung eines Spie
 
 ## Abschluss ON QUIT
 Bestätigt: Das ON QUIT-Event enthält ausschließlich die unveränderte Anweisung `.auser 1 $nick | .flush 1`. Keine weiteren Aktionen oder Verabschiedungsmeldungen. Die Bereinigung bei einem Verbindungsabbruch des Bots wird getrennt im ON DISCONNECT behandelt. Diese Festlegung präzisiert frühere allgemeine Aussagen zur Systembereinigung beim Quit. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Abschluss ON DISCONNECT und weitere Events
+Der Nutzer hat keine weiteren Aufgaben für ON DISCONNECT vorgesehen; die konzeptionelle Planung ist abgeschlossen.
+
+### ON DNS (Entwicklungsreserve)
+Unveränderte Nutzervorlage:
+
+```mirc
+on *:DNS: { 
+  if ($isfile($char($nick)) = $true) { 
+    var %lastip.address $iaddress
+    if (%lastip.address != $null) { writeini $char($nick) info lastIP $iaddress }
+  }
+  set %ip.address. [ $+ [ $nick ] ] $iaddress
+}
+```
+
+Der konkrete Verwendungszweck ist laut Nutzer noch offen. Vor einer Einbindung muss die Aktualisierung von LastIP mit der bisherigen Regel (erst nach erfolgreichem Login) abgeglichen werden. DNS-Auflösung ist kein zuverlässiger Identitätsnachweis. Vorgeschlagen ist die vorläufige Behandlung als Entwicklungsreserve.
+
+### ON NICK
+Unveränderte Nutzervorlage:
+
+```mirc
+on 3:NICK: { .auser 1 $nick | mode %battlechan -v $newnick | .flush 1 }
+```
+
+Vorgesehen zur Behandlung von Nicknamewechseln angemeldeter Spieler. Verhalten bei Administratoren mit Level 50 und tatsächliche Event-Level-Semantik sowie Benutzerlistenbereinigung vor Implementierung abklären. Keine eigenmächtige Codeänderung, keine Scriptimplementierung oder Laufzeitprüfung.
