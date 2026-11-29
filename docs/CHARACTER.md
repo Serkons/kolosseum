@@ -414,3 +414,9 @@ Alle vier Währungsbefehle (`!orbs`, `!allied Notes`, `!doubleDollars`, `!KillCO
 
 ## Charakterlöschung
 Ausschließlich BotAdmins mit Zugriffslevel 50 dürfen Spielercharaktere löschen. Eine selbstständige Charakterlöschung durch normale Spieler ist nicht vorgesehen. Der administrative Löschbefehl, Sicherheitsprüfungen, Bestätigung und mögliche Sicherung vor der Löschung bleiben für die nächste Besprechung offen. Keine Template- oder Scriptänderung.
+
+### Administrativer Löschbefehl
+Der Befehl `!delete character <nickname>` ist bestätigt und ausschließlich BotAdmins mit Zugriffslevel 50 vorbehalten. Die zuvor vorgeschlagenen weiteren Löschprüfungen, Bestätigung und Sicherung bleiben noch abzustimmen.
+
+### Automatische Archivierung inaktiver Spielercharaktere (Zapped)
+Nach längerer Inaktivität ohne erfolgreiche Anmeldung (ungefähr sechs Monate; exakte Frist noch offen) wird ein Spielercharakter automatisch archiviert. Grundlage ist `[Info] LastSeen`. Zunächst wird `[Battle] Status` von `alive` auf inaktiv gesetzt; als technischer Wert wird vorläufig `inactive` angenommen. Anschließend wird die Charakterdatei um einen zufällig generierten Namenszusatz hinter einem Unterstrich ergänzt und nach `Characters/Zapped/` verschoben. Beispiel: `Characters/Serkons.char` wird zu `Characters/Zapped/Serkons_982167ddgfas.char`. Der Spielfortschritt bleibt erhalten. Namenskollisionen im Archiv sind zu vermeiden. Archivierte Dateien sollen nicht als aktive Spielercharaktere behandelt werden; das Verhalten bei Neuregistrierung desselben Nicknames, Wiederherstellung, DNS-Zählung, Prüfintervall und genaue Inaktivitätsfrist bleiben abzustimmen. Zapped-Dateien enthalten private Spielerdaten und dürfen nicht veröffentlicht werden. Keine Script- oder Templateänderung; das Laufzeitverzeichnis wurde noch nicht angelegt.
