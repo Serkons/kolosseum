@@ -119,3 +119,6 @@ if (%battleisopen = $null) { set %battleisopen off }
 ```
 
 Die Behandlung eines unerwarteten Neustarts während eines aktiven Kampfes ist noch offen. Keine Scriptimplementierung.
+
+## Systembereinigung bei Betriebsunterbrechungen
+Nutzervorgabe: Bei Abbruch, Quit und Disconnect werden sämtliche Timer für Kampfankündigungen, Idle und weitere Kampfaufgaben beendet, sämtliche Kampfvariablen auf ihre Ausgangswerte zurückgesetzt und Charakterwerte zwischen BaseStats und Battle synchronisiert. Weitere systemrelevante Bereinigungen werden bei zukünftigen Erweiterungen berücksichtigt. Permanente BaseStats bleiben erhalten; die entsprechenden temporären Werte in [Battle] werden daraus wiederhergestellt. Vorgeschlagener zentraler Helfer: `system_cleanup` in `systemaliasses.als`, wiederverwendbar und mehrfach gefahrlos aufrufbar. Vorgeschlagene zusätzliche Aufrufpunkte sind ON EXIT und eine nachträgliche Bereinigung beim ON START nach einem Absturz. Die genaue Zuordnung der mIRC-Ereignisse (insbesondere eigener Quit gegenüber Quit anderer Nutzer), Timerliste, Behandlung temporärer Kampfdaten und Erkennung eines unbereinigten Starts sind vor Implementierung festzulegen. Kein pauschales Beenden fremder Timer. Keine Scriptimplementierung oder Laufzeitprüfung.
