@@ -209,8 +209,8 @@ Verbindliche Nutzervorlage für `systemaliasses.als`:
 ```mirc
 identifytonickserv {
   var %bot.pass $readini(system.dat, system, botpass)
-  if (%bot.pass != $null) { /.msg nickserv identify %bot.pass }
+  if (%bot.pass != $null) && (%bot.pass != none) { /.msg nickserv identify %bot.pass }
 }
 ```
 
-Unverändert dokumentiert. Offener Abgleich: Der Helfer prüft nur auf einen leeren Wert, nicht auf den zuvor vereinbarten Platzhalter `none`. Ohne zusätzliche Prüfung beim Aufruf würde auch `none` an NickServ gesendet. Vor einer Änderung ausdrücklich Rücksprache mit dem Nutzer halten. Keine Scriptimplementierung oder Laufzeitprüfung.
+Unverändert dokumentiert. Durch die ausdrücklich vom Nutzer gelieferte Ausbesserung werden sowohl leere Werte als auch `none` ausgeschlossen. Alle anderen Kennwortwerte werden zur Authentifizierung an NickServ gesendet; die tatsächliche Kennwortprüfung übernimmt NickServ. Keine Scriptimplementierung oder Laufzeitprüfung.
