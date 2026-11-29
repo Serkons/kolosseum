@@ -131,3 +131,18 @@ Bestätigt: `[Info] flag=player` kennzeichnet echte Spielercharaktere und wurde 
 
 ## Bereinigung temporärer Kampfdateien
 Bestätigt: Bei einem Kampf- oder Verbindungsabbruch entfernt `system_cleanup` die temporären Dateien `battle.dat` und `lst/turnorder.lst` (Listenverzeichnis gemäß Systemkonfiguration). Beim nächsten Kampf werden beide neu erstellt. Vorgesehene Reihenfolge: Kampftimer beenden, Charakterdateien bereinigen, temporäre Kampfdateien entfernen, Kampfvariablen zurücksetzen. Die genaue Fehlerbehandlung und Aufrufreihenfolge werden bei der Implementierung geprüft. Keine Dateien tatsächlich gelöscht und kein Script implementiert.
+
+## Verbindliche Benutzerlistenbereinigung
+ON QUIT enthält zusätzlich exakt folgende Nutzervorgabe:
+
+```mirc
+.auser 1 $nick | .flush 1
+```
+
+ON DISCONNECT enthält exakt folgende Nutzervorgabe:
+
+```mirc
+.flush 1 | .flush 3 | .flush 50
+```
+
+Die vorherige Empfehlung, Level 50 beim Disconnect zu erhalten, ist damit verworfen. Keine eigenmächtige Änderung der Befehle oder ihrer Reihenfolge. Die erneute Vergabe von Level 50 nach Wiederverbindung und die genaue Eventeinbindung sind mit dem Nutzer vor Implementierung abzustimmen. Bei Unklarheiten vor Änderungen nachfragen. Keine Scriptimplementierung oder Laufzeitprüfung.
