@@ -199,3 +199,6 @@ Bestätigt: Die Versionsprüfung dient ausschließlich der Information und Warnu
 
 ## IRC-Verbindungsaufbau
 Option A bestätigt: Die Wahl des IRC-Netzwerks und der Verbindungsaufbau bleiben dem Betreiber und der vorhandenen mIRC-Verbindungsverwaltung überlassen. Kolosseum baut beim START-Event keine eigene Serververbindung auf und benötigt hierfür keine zusätzlichen Server-, Port- oder TLS-Konfigurationsschlüssel. Die Verarbeitung einer bestehenden Verbindung erfolgt später im ON CONNECT-Event. Keine Scriptimplementierung oder Konfigurationsänderung.
+
+## Abschluss der Initialisierung
+Bestätigt: Eine übersichtliche, dynamisch ermittelte Systemübersicht im mIRC-Statusfenster zeigt Botversion, SystemDat-Version, Ergebnisse der Verzeichnis-, Modul-, Kampf- und Lizenzinitialisierung, BotName, BotAdmin, BattleChan sowie Fehler- und Warnungsanzahl. Keine Kennwörter anzeigen. Fehlende Module führen gemäß bisheriger Festlegung zu eingeschränkter Betriebsbereitschaft. Vorgesehene Statusmeldungen: betriebsbereit, eingeschränkt betriebsbereit und bei zwingenden fehlenden Komponenten Initialisierung abgebrochen. Die IRC-Verbindung bleibt dem Betreiber überlassen. Die genaue Darstellung und Zählerimplementierung werden bei der Programmierung festgelegt. Keine Scriptimplementierung oder Laufzeitprüfung.
