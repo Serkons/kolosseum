@@ -196,3 +196,6 @@ Bestätigt: CustomTitle wird in der jeweiligen Spielerdatei gespeichert und darf
 
 ## mIRC-Kompatibilitätsprüfung
 Bestätigt: Die Versionsprüfung dient ausschließlich der Information und Warnung des Betreibers. Eine abweichende mIRC-Version führt nicht zum Abbruch der Initialisierung oder zu einer Nutzungssperre. Bekannte Kompatibilitätsprobleme werden ausdrücklich benannt; ältere und neuere ungetestete Versionen erhalten höfliche Warnungen. Das ursprüngliche START-Snippet nennt mIRC 7.41 als Referenz und Probleme mit readini und techniques.db bei 6.3. Diese historischen Angaben stammen vom Nutzer; die Referenzversion für die Neuentwicklung wird anhand späterer Funktionstests bestimmt. Die Versionswahl bleibt dem Betreiber überlassen. Keine Änderung des Nutzersnippets, keine Implementierung oder praktische Kompatibilitätsprüfung.
+
+## IRC-Verbindungsaufbau
+Option A bestätigt: Die Wahl des IRC-Netzwerks und der Verbindungsaufbau bleiben dem Betreiber und der vorhandenen mIRC-Verbindungsverwaltung überlassen. Kolosseum baut beim START-Event keine eigene Serververbindung auf und benötigt hierfür keine zusätzlichen Server-, Port- oder TLS-Konfigurationsschlüssel. Die Verarbeitung einer bestehenden Verbindung erfolgt später im ON CONNECT-Event. Keine Scriptimplementierung oder Konfigurationsänderung.
