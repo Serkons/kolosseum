@@ -52,3 +52,6 @@ Das interne Datenformat ist noch offen.
 
 ## Offene Pfade
  Ob die vorhandenen GitHub-Projektdokumente aus `docs/` nach `documentation/` verschoben werden oder getrennt bleiben, ist noch abzustimmen. Schreibweisen und Groß-/Kleinschreibung wurden aus der Vorgabe übernommen.
+
+## Interne To-do-Verwaltung
+Bestätigt: `todo.mrc` liegt im Hauptverzeichnis. `txts/kolosseum-todo.txt` und `txts/todo-befehle.txt` gehören zum optionalen Entwicklungsmodul. Die Dateien werden erst bei Bedarf angelegt.
