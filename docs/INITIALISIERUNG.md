@@ -1,0 +1,7 @@
+# Botinitialisierung
+
+## Erstkonfiguration
+Das bereitgestellte ON START-Snippet dient als Referenz für die spätere Neuentwicklung in `control.mrc`. Vorgesehen sind Startmeldung, Titelleiste, Prüfung der Systemdatei, interaktive Abfrage fehlender Einstellungen, System-Defaults-Helfer, Verzeichnisprüfung und Initialisierung. Die genaue Reihenfolge und Behandlung abgebrochener Eingaben bleiben abzustimmen. BotName und BotPass wurden als zusätzliche Konfigurationsschlüssel vorgeschlagen, aber noch nicht ergänzt. NickServ-Anmeldung über ON CONNECT ist ein Vorschlag. Das NickServ-Kennwort darf nicht in Startmeldungen ausgegeben oder veröffentlicht werden. Administrative Identität darf nicht allein anhand eines frei wählbaren Nicknames authentifiziert werden. Die unterstützte mIRC-Version wird später festgelegt.
+
+## Lizenzintegrität
+Bestätigt: Die Datei `key` im Hauptverzeichnis enthält einen kodierten Urheberrechtshinweis. Beim Start prüft der Helfer `license_check` in `systemaliasses.als` die Integrität mittels SHA-256. Fehlende oder beschädigte Dateien werden mit dem vorgesehenen Inhalt wiederhergestellt. Aufruf über `control.mrc`. Die offizielle MIT-Lizenzdatei bleibt unverändert erhalten. Die Integritätsprüfung ist kein Aktivierungsmechanismus oder Kopierschutz. Kodierung ist keine Verschlüsselung; die Prüfung verhindert keine absichtlichen Quellcodeänderungen. Der genaue kanonische Inhalt, das Kodierungsformat und die Berechnung der Prüfsumme werden bei der Implementierung festgelegt. Noch keine Script- oder Konfigurationsänderung.
