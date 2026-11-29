@@ -1,5 +1,7 @@
 [system]
 AutomatedBattleSystem=on
+TimeBetweenBattles=120
+TimeToEnter=120
 EnableDNSCheck=true
 MaxCharacters=2
 EnableAutoZap=true
