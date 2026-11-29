@@ -386,3 +386,6 @@ Bestätigt: Die Administratorprüfung bleibt innerhalb der Abfrage einer vorhand
 
 ## ON JOIN: Archivierte Charaktere
 Bestätigt: Beim Kanalbeitritt wird zunächst auf einen aktiven Spielercharakter geprüft. Fehlt dieser, wird das Zapped-Verzeichnis nach einem archivierten Charakter des Nutzers durchsucht. Bei einem Treffer erhält der Nutzer statt der Registrierungsmeldung einen Hinweis auf die Archivierung und die Wiederherstellung durch einen Administrator. Ohne aktiven oder archivierten Charakter erfolgt die normale Besucherbegrüßung mit !neuer charakter. Die Archivprüfung ist rein lesend; keine automatische Wiederherstellung oder Änderung archivierter Dateien. Die Zuordnung soll anhand des gespeicherten ursprünglichen Charakternamens erfolgen, nicht durch blindes Abschneiden des zufälligen Dateinamensuffixes. Nachrichtentexte später in translation.dat, Ausgabe über display.message. Keine Änderung der Nutzersnippets, keine Scriptimplementierung oder Laufzeitprüfung.
+
+## ON JOIN: Eigener Kanalbeitritt
+Bestätigt: Kolosseum ignoriert seinen eigenen Kanalbeitritt vollständig. Keine Begrüßungs- oder Registrierungsmeldung. Vorgesehene Prüfung unmittelbar zu Beginn des JOIN-Events, vor der Benutzerlistenverwaltung: `if ($nick = $me) { return }`. Bestehende Nutzersnippets bleiben unverändert; keine Scriptimplementierung oder Laufzeitprüfung.
