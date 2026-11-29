@@ -243,7 +243,7 @@ system.autobattle.timercheck {
 }
 ```
 
-Der Helfer stößt bei fehlendem BattleStart-Timer und nicht aktivem bzw. offenem Kampf die Wiederherstellung des Kampfablaufs an; er startet nicht unmittelbar mIRC neu. Der neue Konfigurationsschlüssel automatedbattlesystem und dessen Standardwert sind noch abzustimmen. Das Snippet prüft ausdrücklich auf off, nicht auf on.
+Der Helfer stößt bei fehlendem BattleStart-Timer und nicht aktivem bzw. offenem Kampf die Wiederherstellung des Kampfablaufs an; er startet nicht unmittelbar mIRC neu. Der Konfigurationsschlüssel AutomatedBattleSystem=on ist inzwischen bestätigt. Das Snippet prüft ausdrücklich auf off, nicht auf on.
 
 ### clear_battle
 Zentraler Koordinationshelfer gemäß Nutzervorgabe, der weitere spezialisierte Helfer aufruft: Kampftimer durch clear_timers beenden, Schatzgoblin im Kampf prüfen und mit einer später festzulegenden Wahrscheinlichkeit Schatzdungeon auslösen, Kampfinformationen entfernen, gesetzte Kampfvariablen durch clear_variables bereinigen, erreichtes Kopfgeld prüfen, temporäre Kampftextdateien entfernen, bei aktiviertem automatischem Kampfsystem nächsten Kampf durch weitere Helfer ankündigen, Eroberungszusammenfassung aufrufen, Shop-NPC-Status einschließlich Entführungen prüfen, neues Kopfgeld festlegen, Auktionshausstatus und Drachen-Events prüfen. Weitere Aufgaben folgen mit den jeweiligen Spielsystemen. Die Reihenfolge und Abgrenzung gegenüber system_cleanup beim Disconnect sind noch festzulegen, insbesondere damit bei Verbindungsabbruch keine neuen Kämpfe oder Ereignisse ausgelöst werden.
@@ -260,3 +260,6 @@ alias clear_timers {
 ```
 
 Weitere Kampftimer werden später ergänzt. Vorgeschlagen: Keep-Alive-Timer bei gewöhnlicher Kampfbereinigung weiterlaufen lassen, bei Disconnect hingegen beenden. Keine Änderung der gelieferten Snippets, keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Automatischer Kampfkreislauf
+Bestätigt: `[system] AutomatedBattleSystem=on` ist der Standardwert und wurde in system.dat.default ergänzt. `$clear_battle` ruft bei aktiviertem automatischem Kampfsystem den Helfer `$system.start.newbattle` auf. Dieser startet den Ankündigungstimer BattleStart; seine konkrete Implementierung und Zeitparameter werden später festgelegt. Die fünfminütige Prüfung durch system.autobattle.timercheck bleibt unverändert: Bei offenem oder aktivem Kampf, deaktiviertem System oder vorhandenem BattleStart-Timer erfolgt keine erneute Bereinigung. Fehlt der Timer und sind die übrigen Voraussetzungen erfüllt, ruft sie clear_battle erneut auf, welches die Bereinigung und den nächsten Ankündigungszyklus koordiniert. Keine Änderung der Nutzersnippets, keine Scriptimplementierung oder Laufzeitprüfung. Die SystemDat-Version bleibt während der Entwicklung der noch unveröffentlichten initialen Vorlage unverändert bei 0.1.
