@@ -342,3 +342,26 @@ Der Nutzer hat eine Änderung an recalc_totalbattles ausdrücklich abgelehnt; da
 
 ## Währung der Kopfgeldbelohnung
 Bestätigt: Kopfgeldbelohnungen werden ausschließlich in RedOrbs vergeben. Vorgeschlagen ist ein ganzzahliger Betrag unter `[Bounty] Reward`, mit `0` als Ausgangswert und leerem `Monster` bei fehlendem Kopfgeld. Die endgültige Dateistruktur ist noch zu bestätigen. Keine Datendatei erstellt und kein Script verändert.
+
+## Verbindliche Anfangsstruktur der battlestats.dat
+Die vom Nutzer genehmigte Datei `battlestats.dat` wurde im Hauptverzeichnis mit folgender Struktur angelegt:
+
+```ini
+[battle]
+TotalWins=0
+TotalLoss=0
+TotalDraws=0
+TotalBattles=0
+GameDays=0
+
+[AIBattles]
+npc=0
+monster=0
+totalBattles=0
+
+[Bounty]
+Monster=
+Reward=0
+```
+
+10 Schlüssel in 3 Sections. Reward bezeichnet ausschließlich RedOrbs. Weitere Einträge erst bei konkretem Bedarf. Der Helfer recalc_totalbattles bleibt unverändert. Keine MSL-Implementierung oder Laufzeitprüfung.
