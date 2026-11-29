@@ -431,3 +431,6 @@ on 3:NICK: { .auser 1 $nick | mode %battlechan -v $newnick | .flush 1 }
 ```
 
 Vorgesehen zur Behandlung von Nicknamewechseln angemeldeter Spieler. Verhalten bei Administratoren mit Level 50 und tatsächliche Event-Level-Semantik sowie Benutzerlistenbereinigung vor Implementierung abklären. Keine eigenmächtige Codeänderung, keine Scriptimplementierung oder Laufzeitprüfung.
+
+## ON NICK: Administrator-Ausnahme
+Bestätigt: Ein bisheriger Administrator darf Level 50 beim Nicknamewechsel behalten, sofern der neue Nickname sowohl in der Administratorliste als auch als Spielercharakter registriert ist. Andernfalls verliert er Level 50. Maßgeblich ist `$newnick`; die verbindliche Administratorvariable bleibt `%bot.admin`, geladen aus `[system] BotAdmin` in system.dat (Tokenwert 46). Vorgesehene Prüfungen: `$istok(%bot.admin,$newnick,46)` und `$isfile($char($newnick))`. Die genaue Übertragung der Berechtigung, Kanalmodi und sichere Identitätsprüfung werden später abgestimmt. Das bisherige ON-NICK-Snippet bleibt unverändert. Keine Scriptimplementierung oder Laufzeitprüfung.
