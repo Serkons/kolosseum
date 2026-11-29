@@ -146,3 +146,47 @@ ON DISCONNECT enthält exakt folgende Nutzervorgabe:
 ```
 
 Die vorherige Empfehlung, Level 50 beim Disconnect zu erhalten, ist damit verworfen. Keine eigenmächtige Änderung der Befehle oder ihrer Reihenfolge. Die erneute Vergabe von Level 50 nach Wiederverbindung und die genaue Eventeinbindung sind mit dem Nutzer vor Implementierung abzustimmen. Bei Unklarheiten vor Änderungen nachfragen. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## ON JOIN und Wiedervergabe des Administratorlevels
+Bestätigt: Keine Vergabe von Level 50 beim ON CONNECT. Die Prüfung erfolgt später beim ON JOIN. Folgende Nutzersnippets dienen als Referenz, ohne eigenmächtige Änderungen an Befehlen oder Bedingungen:
+
+```mirc
+on 1:JOIN:%battlechan:{ 
+ .auser 1 $nick | .flush 1
+
+ if ($isfile($char($nick)) = $true) {
+   var %custom.title = $readini($char($nick), Description, CustomTitle)
+   $set_chr_name($nick) | $display.message(10 $+ %real.name %custom.title  $+  $readini($char($nick), Descriptions, Char), global)
+   var %bot.admins $readini(system.dat, system, bot.owner)
+   if ($istok(%bot.admins,$nick,46) = $true) {  .auser 50 $nick }
+
+   mode %battlechan +v $nick
+ }
+}
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Ermittelt den Charakter Realname
+; name
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+set_chr_name {
+ set %real.name $readini($char($1), BaseStats, Name)
+ set %file $char($1)
+ set %file.name $remove(%file, " $+ $mircdir $+ characters\, .char $+ ")
+ if (%real.name = $null) { set %real.name $1 | return }
+ else { return }
+}
+
+;;;;;;;; Nachrichtenvermittlung
+;; $1 Nachricht
+;; $2 Ziel
+;; $3 nur zutreffend für private nachrichten.
+;; Anwendung $display.message(Text,ziel)
+display.message {
+ var %message.to.display = $1
+ var %target = $2
+ if (%target == global) { msg %battlechan %message.to.display }
+ if (%target == private) && ($3 != null) { msg $3 %message.to.display }
+}
+```
+
+Nachrichtenvermittlung: global sendet an %battlechan, private an den dritten Parameter. set_chr_name ermittelt BaseStats Name mit Rückfall auf den übergebenen Namen. Offene Abgleiche vor Implementierung: `bot.owner` gegenüber vereinbartem `BotAdmin`, Nickname-Prüfung allein authentifiziert keinen Administrator, Voice beim JOIN gegenüber bisheriger Voice-Vergabe nach Login, CustomTitle unter Description gegenüber bestehender Section Descriptions, fest eingetragener characters-Pfad, Prüfung des dritten Nachrichtenparameters. Die JOIN-Logik wird später mit dem Nutzer abgestimmt. Keine Scriptimplementierung oder Laufzeitprüfung.
