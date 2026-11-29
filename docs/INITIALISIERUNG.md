@@ -365,3 +365,6 @@ Reward=0
 ```
 
 10 Schlüssel in 3 Sections. Reward bezeichnet ausschließlich RedOrbs. Weitere Einträge erst bei konkretem Bedarf. Der Helfer recalc_totalbattles bleibt unverändert. Keine MSL-Implementierung oder Laufzeitprüfung.
+
+## ON JOIN: Begrüßung neuer Besucher
+Bestätigt: Nur Nutzer ohne vorhandene Charakterdatei erhalten beim Kanalbeitritt eine freundliche Begrüßung mit kurzer Anweisung zur Registrierung über `!neuer charakter`. Bereits registrierte Spieler erhalten diese Registrierungsmeldung nicht; für sie gilt die bisher vorgesehene Ausgabe von Charaktername, optionalem CustomTitle und Charakterbeschreibung. Der Nachrichtentext wird später zentral in translation.dat verwaltet und über display.message ausgegeben. Genaue Formulierung, Behandlung archivierter Charaktere und weitere JOIN-Prüfungen werden später abgestimmt. Das ursprüngliche JOIN-Snippet bleibt unverändert. Keine Scriptimplementierung.
