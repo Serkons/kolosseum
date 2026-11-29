@@ -79,3 +79,16 @@ clr_passhurt { writeini $char($1) Info Passhurt 0 | unset %passhurt | return }
 ```
 
 Zusätzliche vorgeschlagene Helfer: `summon_path`, `dungeon_path`, `db_path`, `lst_path`, `txt_path`, `help_path`, `documentation_path`, `template_path`, `helpfile`, `templatefile`; für Anmeldeversuche `passhurt_stage`, `clr_passhurt_stage`, `inc_passhurt`. Der Nutzer erlaubt zusätzliche sinnvolle Helfer, nicht eigenmächtige Änderungen an bestehenden Snippets. Details der neuen Helfer werden später festgelegt. Offene Abweichungen: `lstfile` verwendet `lsts\` statt des vereinbarten `lst\`; `txtfile`, `dbfile`, `dungeonfile` verwenden feste Verzeichnisse statt Konfigurationsvariablen; `zapped` verwendet einen festen Unterordner, `zap_path` setzt einen relativen Unterordner voraus. Vor Anpassungen ausdrückliche Zustimmung einholen. Passwort-Hash und globale Variablen später sicher behandeln. Keine Scriptimplementierung.
+
+## Genehmigte Anpassungen der fünf Pfadhelfer
+Der Nutzer hat ausdrücklich die Umstellung der fünf Helfer auf die vorgesehenen Verzeichnisvariablen genehmigt. Die ursprüngliche Vorlage bleibt als Referenz erhalten; für die spätere Implementierung gelten folgende Fassungen:
+
+```mirc
+zapped { return " $+ $mircdir $+ %player_folder $+ %zapped_folder $+ $1 $+ .char" }
+lstfile { return " $+ $mircdir $+ %list_folder $+ $1" }
+txtfile {  return " $+ $mircdir $+ %text_folder $+ $1" }
+dbfile { return " $+ $mircdir $+ %db_folder $+ $1" }
+dungeonfile { return " $+ $mircdir $+ %dungeon_folder $+ $1 $+ .dungeon $+ " }
+```
+
+Pfadkonvention für diese Fassungen: Die Verzeichnisvariablen enthalten relative Pfade mit abschließendem Backslash. `%zapped_folder` enthält nur den relativen Unterordner `Zapped\`, da `%player_folder` bereits vorangestellt wird; dadurch bleibt auch der ursprüngliche `zap_path` unverändert verwendbar. Die Konfigurationswerte selbst bleiben unverändert. Alle übrigen Nutzersnippets bleiben unverändert. Noch keine Scriptimplementierung oder Laufzeitprüfung.
