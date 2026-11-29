@@ -401,3 +401,6 @@ on 1:PART:%battlechan:.auser 1 $nick | .flush 1
 ```
 
 Keine zusätzlichen Aktionen oder Meldungen im PART-Event. Behandlung eines Spielers, der während eines laufenden Kampfes den Kanal verlässt, bleibt für die spätere Kampfsystemplanung offen. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Abschluss ON QUIT
+Bestätigt: Das ON QUIT-Event enthält ausschließlich die unveränderte Anweisung `.auser 1 $nick | .flush 1`. Keine weiteren Aktionen oder Verabschiedungsmeldungen. Die Bereinigung bei einem Verbindungsabbruch des Bots wird getrennt im ON DISCONNECT behandelt. Diese Festlegung präzisiert frühere allgemeine Aussagen zur Systembereinigung beim Quit. Keine Scriptimplementierung oder Laufzeitprüfung.
