@@ -83,6 +83,7 @@ TechHits=0
 LimitBreaksPerformed=0
 
 [Info]
+flag=player
 Gender=his
 Gender2=him
 password=
