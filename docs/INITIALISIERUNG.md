@@ -128,3 +128,6 @@ Bestätigt: Gegnerdateien enthalten unter `[Info]` den Schlüssel `flag`. Festge
 
 ## Einheitliche Charaktertyp-Kennzeichnung
 Bestätigt: `[Info] flag=player` kennzeichnet echte Spielercharaktere und wurde in `Characters/to_make/new_char.char` ergänzt. Weitere verbindliche Werte sind `monster`, `boss`, `npc` und `summon`. Bei der Systembereinigung werden Spieler-Kampfwerte zurückgesetzt; eindeutig gekennzeichnete temporäre Gegner-, NPC- und Beschwörungskopien direkt unter Characters werden entfernt. Unbekannte oder fehlende Flags werden protokolliert und berechtigen nicht zur Löschung. Originale, Archive und Vorlagen bleiben unangetastet. Keine Scriptimplementierung oder Löschung vorgenommen.
+
+## Bereinigung temporärer Kampfdateien
+Bestätigt: Bei einem Kampf- oder Verbindungsabbruch entfernt `system_cleanup` die temporären Dateien `battle.dat` und `lst/turnorder.lst` (Listenverzeichnis gemäß Systemkonfiguration). Beim nächsten Kampf werden beide neu erstellt. Vorgesehene Reihenfolge: Kampftimer beenden, Charakterdateien bereinigen, temporäre Kampfdateien entfernen, Kampfvariablen zurücksetzen. Die genaue Fehlerbehandlung und Aufrufreihenfolge werden bei der Implementierung geprüft. Keine Dateien tatsächlich gelöscht und kein Script implementiert.
