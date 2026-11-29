@@ -26,3 +26,18 @@ Die Operatoren und Schreibweise sind unverändert zu übernehmen. Der Helfer `$i
 
 ## Versionierte Systemkonfiguration
 Neue zentrale Datei `version.ver` mit `[versions]`, `Bot=1.0`, `systemdat=0.1` gemäß Nutzerbeispiel. Der Helfer `system.dat.version` liest den Schlüssel `systemdat` aus dieser Datei; bei fehlendem Wert meldet er einen Fehler und liefert 0. `system_defaults_check` liest die bisherige Version aus `[version] SystemDatVersion` in `system.dat`. Nur wenn diese von `$system.dat.version` abweicht, erfolgt die Prüfung sämtlicher vorgesehenen Konfigurationsschlüssel und die Ergänzung fehlender Einträge mit Standardwerten. Vorhandene individuelle Einstellungen sollen erhalten bleiben. Nach erfolgreicher Prüfung wird innerhalb des Versionsblocks `writeini system.dat version SystemDatVersion $system.dat.version` ausgeführt. Weitere Initialisierungsaufgaben und Dateien werden bei Bedarf ergänzt. Die Versionsdatei und der Versionsschlüssel im Konfigurationstemplate wurden noch nicht angelegt. Offene Punkte: Abgleich Bot=1.0 mit BotVersion=1.0Beta, Bootstrap der Aliasdatei, Umgang mit absichtlich leeren Werten und fehlerhafter Versionsdatei, genaue Modulliste und Ladeverhalten. Nutzersnippets sind unveränderte Referenzen; keine eigenmächtigen Codeänderungen. Keine Scriptimplementierung.
+
+## Versionshelfer battle.version
+Verbindliche unveränderte Nutzervorgabe:
+
+```mirc
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Version des Bots bot
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+battle.version {  
+  if ($readini(version.ver, versions, Bot) = $null) { echo -a 04ERROR: version.ver ist entweder nicht vorhanden oder beschädigt! | return 1.0Beta }
+  else { return $readini(version.ver, versions, Bot) } 
+}
+```
+
+Der Helfer liest `[versions] Bot` aus `version.ver` und liefert bei fehlendem Wert nach Fehlermeldung `1.0Beta`. Vorgesehener Speicherort ist `systemaliasses.als`, gemeinsam mit `system.dat.version`. Verwendung unter anderem in Startmeldung und Titelleiste. Die konkrete Anfangsversion der Versionsdatei und die Ergänzung von `[version]` in `system.dat.default` sind noch nicht ausdrücklich bestätigt. Keine Script- oder Konfigurationsänderung.
