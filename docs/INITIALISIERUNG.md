@@ -44,3 +44,38 @@ Der Helfer liest `[versions] Bot` aus `version.ver` und liefert bei fehlendem We
 
 ## Verbindliche Versionsdateien
 Die zentrale `version.ver` wurde mit `[versions]`, `Bot=1.0Beta` und `systemdat=0.1` angelegt. In `system.dat.default` wurde der redundante Schlüssel `[system] BotVersion` entfernt und `[version] SystemDatVersion=0.1` ergänzt. Die Versionsdatei ist die Quelle der aktuellen Bot- und Konfigurationsversion; die SystemDatVersion in der individuellen system.dat kennzeichnet die installierte Konfigurationsstruktur. Diese Festlegung ersetzt frühere abweichende Versionsvorschläge. Beide Versionshelfer bleiben unverändert; keine Scriptimplementierung.
+
+## Verzeichnisvariablen und zentrale Helfer
+Die vorgeschlagene Zuordnung ist grundsätzlich bestätigt: `%player_folder` = CharacterFolder, `%boss_folder` = BossFolder, `%monster_folder` = MonsterFolder, `%npc_folder` = NPCFolder, `%summon_folder` = SummonsFolder, `%dungeon_folder` = DungeonFolder, `%db_folder` = DBFolder, `%list_folder` = listFolder, `%text_folder` = TextFolder, `%help_folder` = HelpFolder, `%documentation_folder` = DocumentationsFolder. Unterverzeichnisse: `%zapped_folder` und `%template_folder`, abgeleitet vom Charakterverzeichnis. Die genaue relative oder vollständige Pfadsemantik muss vor Implementierung abgestimmt werden, da `zap_path` den Spielerpfad bereits voranstellt.
+
+Originale Nutzervorlage (unverändert, nicht getestet oder implementiert):
+
+```mirc
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Pfadhelfer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+char { return " $+ $mircdir $+ %player_folder $+ $1 $+ .char" }
+boss { return " $+ $mircdir $+ %boss_folder $+ $1 $+ .char" } 
+mon { return " $+ $mircdir $+ %monster_folder $+ $1 $+ .char" }
+npc { return " $+ $mircdir $+ %npc_folder $+ $1 $+ .char" }
+summon { return " $+ $mircdir $+ %summon_folder $+ $1 $+ .char" } 
+zapped { return " $+ $mircdir $+ %player_folder $+ zapped $+ \ $+ $1 $+ .char" }
+lstfile { return " $+ $mircdir $+ lsts\ $+ $1" }
+txtfile {  return " $+ $mircdir $+ txts\ $+ $1" }
+dbfile { return " $+ $mircdir $+ dbs\ $+ $1" }
+dungeonfile { return " $+ $mircdir $+ dungeons\ $+ $1 $+ .dungeon $+ " }
+char_path { return " $+ $mircdir $+ %player_folder $+ " }
+mon_path { return " $+ $mircdir $+ %monster_folder $+ " }
+boss_path { return " $+ $mircdir $+ %boss_folder $+ " }
+npc_path { return " $+ $mircdir $+ %npc_folder $+ " }
+zap_path { return " $+ $mircdir $+ %player_folder $+ %zapped_folder $+ " }
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Password aliases
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+password { set %password $readini($char($1), n, Info, Password) }
+passhurt { set %passhurt $readini($char($1), Info, Passhurt) | return }
+clr_passhurt { writeini $char($1) Info Passhurt 0 | unset %passhurt | return }
+```
+
+Zusätzliche vorgeschlagene Helfer: `summon_path`, `dungeon_path`, `db_path`, `lst_path`, `txt_path`, `help_path`, `documentation_path`, `template_path`, `helpfile`, `templatefile`; für Anmeldeversuche `passhurt_stage`, `clr_passhurt_stage`, `inc_passhurt`. Der Nutzer erlaubt zusätzliche sinnvolle Helfer, nicht eigenmächtige Änderungen an bestehenden Snippets. Details der neuen Helfer werden später festgelegt. Offene Abweichungen: `lstfile` verwendet `lsts\` statt des vereinbarten `lst\`; `txtfile`, `dbfile`, `dungeonfile` verwenden feste Verzeichnisse statt Konfigurationsvariablen; `zapped` verwendet einen festen Unterordner, `zap_path` setzt einen relativen Unterordner voraus. Vor Anpassungen ausdrückliche Zustimmung einholen. Passwort-Hash und globale Variablen später sicher behandeln. Keine Scriptimplementierung.
