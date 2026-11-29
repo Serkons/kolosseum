@@ -217,3 +217,46 @@ Unverändert dokumentiert. Durch die ausdrücklich vom Nutzer gelieferte Ausbess
 
 ## Automatischer Kanalbeitritt
 Bestätigt: Beim ON CONNECT-Event erfolgt der automatische Beitritt zu `%battlechan` zwei Sekunden nach der Serververbindung. Vorgeschlagene Umsetzung: `/.timerJoin 1 2 join %battlechan`. Die feste Verzögerung setzt keine ausdrückliche NickServ-Bestätigung voraus. Der benannte Timer ist bei einem Disconnect vor seiner Ausführung bei der Bereinigung zu berücksichtigen. Keine Änderung bestehender Nutzersnippets, keine Scriptimplementierung oder Laufzeitprüfung.
+
+
+## Automatisches Kampfsystem und Keep-Alive
+Bestätigt: Die Timer werden beim ON CONNECT gestartet, nicht beim JOIN. Unveränderte Nutzervorgabe:
+
+```mirc
+; Einen „Keep-Alive“-Timer starten.
+/.timerAutomatedBattleTimerCheck 0 300 /system.autobattle.timercheck
+```
+
+```mirc
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Ein Timer führt dies alle 5
+; Minuten aus. Dies startet
+; den Bot neu, falls er hängen bleibt.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+system.autobattle.timercheck {
+  if (%battleisopen = on) { return }
+  if (%battleis = on) { return }
+  if ($readini(system.dat, system, automatedbattlesystem) = off) { return }
+
+  var %battlestart.timer.secs $timer(battlestart).secs
+  if (%battlestart.timer.secs = $null) { $clear_battle }
+}
+```
+
+Der Helfer stößt bei fehlendem BattleStart-Timer und nicht aktivem bzw. offenem Kampf die Wiederherstellung des Kampfablaufs an; er startet nicht unmittelbar mIRC neu. Der neue Konfigurationsschlüssel automatedbattlesystem und dessen Standardwert sind noch abzustimmen. Das Snippet prüft ausdrücklich auf off, nicht auf on.
+
+### clear_battle
+Zentraler Koordinationshelfer gemäß Nutzervorgabe, der weitere spezialisierte Helfer aufruft: Kampftimer durch clear_timers beenden, Schatzgoblin im Kampf prüfen und mit einer später festzulegenden Wahrscheinlichkeit Schatzdungeon auslösen, Kampfinformationen entfernen, gesetzte Kampfvariablen durch clear_variables bereinigen, erreichtes Kopfgeld prüfen, temporäre Kampftextdateien entfernen, bei aktiviertem automatischem Kampfsystem nächsten Kampf durch weitere Helfer ankündigen, Eroberungszusammenfassung aufrufen, Shop-NPC-Status einschließlich Entführungen prüfen, neues Kopfgeld festlegen, Auktionshausstatus und Drachen-Events prüfen. Weitere Aufgaben folgen mit den jeweiligen Spielsystemen. Die Reihenfolge und Abgrenzung gegenüber system_cleanup beim Disconnect sind noch festzulegen, insbesondere damit bei Verbindungsabbruch keine neuen Kämpfe oder Ereignisse ausgelöst werden.
+
+### clear_timers
+Unveränderte Nutzervorgabe:
+
+```mirc
+alias clear_timers {
+  /.timerBattleStart off
+  /.timerBattleNext off
+  /.timerBattleBegin off
+}
+```
+
+Weitere Kampftimer werden später ergänzt. Vorgeschlagen: Keep-Alive-Timer bei gewöhnlicher Kampfbereinigung weiterlaufen lassen, bei Disconnect hingegen beenden. Keine Änderung der gelieferten Snippets, keine Scriptimplementierung oder Laufzeitprüfung.
