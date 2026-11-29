@@ -202,3 +202,15 @@ Option A bestätigt: Die Wahl des IRC-Netzwerks und der Verbindungsaufbau bleibe
 
 ## Abschluss der Initialisierung
 Bestätigt: Eine übersichtliche, dynamisch ermittelte Systemübersicht im mIRC-Statusfenster zeigt Botversion, SystemDat-Version, Ergebnisse der Verzeichnis-, Modul-, Kampf- und Lizenzinitialisierung, BotName, BotAdmin, BattleChan sowie Fehler- und Warnungsanzahl. Keine Kennwörter anzeigen. Fehlende Module führen gemäß bisheriger Festlegung zu eingeschränkter Betriebsbereitschaft. Vorgesehene Statusmeldungen: betriebsbereit, eingeschränkt betriebsbereit und bei zwingenden fehlenden Komponenten Initialisierung abgebrochen. Die IRC-Verbindung bleibt dem Betreiber überlassen. Die genaue Darstellung und Zählerimplementierung werden bei der Programmierung festgelegt. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## NickServ-Helfer identifytonickserv
+Verbindliche Nutzervorlage für `systemaliasses.als`:
+
+```mirc
+identifytonickserv {
+  var %bot.pass $readini(system.dat, system, botpass)
+  if (%bot.pass != $null) { /.msg nickserv identify %bot.pass }
+}
+```
+
+Unverändert dokumentiert. Offener Abgleich: Der Helfer prüft nur auf einen leeren Wert, nicht auf den zuvor vereinbarten Platzhalter `none`. Ohne zusätzliche Prüfung beim Aufruf würde auch `none` an NickServ gesendet. Vor einer Änderung ausdrücklich Rücksprache mit dem Nutzer halten. Keine Scriptimplementierung oder Laufzeitprüfung.
