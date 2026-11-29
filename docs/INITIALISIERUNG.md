@@ -92,3 +92,6 @@ dungeonfile { return " $+ $mircdir $+ %dungeon_folder $+ $1 $+ .dungeon $+ " }
 ```
 
 Pfadkonvention für diese Fassungen: Die Verzeichnisvariablen enthalten relative Pfade mit abschließendem Backslash. `%zapped_folder` enthält nur den relativen Unterordner `Zapped\`, da `%player_folder` bereits vorangestellt wird; dadurch bleibt auch der ursprüngliche `zap_path` unverändert verwendbar. Die Konfigurationswerte selbst bleiben unverändert. Alle übrigen Nutzersnippets bleiben unverändert. Noch keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Dynamische Anlage von BotName und BotPass
+Eine vorherige Aufnahme der Schlüssel BotName und BotPass in system.dat.default ist nicht erforderlich. Das ursprüngliche START-Event fragt fehlende Werte ab und legt die Schlüssel über writeini in der individuellen system.dat an. Für eine leere Kennworteingabe gilt die bereits dokumentierte Vorgabe `none`; der Schreibfehler im ursprünglichen Snippet bleibt bei der späteren Implementierung zu berücksichtigen. Die Vorlage bleibt unverändert. Keine Änderung an Nutzersnippets oder Implementierung.
