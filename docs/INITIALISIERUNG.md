@@ -392,3 +392,12 @@ Bestätigt: Kolosseum ignoriert seinen eigenen Kanalbeitritt vollständig. Keine
 
 ## ON JOIN: Keine Meldungen für registrierte Spieler
 Verbindliche Korrektur der bisherigen JOIN-Planung: Registrierte Spieler erhalten beim Kanalbeitritt weder eine Begrüßung noch eine Charakterbeschreibung noch eine private Anmeldeerinnerung. Auch administrative Berechtigungsprüfungen benötigen keine Begrüßungsmeldung. Die bisherigen Regelungen für neue Besucher, archivierte Charaktere und den eigenen Bot bleiben bestehen. Diese Festlegung ersetzt frühere Vorschläge zur Ausgabe von Charaktername, CustomTitle und Charakterbeschreibung beim JOIN. Die Charakterbeschreibung beim Kampfbeitritt ist davon nicht betroffen. Die konkrete Anpassung des historischen JOIN-Snippets erfolgt bei der Implementierung; keine eigenmächtige Codeänderung oder Laufzeitprüfung.
+
+## Abschluss ON JOIN und ON PART
+Die Planung des ON JOIN ist vom Nutzer abgeschlossen. Für ON PART gilt ausschließlich folgende unveränderte Codevorgabe:
+
+```mirc
+on 1:PART:%battlechan:.auser 1 $nick | .flush 1
+```
+
+Keine zusätzlichen Aktionen oder Meldungen im PART-Event. Behandlung eines Spielers, der während eines laufenden Kampfes den Kanal verlässt, bleibt für die spätere Kampfsystemplanung offen. Keine Scriptimplementierung oder Laufzeitprüfung.
