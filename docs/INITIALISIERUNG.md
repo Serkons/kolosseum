@@ -339,3 +339,6 @@ battlestats.dat verwaltet globale Kampfstatistiken und KI-Kampfstatistiken. Spie
 
 ## Festlegungen zu battlestats.dat
 Der Nutzer hat eine Änderung an recalc_totalbattles ausdrücklich abgelehnt; das ursprüngliche Snippet bleibt vollständig unverändert, einschließlich `inc %total.draws %total.draws`. battlestats.dat dient globalen Kampfstatistiken und speichert zusätzlich das aktuelle Kopfgeldmonster und die Kopfgeldbelohnung. Vorgeschlagene Struktur für das Kopfgeld: `[Bounty]` mit `Monster=` und `Reward=`; genaue Schlüsselbezeichnungen und Belohnungsformat sind noch abzustimmen. Weitere Daten werden erst bei konkretem Bedarf ergänzt. Keine Datendatei erstellt und kein Script implementiert.
+
+## Währung der Kopfgeldbelohnung
+Bestätigt: Kopfgeldbelohnungen werden ausschließlich in RedOrbs vergeben. Vorgeschlagen ist ein ganzzahliger Betrag unter `[Bounty] Reward`, mit `0` als Ausgangswert und leerem `Monster` bei fehlendem Kopfgeld. Die endgültige Dateistruktur ist noch zu bestätigen. Keine Datendatei erstellt und kein Script verändert.
