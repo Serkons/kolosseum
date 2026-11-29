@@ -389,3 +389,6 @@ Bestätigt: Beim Kanalbeitritt wird zunächst auf einen aktiven Spielercharakter
 
 ## ON JOIN: Eigener Kanalbeitritt
 Bestätigt: Kolosseum ignoriert seinen eigenen Kanalbeitritt vollständig. Keine Begrüßungs- oder Registrierungsmeldung. Vorgesehene Prüfung unmittelbar zu Beginn des JOIN-Events, vor der Benutzerlistenverwaltung: `if ($nick = $me) { return }`. Bestehende Nutzersnippets bleiben unverändert; keine Scriptimplementierung oder Laufzeitprüfung.
+
+## ON JOIN: Keine Meldungen für registrierte Spieler
+Verbindliche Korrektur der bisherigen JOIN-Planung: Registrierte Spieler erhalten beim Kanalbeitritt weder eine Begrüßung noch eine Charakterbeschreibung noch eine private Anmeldeerinnerung. Auch administrative Berechtigungsprüfungen benötigen keine Begrüßungsmeldung. Die bisherigen Regelungen für neue Besucher, archivierte Charaktere und den eigenen Bot bleiben bestehen. Diese Festlegung ersetzt frühere Vorschläge zur Ausgabe von Charaktername, CustomTitle und Charakterbeschreibung beim JOIN. Die Charakterbeschreibung beim Kampfbeitritt ist davon nicht betroffen. Die konkrete Anpassung des historischen JOIN-Snippets erfolgt bei der Implementierung; keine eigenmächtige Codeänderung oder Laufzeitprüfung.
