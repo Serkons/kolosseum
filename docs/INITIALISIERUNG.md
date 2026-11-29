@@ -368,3 +368,12 @@ Reward=0
 
 ## ON JOIN: Begrüßung neuer Besucher
 Bestätigt: Nur Nutzer ohne vorhandene Charakterdatei erhalten beim Kanalbeitritt eine freundliche Begrüßung mit kurzer Anweisung zur Registrierung über `!neuer charakter`. Bereits registrierte Spieler erhalten diese Registrierungsmeldung nicht; für sie gilt die bisher vorgesehene Ausgabe von Charaktername, optionalem CustomTitle und Charakterbeschreibung. Der Nachrichtentext wird später zentral in translation.dat verwaltet und über display.message ausgegeben. Genaue Formulierung, Behandlung archivierter Charaktere und weitere JOIN-Prüfungen werden später abgestimmt. Das ursprüngliche JOIN-Snippet bleibt unverändert. Keine Scriptimplementierung.
+
+## ON JOIN: Korrigierte administrative Modusvergabe
+Der Nutzer hat die ursprüngliche separate Voice-Vergabe beim JOIN ausdrücklich korrigiert. Verbindliche neue Codevorgabe, unverändert:
+
+```mirc
+if ($istok(%bot.owners,$nick,46) = $true) {  .auser 50 $nick | mode %battlechan +oa $nick }
+```
+
+Die separate Anweisung `mode %battlechan +v $nick` entfällt beim JOIN. Normale Spieler erhalten Voice weiterhin erst nach erfolgreicher Anmeldung. Die neue Vorgabe ersetzt die entsprechenden Anweisungen im historischen JOIN-Snippet. Offene Abgleiche: Initialisierung von `%bot.owners` aus BotAdmin, sichere Identitätsprüfung und erforderliche Kanalmodusparameter bzw. Berechtigungen des Bots. Keine eigenmächtige Korrektur der neuen Vorgabe. Keine Scriptimplementierung oder Laufzeitprüfung.
