@@ -373,7 +373,10 @@ Bestätigt: Nur Nutzer ohne vorhandene Charakterdatei erhalten beim Kanalbeitrit
 Der Nutzer hat die ursprüngliche separate Voice-Vergabe beim JOIN ausdrücklich korrigiert. Verbindliche neue Codevorgabe, unverändert:
 
 ```mirc
-if ($istok(%bot.owners,$nick,46) = $true) {  .auser 50 $nick | mode %battlechan +oa $nick }
+if ($istok(%bot.admin,$nick,46) = $true) {  .auser 50 $nick | mode %battlechan +oa $nick }
 ```
 
-Die separate Anweisung `mode %battlechan +v $nick` entfällt beim JOIN. Normale Spieler erhalten Voice weiterhin erst nach erfolgreicher Anmeldung. Die neue Vorgabe ersetzt die entsprechenden Anweisungen im historischen JOIN-Snippet. Offene Abgleiche: Initialisierung von `%bot.owners` aus BotAdmin, sichere Identitätsprüfung und erforderliche Kanalmodusparameter bzw. Berechtigungen des Bots. Keine eigenmächtige Korrektur der neuen Vorgabe. Keine Scriptimplementierung oder Laufzeitprüfung.
+Die separate Anweisung `mode %battlechan +v $nick` entfällt beim JOIN. Normale Spieler erhalten Voice weiterhin erst nach erfolgreicher Anmeldung. Die neue Vorgabe ersetzt die entsprechenden Anweisungen im historischen JOIN-Snippet. Offene Abgleiche: sichere Identitätsprüfung und erforderliche Kanalmodusparameter bzw. Berechtigungen des Bots. Keine eigenmächtige Korrektur der neuen Vorgabe. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Verbindliche Administratorvariable
+Bestätigt: `%bot.admin` ist die einheitliche globale Variable für die Administratorenliste. Sie wird beim ON START aus `[system] BotAdmin` mittels `set %bot.admin $readini(system.dat, system, BotAdmin)` geladen. ON JOIN nutzt dieselbe Variable in `$istok(%bot.admin,$nick,46)`. Mehrere Nicknames werden durch Punkt (Tokenwert 46) getrennt. Frühere Bezeichnungen `%bot.owner`, `%bot.owners` und `%bot.admins` in historischen Snippets sind nicht maßgeblich. Die ausdrücklich genehmigte Anpassung der aktuellen JOIN-Codevorgabe betrifft ausschließlich die Variablenbezeichnung; alle übrigen Befehle bleiben unverändert. Keine Scriptimplementierung oder Laufzeitprüfung.
