@@ -28,6 +28,7 @@ Stand: 28.11.2026. Die Dateinamen sind vorgemerkt; Module werden erst bei Bedarf
 | `system.dat.default` | Standardkonfiguration; beim Start einlesen und intern speichern |
 | `systemaliasses.als` | Allgemeine Systemhelfer und Funktionen |
 | `techs.mrc` | Befehle und Helfer für Techniken |
+| `todo.mrc` | Optionale interne To-do-Verwaltung (Level 100), einschließlich sortlist, todo-fix, todo-fertig und todo-neu |
 | `translation.dat` | Externe spielerseitige Textphrasen gemäß vorheriger Vereinbarung |
 
 ## Vorgabe für `errorcheck.als`
