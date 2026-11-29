@@ -41,3 +41,6 @@ battle.version {
 ```
 
 Der Helfer liest `[versions] Bot` aus `version.ver` und liefert bei fehlendem Wert nach Fehlermeldung `1.0Beta`. Vorgesehener Speicherort ist `systemaliasses.als`, gemeinsam mit `system.dat.version`. Verwendung unter anderem in Startmeldung und Titelleiste. Die konkrete Anfangsversion der Versionsdatei und die Ergänzung von `[version]` in `system.dat.default` sind noch nicht ausdrücklich bestätigt. Keine Script- oder Konfigurationsänderung.
+
+## Verbindliche Versionsdateien
+Die zentrale `version.ver` wurde mit `[versions]`, `Bot=1.0Beta` und `systemdat=0.1` angelegt. In `system.dat.default` wurde der redundante Schlüssel `[system] BotVersion` entfernt und `[version] SystemDatVersion=0.1` ergänzt. Die Versionsdatei ist die Quelle der aktuellen Bot- und Konfigurationsversion; die SystemDatVersion in der individuellen system.dat kennzeichnet die installierte Konfigurationsstruktur. Diese Festlegung ersetzt frühere abweichende Versionsvorschläge. Beide Versionshelfer bleiben unverändert; keine Scriptimplementierung.
