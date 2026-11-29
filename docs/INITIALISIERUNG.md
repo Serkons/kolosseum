@@ -434,3 +434,12 @@ Vorgesehen zur Behandlung von Nicknamewechseln angemeldeter Spieler. Verhalten b
 
 ## ON NICK: Administrator-Ausnahme
 Bestätigt: Ein bisheriger Administrator darf Level 50 beim Nicknamewechsel behalten, sofern der neue Nickname sowohl in der Administratorliste als auch als Spielercharakter registriert ist. Andernfalls verliert er Level 50. Maßgeblich ist `$newnick`; die verbindliche Administratorvariable bleibt `%bot.admin`, geladen aus `[system] BotAdmin` in system.dat (Tokenwert 46). Vorgesehene Prüfungen: `$istok(%bot.admin,$newnick,46)` und `$isfile($char($newnick))`. Die genaue Übertragung der Berechtigung, Kanalmodi und sichere Identitätsprüfung werden später abgestimmt. Das bisherige ON-NICK-Snippet bleibt unverändert. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Abschluss ON EXIT
+Verbindliche unveränderte Nutzervorgabe:
+
+```mirc
+on 1:EXIT: { .auser 1 $nick | .flush 1 | .flush 3 | .flush 50 | .flush 100 }
+```
+
+Keine zusätzliche Systembereinigung im ON EXIT. Der Nutzer verweist auf die Initialisierung durch system_defaults_check beim START und die vorgesehenen Prüfungen und Timer beim CONNECT. Die frühere Empfehlung, system_cleanup zusätzlich beim EXIT aufzurufen, ist verworfen. Die genaue Bedeutung von Level 100 und die Event-spezifische Verfügbarkeit von $nick bleiben für die spätere Besprechung offen; keine eigenmächtige Codeänderung. Keine Scriptimplementierung oder Laufzeitprüfung.
