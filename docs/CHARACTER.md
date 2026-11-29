@@ -444,3 +444,6 @@ Der administrative Befehl `!clear zapped folder` (Level 50) leitet die endgülti
 
 ## Einheitliche Charaktertyp-Kennzeichnung
 Bestätigt: `[Info] flag=player` kennzeichnet echte Spielercharaktere und wurde in `Characters/to_make/new_char.char` ergänzt. Weitere verbindliche Werte sind `monster`, `boss`, `npc` und `summon`. Bei der Systembereinigung werden Spieler-Kampfwerte zurückgesetzt; eindeutig gekennzeichnete temporäre Gegner-, NPC- und Beschwörungskopien direkt unter Characters werden entfernt. Unbekannte oder fehlende Flags werden protokolliert und berechtigen nicht zur Löschung. Originale, Archive und Vorlagen bleiben unangetastet. Keine Scriptimplementierung oder Löschung vorgenommen.
+
+## Individuelle Charaktertitel (CustomTitle)
+Bestätigt: CustomTitle wird in der jeweiligen Spielerdatei gespeichert und darf ausschließlich durch Administratoren vergeben werden. Normale Spieler dürfen den Titel nicht selbst festlegen. Ein Verwaltungsbefehl wird später entwickelt. Die Ausgabe beim Kanalbeitritt ist im bereitgestellten JOIN-Snippet vorgesehen. Vorgeschlagen ist der Schlüssel `CustomTitle=` unter der bestehenden Section `[Descriptions]`, mit leerem Standardwert. Die genaue Section und die Ergänzung der Charaktervorlage sind noch abzustimmen; das ursprüngliche JOIN-Snippet verwendet `Description` und wurde nicht geändert. Keine Scriptimplementierung.
