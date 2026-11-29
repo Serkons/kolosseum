@@ -8,14 +8,14 @@ BotAdmin=
 BattleChan=
 CharacterFolder=Characters
 BossFolder=Bosses
-MonsterFolder=Monsters
-SummonsFolder=Summons
+MonsterFolder=monsters
+SummonsFolder=summons
 DungeonFolder=Dungeons
 DBFolder=dbs
 listFolder=lst
-TextFolder=txt
-HelpFolder=Help-Files
-DocumentationsFolder=Docs
+TextFolder=txts
+HelpFolder=help-files
+DocumentationsFolder=documentation
 
 [security]
 MaxLoginAttempts=5
