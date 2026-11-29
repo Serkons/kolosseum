@@ -275,3 +275,6 @@ Bestätigt: Nach erfolgreichem Kampfabschluss und Bereinigung durch `$clear_batt
 
 ## Manuelle Kampfankündigung
 Bestätigt: Der administrative Befehl `!start bat` ist für die manuelle Kampfankündigung bei `AutomatedBattleSystem=off` vorgesehen. Zugriffslevel 50 gemäß administrativem Berechtigungskonzept. Vorgeschlagen: Umsetzung in battlecontrol.mrc, Wiederverwendung der regulären Ankündigungshelfer und Beitrittszeit TimeToEnter. Noch abzustimmen: unmittelbare Ankündigung oder Wartezeit, Verhalten bei bereits offenem oder aktivem Kampf und genaue Befehlsimplementierung. Keine Scriptimplementierung oder Konfigurationsänderung.
+
+## Ausführung von !start bat
+Bestätigt: Nach Eingabe von `!start bat` bei deaktivierter automatischer Kampfankündigung wird der zuständige Helfer aufgerufen. Dieser veranlasst die Ankündigungsmeldung, Monstergenerierung und weitere notwendige Berechnungen. Der Befehl selbst dient als Auslöser. Die genaue interne Ablauflogik, Helferbezeichnung und weitere Aufgaben werden bewusst erst bei der Entwicklung des Kampfsystems festgelegt. Keine zusätzlichen Anforderungen vorwegnehmen. Keine Scriptimplementierung oder Konfigurationsänderung.
