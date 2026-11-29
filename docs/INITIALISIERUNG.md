@@ -336,3 +336,6 @@ recalc_totalbattles {
 ```
 
 battlestats.dat verwaltet globale Kampfstatistiken und KI-Kampfstatistiken. Spieltage werden aus der Kampfanzahl geteilt durch acht und gerundet berechnet. Auffälligkeit: inc %total.draws %total.draws verdoppelt die lokale Unentschiedenanzahl statt sie zu TotalBattles zu addieren; Änderung nur nach ausdrücklicher Genehmigung. Keine Datei battlestats.dat angelegt, keine Implementierung oder Laufzeitprüfung.
+
+## Festlegungen zu battlestats.dat
+Der Nutzer hat eine Änderung an recalc_totalbattles ausdrücklich abgelehnt; das ursprüngliche Snippet bleibt vollständig unverändert, einschließlich `inc %total.draws %total.draws`. battlestats.dat dient globalen Kampfstatistiken und speichert zusätzlich das aktuelle Kopfgeldmonster und die Kopfgeldbelohnung. Vorgeschlagene Struktur für das Kopfgeld: `[Bounty]` mit `Monster=` und `Reward=`; genaue Schlüsselbezeichnungen und Belohnungsformat sind noch abzustimmen. Weitere Daten werden erst bei konkretem Bedarf ergänzt. Keine Datendatei erstellt und kein Script implementiert.
