@@ -3,7 +3,6 @@ EnableDNSCheck=true
 MaxCharacters=2
 EnableAutoZap=true
 AutoZapDays=180
-BotVersion=1.0Beta
 BotAdmin=
 BattleChan=
 CharacterFolder=Characters
@@ -22,3 +21,6 @@ DocumentationsFolder=documentation
 MaxLoginAttempts=5
 LoginPenaltyStage1=300
 LoginPenaltyStage2=14400
+
+[version]
+SystemDatVersion=0.1
