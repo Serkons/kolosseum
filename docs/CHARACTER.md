@@ -423,3 +423,6 @@ Nach längerer Inaktivität ohne erfolgreiche Anmeldung (ungefähr sechs Monate;
 
 ### Reaktivierung archivierter Charaktere
 Die Reaktivierung eines in `Characters/Zapped/` archivierten Spielercharakters ist ausschließlich mit administrativen Rechten (BotAdmin, Zugriffslevel 50) zulässig. Eine selbstständige oder automatische Reaktivierung durch den Spieler ist nicht vorgesehen. Der bisherige Spielfortschritt bleibt im Archiv erhalten. Reaktivierungsbefehl, Identitätsprüfung, Namenskollisionen, Auswahl bei mehreren Archivdateien und konkrete Wiederherstellungsroutine bleiben abzustimmen. Keine Template- oder Scriptänderung.
+
+### Verbindlicher Reaktivierungsbefehl
+`!restore character <archivname>` erfordert BotAdmin-Zugriffslevel 50. Als Parameter ist der vollständige archivierte Dateiname ohne `.char`, einschließlich des zufälligen Namenszusatzes, anzugeben, beispielsweise `!restore character Serkons_982167ddgfas`. Die Datei wird gezielt in `Characters/Zapped/` gesucht. Eine automatische Auswahl anhand des ursprünglichen Nicknames ist nicht vorgesehen. Identitätsprüfung, Namenskollisionen, Statusänderung und Aktualisierung von LastSeen bei Wiederherstellung bleiben abzustimmen. Keine Template- oder Scriptänderung.
