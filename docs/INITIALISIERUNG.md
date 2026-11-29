@@ -190,3 +190,6 @@ display.message {
 ```
 
 Nachrichtenvermittlung: global sendet an %battlechan, private an den dritten Parameter. set_chr_name ermittelt BaseStats Name mit Rückfall auf den übergebenen Namen. Offene Abgleiche vor Implementierung: `bot.owner` gegenüber vereinbartem `BotAdmin`, Nickname-Prüfung allein authentifiziert keinen Administrator, Voice beim JOIN gegenüber bisheriger Voice-Vergabe nach Login, CustomTitle unter Description gegenüber bestehender Section Descriptions, fest eingetragener characters-Pfad, Prüfung des dritten Nachrichtenparameters. Die JOIN-Logik wird später mit dem Nutzer abgestimmt. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Individuelle Charaktertitel (CustomTitle)
+Bestätigt: CustomTitle wird in der jeweiligen Spielerdatei gespeichert und darf ausschließlich durch Administratoren vergeben werden. Normale Spieler dürfen den Titel nicht selbst festlegen. Ein Verwaltungsbefehl wird später entwickelt. Die Ausgabe beim Kanalbeitritt ist im bereitgestellten JOIN-Snippet vorgesehen. Vorgeschlagen ist der Schlüssel `CustomTitle=` unter der bestehenden Section `[Descriptions]`, mit leerem Standardwert. Die genaue Section und die Ergänzung der Charaktervorlage sind noch abzustimmen; das ursprüngliche JOIN-Snippet verwendet `Description` und wurde nicht geändert. Keine Scriptimplementierung.
