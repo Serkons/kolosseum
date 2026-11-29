@@ -278,3 +278,61 @@ Bestätigt: Der administrative Befehl `!start bat` ist für die manuelle Kampfan
 
 ## Ausführung von !start bat
 Bestätigt: Nach Eingabe von `!start bat` bei deaktivierter automatischer Kampfankündigung wird der zuständige Helfer aufgerufen. Dieser veranlasst die Ankündigungsmeldung, Monstergenerierung und weitere notwendige Berechnungen. Der Befehl selbst dient als Auslöser. Die genaue interne Ablauflogik, Helferbezeichnung und weitere Aufgaben werden bewusst erst bei der Entwicklung des Kampfsystems festgelegt. Keine zusätzlichen Anforderungen vorwegnehmen. Keine Scriptimplementierung oder Konfigurationsänderung.
+
+
+## ON CONNECT: Bestehende Kämpfe und globale Kampfstatistik
+Nutzervorgabe: Einmalige Prüfung fünf Sekunden nach CONNECT:
+
+```mirc
+/.timerCheckForExistingBattle 1 5 /control.battlecheck
+```
+
+Bereitgestellte Codevorlage (Befehle und Bedingungen unverändert; erläuternde Kommentare separat dokumentiert):
+
+```mirc
+alias control.battlecheck {
+  if (%battleis = on) {
+    if ($readini($txtfile(battle2.txt), BattleInfo, Monsters) = $null) { $clear_battle }
+    else { $next }
+  }
+  if (%battleis = off) { $clear_battle }
+}
+```
+
+Bei aktivem Kampf ohne Monster erfolgt clear_battle, andernfalls next; bei inaktivem Kampf erfolgt ebenfalls clear_battle. next koordiniert Runden und ruft spezialisierte Helfer auf, führt keine eigene Schadensberechnung durch. Offener Abgleich: battle2.txt gegenüber bereits geplanter battle.dat; Fortsetzung nach unerwartetem Abbruch gegenüber bisheriger Systembereinigung; zwei separate if-Bedingungen bleiben unverändert, auch falls clear_battle den Status ändert.
+
+Der Helfer recalc_totalbattles wird beim ON CONNECT mittels $recalc_totalbattles aufgerufen. Originale Codevorlage:
+
+```mirc
+recalc_totalbattles {
+ var %total.battles 0
+
+ var %total.wins $readini(battlestats.dat, battle, TotalWins)
+ if (%total.wins = $null) { var %total.wins 0 }
+
+ var %total.losses $readini(battlestats.dat, battle, TotalLoss)
+ if (%total.losses = $null) { var %total.losses 0 }
+
+ var %total.draws $readini(battlestats.dat, battle, TotalDraws)
+ if (%total.draws = $null) { var %total.draws 0 }
+
+ inc %total.battles %total.wins
+ inc %total.battles %total.losses
+ inc %total.draws %total.draws
+
+ writeini battlestats.dat battle TotalBattles %total.battles
+
+ var %total.npcwins $readini(battlestats.dat, AIbattles, npc) 
+ var %total.monwins $readini(battlestats.dat, AIBattles, monster)
+ if (%total.npcwins = $null) { var %total.npcwins 0 }
+ if (%total.monwins = $null) { var %total.monwins 0 }
+ var %total.aibattles $calc(%total.npcwins + %total.monwins)
+ writeini battlestats.dat AIBattles totalBattles %total.aibattles 
+
+ if (%total.battles = 0) { var %total.battles 1 }
+ var %number.of.gamedays $round($calc(%total.battles / 8),0)
+ writeini battlestats.dat battle GameDays %number.of.gamedays
+}
+```
+
+battlestats.dat verwaltet globale Kampfstatistiken und KI-Kampfstatistiken. Spieltage werden aus der Kampfanzahl geteilt durch acht und gerundet berechnet. Auffälligkeit: inc %total.draws %total.draws verdoppelt die lokale Unentschiedenanzahl statt sie zu TotalBattles zu addieren; Änderung nur nach ausdrücklicher Genehmigung. Keine Datei battlestats.dat angelegt, keine Implementierung oder Laufzeitprüfung.
