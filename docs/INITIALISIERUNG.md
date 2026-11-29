@@ -214,3 +214,6 @@ identifytonickserv {
 ```
 
 Unverändert dokumentiert. Durch die ausdrücklich vom Nutzer gelieferte Ausbesserung werden sowohl leere Werte als auch `none` ausgeschlossen. Alle anderen Kennwortwerte werden zur Authentifizierung an NickServ gesendet; die tatsächliche Kennwortprüfung übernimmt NickServ. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Automatischer Kanalbeitritt
+Bestätigt: Beim ON CONNECT-Event erfolgt der automatische Beitritt zu `%battlechan` zwei Sekunden nach der Serververbindung. Vorgeschlagene Umsetzung: `/.timerJoin 1 2 join %battlechan`. Die feste Verzögerung setzt keine ausdrückliche NickServ-Bestätigung voraus. Der benannte Timer ist bei einem Disconnect vor seiner Ausführung bei der Bereinigung zu berücksichtigen. Keine Änderung bestehender Nutzersnippets, keine Scriptimplementierung oder Laufzeitprüfung.
