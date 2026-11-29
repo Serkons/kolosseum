@@ -9,6 +9,7 @@ BattleChan=
 CharacterFolder=Characters
 BossFolder=Bosses
 MonsterFolder=monsters
+NPCFolder=npcs
 SummonsFolder=summons
 DungeonFolder=Dungeons
 DBFolder=dbs
