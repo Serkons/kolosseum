@@ -109,3 +109,13 @@ Bestätigt: `error.log` im Hauptverzeichnis dient der Fehlersuche durch den Betr
 
 ## Verzeichnisprüfung und verschachtelte Helfer
 Bestätigter Entwurf: `directory_check` in `systemaliasses.als` prüft einen Verzeichnispfad mit `$isdir`, erstellt ein fehlendes Verzeichnis mit `/mkdir`, überprüft anschließend erneut dessen Existenz und ruft bei Fehlern `error_log` auf. Der Helfer wird unter anderem von `$system_defaults_check` verwendet und ist auch außerhalb der Initialisierung wiederverwendbar. Übergeordnete Verzeichnisse müssen vor ihren Unterverzeichnissen geprüft bzw. erstellt werden. Allgemeines Entwicklungsprinzip: Wiederkehrende Aufgaben werden in zentralen eigenen Helfern zusammengefasst, die interne MSL-Funktionen und andere eigene Helfer nutzen dürfen. Dadurch werden redundante Codeabschnitte vermieden. Konkrete Aufrufsyntax und Rückgabewerte werden bei der Implementierung festgelegt. Noch keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Kampfvariablen
+Bestätigt: `%battleis` signalisiert ausschließlich, ob ein Kampf aktiv ist. `%battleisopen` signalisiert ausschließlich, ob der Beitritt zum Kampf erlaubt ist. Beide verwenden on/off. Nach Ablauf der Anmeldephase wird `%battleisopen` auf off gesetzt; weitere Beitritte sind nicht möglich, während der Kampf aktiv bleibt. Nach Kampfende stehen beide auf off. Die ursprüngliche Initialisierung bleibt unverändert:
+
+```mirc
+if (%battleis = $null) { set %battleis off }
+if (%battleisopen = $null) { set %battleisopen off }
+```
+
+Die Behandlung eines unerwarteten Neustarts während eines aktiven Kampfes ist noch offen. Keine Scriptimplementierung.
