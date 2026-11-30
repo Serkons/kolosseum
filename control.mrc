@@ -47,5 +47,16 @@ on *:START: {
       echo -a $readini(translation.dat, StartUp, SysdatAdmins)
     }
     else { echo -a $readini(translation.dat, StartUp, SysdatAdmins) }
+
+    set %bot.name $readini(system.dat, system, BotName)
+    if (%bot.name == $null) {
+      echo -a $readini(translation.dat, errors, BotNameIsMissing)
+      set %bot.name $input($readini(translation.dat, startup, BotNameInput), e, $readini(translation.dat, startup, BotNameInputTitle))
+      if (%bot.name == $null) { echo -a $readini(translation.dat, errors, BotNameInputEmpty) | halt }
+      writeini system.dat system BotName %bot.name
+      echo -a $readini(translation.dat, StartUp, SysdatBotName)
+    }
+    else { echo -a $readini(translation.dat, StartUp, SysdatBotName) }
+
   }
 }

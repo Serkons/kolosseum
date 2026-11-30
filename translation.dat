@@ -176,6 +176,8 @@ SystemDefaultMissing=$chr(3) $+ 04 $+ FEHLER: Die Systemkonfigurationsvorlage fe
 SystemFileCreationFailed=$chr(3) $+ 04 $+ FEHLER: system.dat konnte nicht erstellt werden! $+ $chr(15)
 BotAdminIsMissing=$chr(3) $+ 04 $+ FEHLER: Der Bot Administrator fehlt derzeit. Bitte behebe dies dringend.
 BotAdminInputEmpty=$chr(3) $+ 04 $+ FEHLER: Das Feld des Administrators darf nicht leer sein. Regulärer start abgebrochen.
+BotNameIsMissing=$chr(3) $+ 04 $+ FEHLER: Es wurde kein Botname festgelegt! $+ $chr(15)
+BotNameInputEmpty=$chr(3) $+ 04 $+ FEHLER: Der Botname darf nicht leer sein! $+ $chr(15)
 
 [startup]
 WelcomeMessage=$chr(3) $+ 10 $+ Willkommen bei Kolosseum $battle.version $+ $chr(15)
@@ -184,3 +186,6 @@ SystemFileCreated=$chr(3) $+ 03 $+ Die Systemkonfiguration wurde erfolgreich ers
 BotAdminInput=Bitte gib den IRC-Nicknamen des Bot-Administrators ein.
 BotAdminInputTitle=Kolosseum - Administrator
 SysdatAdmins=$chr(3) $+ 03 Die Botadministratorliste ist aktuell: $chr(3) $+ 04 $+ %bot.admin
+BotNameInput=Bitte gib den gewünschten IRC-Nicknamen deines Bots ein.
+BotNameInputTitle=Kolosseum - Botname
+SysdatBotName=$chr(3) $+ 10 $+ Botname: $chr(3) $+ 03 $+ %bot.name $+ $chr(15)
