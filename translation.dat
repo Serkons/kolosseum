@@ -174,8 +174,13 @@ SystemHelperMissing=$chr(3) $+ 04 $+ FEHLER: $systemhelper fehlt! $+ $chr(15)
 SystemDatVersionError=$chr(3) $+ 04 $+ FEHLER: Die Systemversion konnte nicht ermittelt werden! $+ $chr(15)
 SystemDefaultMissing=$chr(3) $+ 04 $+ FEHLER: Die Systemkonfigurationsvorlage fehlt! $+ $chr(15)
 SystemFileCreationFailed=$chr(3) $+ 04 $+ FEHLER: system.dat konnte nicht erstellt werden! $+ $chr(15)
+BotAdminIsMissing=$chr(3) $+ 04 $+ FEHLER: Der Bot Administrator fehlt derzeit. Bitte behebe dies dringend.
+BotAdminInputEmpty=$chr(3) $+ 04 $+ FEHLER: Das Feld des Administrators darf nicht leer sein. Regulärer start abgebrochen.
 
 [startup]
 WelcomeMessage=$chr(3) $+ 10 $+ Willkommen bei Kolosseum $battle.version $+ $chr(15)
 TitleBar=Kolosseum $battle.version geschrieben von Serkons "Rene"
 SystemFileCreated=$chr(3) $+ 03 $+ Die Systemkonfiguration wurde erfolgreich erstellt. $+ $chr(15)
+BotAdminInput=Bitte gib den IRC-Nicknamen des Bot-Administrators ein.
+BotAdminInputTitle=Kolosseum - Administrator
+SysdatAdmins=$chr(3) $+ 03 Die Botadministratorliste ist aktuell: $chr(3) $+ 04 $+ %bot.admin
