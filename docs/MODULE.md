@@ -36,3 +36,6 @@ Beispiel: Alias `check` als Hauptbefehl für Prüfungen, nicht als Identifier/Fu
 
 ## Grundregeln
 Keine fest eingebauten spielerseitigen Texte in MSL. Externe Spieldaten und getrennte Verantwortlichkeiten bleiben verbindlich. Die Schreibweisen `auctionshouse.mrc` und `systemaliasses.als` sind bewusst unverändert übernommen. Für Charakterhelfer wird der ausdrücklich genannte Dateiname `character.als` verwendet; die abweichende Erwähnung `characters.als` wird als Verweis auf dieselbe Datei verstanden, vorbehaltlich einer Korrektur.
+
+## help.mrc – Besprechung des Nutzerentwurfs
+`!hilfe` und `!help` führen zum selben Helfer `$gamehelp`; der Nutzerentwurf nutzt private Ausgabe, Wiki-Verweis, `topics.help` für Themenübersichten und zeilenweises Lesen der themenspezifischen .help-Dateien. Die fehlerhaften Nachrichtenhelferbezeichnungen wurden vom Nutzer als Schreibfehler bestätigt; vorgesehen bleibt `$display.message` und externe Meldungen in translation.dat. `%help.topics3` ist ausdrücklich eine Erweiterungsreserve für zusätzliche Themenlisten und kein zu entfernender Rest. Reihenfolge der Empfängerspeicherung, INI-Format, Dateinamenskonvention und Bereinigung noch abstimmen. View-Info und Rezeptsuchmechanik erst mit den jeweiligen Datenbanken implementieren. Kein MSL-Code geändert oder getestet.
