@@ -452,3 +452,6 @@ Die bereitgestellten Helfer todo-fix, todo-fertig und todo-neu durchsuchen die L
 
 ## Vergabe von Zugriffslevel 100
 Option A bestätigt: Level 100 für die interne To-do-Verwaltung wird ausschließlich manuell durch den Betreiber über die mIRC-Benutzerliste vergeben. Keine automatische Vergabe an Bot-Administratoren, keine separate Entwicklerliste in system.dat und keine neuen Konfigurationsschlüssel. Die vorhandene EXIT-Codevorgabe mit `.flush 100` bleibt unverändert. Die Auswirkungen der hierarchischen mIRC-Event-Level auf andere Befehle sind bei der Implementierung zu prüfen. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Administrative Systembefehle: Autobattle
+Bestätigt: `!autobattle on`, `!autobattle off` und `!autobattle status` in `control.mrc`, Zugriffslevel 50. On und off aktivieren bzw. deaktivieren das automatische Kampfsystem dauerhaft über `[system] AutomatedBattleSystem` in system.dat; status zeigt die aktuelle Einstellung. Kein neuer Konfigurationsschlüssel erforderlich. Das konkrete Verhalten bereits laufender Ankündigungstimer, offener Anmeldephasen und aktiver Kämpfe beim Umschalten wird noch abgestimmt. Nachrichtentexte werden gemäß Projektarchitektur extern verwaltet. Keine Scriptimplementierung oder Laufzeitprüfung.
