@@ -6,6 +6,7 @@
 Thumbs.db
 Desktop.ini
 .DS_Store
+*.reg
 
 # Lokale mIRC-Konfiguration und sensible Zugangsdaten
 mirc.ini
