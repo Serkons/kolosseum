@@ -20,3 +20,33 @@ perform.ini
 # Charakter-Laufzeitdaten privat halten; Vorlagen veröffentlichen
 /Characters/*
 !/Characters/to_make/
+
+# Portable mIRC-Installation und Windows-Verknüpfungen
+/mirc.exe
+/mirc64.exe
+/mirc.chm
+/uninstall.exe
+*.lnk
+*.url
+*.exe
+*.dll
+*.dmp
+vars.ini
+users.ini
+remote.ini
+popups.ini
+aliases.ini
+scripts.ini
+control.ini
+channels.ini
+addrbk.ini
+/logs/
+/downloads/
+/sounds/
+# Kolosseum: lokale Laufzeitdaten und Zugangsdaten
+/system.dat
+/battlestats.dat
+/battle.dat
+/key
+/lst/turnorder.lst
+/txts/battle2.txt
