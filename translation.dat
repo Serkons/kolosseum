@@ -172,7 +172,10 @@
 VersionFileError=$chr(3) $+ 04 $+ FEHLER: version.ver ist entweder nicht vorhanden oder beschädigt! $+ $chr(15)
 SystemHelperMissing=$chr(3) $+ 04 $+ FEHLER: $systemhelper fehlt! $+ $chr(15)
 SystemDatVersionError=$chr(3) $+ 04 $+ FEHLER: Die Systemversion konnte nicht ermittelt werden! $+ $chr(15)
+SystemDefaultMissing=$chr(3) $+ 04 $+ FEHLER: Die Systemkonfigurationsvorlage fehlt! $+ $chr(15)
+SystemFileCreationFailed=$chr(3) $+ 04 $+ FEHLER: system.dat konnte nicht erstellt werden! $+ $chr(15)
 
 [startup]
 WelcomeMessage=$chr(3) $+ 10 $+ Willkommen bei Kolosseum $battle.version $+ $chr(15)
 TitleBar=Kolosseum $battle.version geschrieben von Serkons "Rene"
+SystemFileCreated=$chr(3) $+ 03 $+ Die Systemkonfiguration wurde erfolgreich erstellt. $+ $chr(15)
