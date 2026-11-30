@@ -39,3 +39,6 @@ Keine fest eingebauten spielerseitigen Texte in MSL. Externe Spieldaten und getr
 
 ## help.mrc – Besprechung des Nutzerentwurfs
 `!hilfe` und `!help` führen zum selben Helfer `$gamehelp`; der Nutzerentwurf nutzt private Ausgabe, Wiki-Verweis, `topics.help` für Themenübersichten und zeilenweises Lesen der themenspezifischen .help-Dateien. Die fehlerhaften Nachrichtenhelferbezeichnungen wurden vom Nutzer als Schreibfehler bestätigt; vorgesehen bleibt `$display.message` und externe Meldungen in translation.dat. `%help.topics3` ist ausdrücklich eine Erweiterungsreserve für zusätzliche Themenlisten und kein zu entfernender Rest. Reihenfolge der Empfängerspeicherung, INI-Format, Dateinamenskonvention und Bereinigung noch abstimmen. View-Info und Rezeptsuchmechanik erst mit den jeweiligen Datenbanken implementieren. Kein MSL-Code geändert oder getestet.
+
+### Bestätigte Korrektur des Hilfe-Events
+Der Nutzer genehmigt die Umstellung der Reihenfolge: zuerst `set -u5 %help.caster $nick`, anschließend `$gamehelp($2, $nick)`. Die automatische Löschung nach fünf Sekunden bleibt erhalten. Diese Korrektur ist für die spätere Implementierung freigegeben; weitere Änderungen am Nutzerentwurf sind nicht automatisch genehmigt. Noch kein ausführbares Script erstellt oder getestet.
