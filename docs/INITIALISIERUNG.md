@@ -494,3 +494,6 @@ Bestätigt: Sämtliche Befehlserklärungen werden als separate Hilfedateien unte
 
 ## Administrativer Modul-Reload
 Bestätigt: `!reload <Dateiname>` wird als zusätzliche Komfortfunktion in control.mrc vorgesehen, Zugriffslevel 50. Nur bekannte Kolosseum-Module anhand der vorhandenen Tokenlisten zulassen, Dateiexistenz prüfen, während eines aktiven Kampfes kein Neuladen. control.mrc und systemaliasses.als werden zunächst ausgenommen. Private Erfolgs- oder Fehlermeldungen über die zentrale Nachrichtenvermittlung und gegebenenfalls error.log. Hilfedatei unter help-files gemäß bestehender Konvention. Behandlung einer offenen Beitrittsphase und genaue Ladeoperation bei der Implementierung klären. Keine neuen Systemschlüssel, keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Beenden des Bots
+Bestätigt: Die vorgeschlagenen Befehle !disconnect und !shutdown werden nicht umgesetzt. Das Trennen der IRC-Verbindung und das Beenden von mIRC bleiben dem Betreiber überlassen, analog zum Verbindungsaufbau. Bestehende Event- und Bereinigungsvorgaben bleiben unverändert. Keine Scriptimplementierung oder Konfigurationsänderung.
