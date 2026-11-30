@@ -55,3 +55,6 @@ Das interne Datenformat ist noch offen.
 
 ## Interne To-do-Verwaltung
 Bestätigt: `todo.mrc` liegt im Hauptverzeichnis. `txts/kolosseum-todo.txt` und `txts/todo-befehle.txt` gehören zum optionalen Entwicklungsmodul. Die Dateien werden erst bei Bedarf angelegt.
+
+## Verbindliche Befehlshilfe
+Bestätigt: Sämtliche Befehlserklärungen werden als separate Hilfedateien unter `help-files/` geführt und später durch `help.mrc` aufgerufen. `!system list` zeigt verständliche Beschreibungen und aktuelle Werte; `!help system` erklärt die Bedienung und zulässigen Schlüssel. Vorgesehene Dateien nach bestehender Namenskonvention: `!system.help`, `!autobattle.help`, `!botstatus.help`. Der Nutzer hat bereits einen eigenen Entwurf für den Help-Befehl vorbereitet; dessen genaue Verarbeitung wird bei der späteren Besprechung von help.mrc festgelegt. Alle übrigen bisherigen Vereinbarungen bleiben unverändert. Keine Hilfedateien oder Scripts angelegt.
