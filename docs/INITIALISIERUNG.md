@@ -449,3 +449,6 @@ Bestätigt: Die vom Nutzer selbst entwickelte IRC-To-do-Verwaltung wird wieder i
 
 ## Vollständige To-do-Filterhelfer
 Die bereitgestellten Helfer todo-fix, todo-fertig und todo-neu durchsuchen die Listendatei mit einer while-Schleife und geben Einträge mit der jeweiligen IRC-formatierten Statuskennzeichnung sowie deren Anzahl aus. Originalcode bleibt unverändert als Vorlage. todo.mrc wird später in der tokenbasierten Modulprüfung als optionales Modul berücksichtigt. Pfadanpassung von kolosseum-todo.txt an txts sowie etwaige Sicherheits- und Nachrichtenanpassungen nur nach ausdrücklicher Genehmigung. Keine Scripte oder Textdateien angelegt, keine Laufzeitprüfung.
+
+## Vergabe von Zugriffslevel 100
+Option A bestätigt: Level 100 für die interne To-do-Verwaltung wird ausschließlich manuell durch den Betreiber über die mIRC-Benutzerliste vergeben. Keine automatische Vergabe an Bot-Administratoren, keine separate Entwicklerliste in system.dat und keine neuen Konfigurationsschlüssel. Die vorhandene EXIT-Codevorgabe mit `.flush 100` bleibt unverändert. Die Auswirkungen der hierarchischen mIRC-Event-Level auf andere Befehle sind bei der Implementierung zu prüfen. Keine Scriptimplementierung oder Laufzeitprüfung.
