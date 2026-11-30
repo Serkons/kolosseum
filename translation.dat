@@ -6,8 +6,8 @@
 ; INHALTSVERZEICHNIS
 ;
 ; 1. Allgemeine Informationen
-; 2. Übersetzen von Textmeldungen
-; 3. Geschützte Bestandteile
+; 2. Ãœbersetzen von Textmeldungen
+; 3. GeschÃ¼tzte Bestandteile
 ; 4. Farbgestaltung
 ; 5. Textformatierung
 ; 6. Formatierungsbeispiele
@@ -17,19 +17,19 @@
 ; 1. ALLGEMEINE INFORMATIONEN
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-; Diese Datei enthält die Textmeldungen des Kolosseum-Bots.
-; Sie ermöglicht es dem Betreiber, das Spiel sprachlich
+; Diese Datei enthÃ¤lt die Textmeldungen des Kolosseum-Bots.
+; Sie ermÃ¶glicht es dem Betreiber, das Spiel sprachlich
 ; und optisch an seine eigenen Vorstellungen anzupassen,
-; ohne den eigentlichen Quellcode verändern zu müssen.
+; ohne den eigentlichen Quellcode verÃ¤ndern zu mÃ¼ssen.
 ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; 2. ÜBERSETZEN VON TEXTMELDUNGEN
+; 2. ÃœBERSETZEN VON TEXTMELDUNGEN
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-; Übersetzt werden dürfen sämtliche Meldungstexte rechts
+; Ãœbersetzt werden dÃ¼rfen sÃ¤mtliche Meldungstexte rechts
 ; vom ersten Gleichheitszeichen (=).
 ;
-; Grammatik und Satzstellung dürfen an die gewünschte
+; Grammatik und Satzstellung dÃ¼rfen an die gewÃ¼nschte
 ; Sprache angepasst werden.
 ;
 ; Beispiel:
@@ -41,35 +41,35 @@
 ; SystemHelperMissing=System helper is missing!
 ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; 3. GESCHÜTZTE BESTANDTEILE
+; 3. GESCHÃœTZTE BESTANDTEILE
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-; Folgende Bestandteile dürfen NICHT verändert werden:
+; Folgende Bestandteile dÃ¼rfen NICHT verÃ¤ndert werden:
 ;
 ; - Sektionsnamen, beispielsweise [errors]
-; - Schlüsselnamen links vom Gleichheitszeichen
+; - SchlÃ¼sselnamen links vom Gleichheitszeichen
 ; - Interne Variablen, beispielsweise %real.name
 ; - Interne Identifier, beispielsweise $nick
-; - Platzhalter für dynamische Spielinhalte
+; - Platzhalter fÃ¼r dynamische Spielinhalte
 ; - Interne Datei- und Datenbanknamen
 ; - Festgelegte Befehlsnamen, beispielsweise !hilfe
 ;
-; Platzhalter dürfen innerhalb einer Meldung verschoben,
+; Platzhalter dÃ¼rfen innerhalb einer Meldung verschoben,
 ; jedoch nicht umbenannt oder entfernt werden.
 ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 4. FARBGESTALTUNG
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-; Textfarben können mit $chr(3) angegeben werden.
-; Anschließend folgt die gewünschte Farbnummer.
+; Textfarben kÃ¶nnen mit $chr(3) angegeben werden.
+; AnschlieÃŸend folgt die gewÃ¼nschte Farbnummer.
 ;
 ; FARBPALETTE:
 ;
-; 00 = Weiß             08 = Gelb
-; 01 = Schwarz          09 = Hellgrün
-; 02 = Dunkelblau       10 = Türkis
-; 03 = Grün             11 = Cyan
+; 00 = WeiÃŸ             08 = Gelb
+; 01 = Schwarz          09 = HellgrÃ¼n
+; 02 = Dunkelblau       10 = TÃ¼rkis
+; 03 = GrÃ¼n             11 = Cyan
 ; 04 = Rot              12 = Blau
 ; 05 = Braun            13 = Pink
 ; 06 = Violett          14 = Grau
@@ -100,22 +100,22 @@
 ;
 ; $chr(2)  = Fettschrift
 ; $chr(3)  = Farbgestaltung
-; $chr(15) = Alle Formatierungen zurücksetzen
+; $chr(15) = Alle Formatierungen zurÃ¼cksetzen
 ; $chr(22) = Vorder- und Hintergrundfarbe umkehren
 ; $chr(29) = Kursivschrift
 ; $chr(30) = Durchgestrichener Text
 ; $chr(31) = Unterstrichener Text
 ;
-; Die Formatierungscodes können miteinander kombiniert
+; Die Formatierungscodes kÃ¶nnen miteinander kombiniert
 ; werden.
 ;
-; Innerhalb des mIRC-Scripteditors können entsprechende
-; Steuerzeichen auch über Tastenkombinationen eingefügt
+; Innerhalb des mIRC-Scripteditors kÃ¶nnen entsprechende
+; Steuerzeichen auch Ã¼ber Tastenkombinationen eingefÃ¼gt
 ; werden:
 ;
 ; STRG + B = Fettschrift
 ; STRG + K = Farbe
-; STRG + O = Formatierung zurücksetzen
+; STRG + O = Formatierung zurÃ¼cksetzen
 ; STRG + R = Farben umkehren
 ; STRG + I = Kursivschrift
 ; STRG + E = Durchgestrichener Text
@@ -128,7 +128,7 @@
 ; Roter Text:
 ; Beispiel=$chr(3) $+ 04 Achtung! $+ $chr(15)
 ;
-; Grüner Text:
+; GrÃ¼ner Text:
 ; Beispiel=$chr(3) $+ 03 Erfolgreich! $+ $chr(15)
 ;
 ; Fettschrift:
@@ -137,7 +137,7 @@
 ; Rote Fettschrift:
 ; Beispiel=$chr(3) $+ 04 $+ $chr(2) Achtung! $+ $chr(15)
 ;
-; Weißer Text auf rotem Hintergrund:
+; WeiÃŸer Text auf rotem Hintergrund:
 ; Beispiel=$chr(3) $+ 00,04 Warnung! $+ $chr(15)
 ;
 ; Unterstrichener Text:
@@ -150,24 +150,24 @@
 ; 7. WICHTIGE HINWEISE
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-; - Vor Änderungen eine Sicherungskopie erstellen.
-; - Keine vorhandenen Sektionen oder Schlüssel entfernen.
-; - Keine Schlüssel innerhalb einer Sektion doppelt anlegen.
+; - Vor Ã„nderungen eine Sicherungskopie erstellen.
+; - Keine vorhandenen Sektionen oder SchlÃ¼ssel entfernen.
+; - Keine SchlÃ¼ssel innerhalb einer Sektion doppelt anlegen.
 ; - Jede Meldung muss in einer einzelnen Zeile stehen.
-; - Die ursprüngliche Dateikodierung beibehalten.
-; - Formatierungen am Ende einer Meldung zurücksetzen.
+; - Die ursprÃ¼ngliche Dateikodierung beibehalten.
+; - Formatierungen am Ende einer Meldung zurÃ¼cksetzen.
 ; - Auf ausreichenden Farbkontrast achten.
-; - Farben können je nach IRC-Client unterschiedlich sein.
+; - Farben kÃ¶nnen je nach IRC-Client unterschiedlich sein.
 ; - Mit Semikolon beginnende Zeilen dienen als Kommentare.
 ;
 ; Weitere Informationen zur IRC-Textformatierung:
 ; https://www.mirc.com/help/html/control_codes.html
 ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; BEGINN DER TEXTMELDUNGEN
+; BEGINN DER TEXTMELDUNGEN!
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
 [errors]
-VersionFileError=$chr(3) $+ 04 $+ FEHLER: version.ver ist entweder nicht vorhanden oder beschädigt! $+ $chr(15)
+VersionFileError=$chr(3) $+ 04 $+ FEHLER: version.ver ist entweder nicht vorhanden oder beschÃ¤digt! $+ $chr(15)
 SystemHelperMissing=$chr(3) $+ 04 $+ FEHLER: $systemhelper fehlt! $+ $chr(15)
