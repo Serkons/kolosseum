@@ -10,3 +10,16 @@ battle.version {
     return $readini(version.ver, versions, Bot)
   }
 }
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Version der Systemconfiguration
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+system.dat.version {
+  if ($readini(version.ver, versions, systemdat) == $null) {
+    echo -a $readini(translation.dat,errors,SystemDatVersionError)
+    return 0
+    } else {
+    return $readini(version.ver, versions, systemdat)
+  }
+}

@@ -171,3 +171,4 @@
 [errors]
 VersionFileError=$chr(3) $+ 04 $+ FEHLER: version.ver ist entweder nicht vorhanden oder beschädigt! $+ $chr(15)
 SystemHelperMissing=$chr(3) $+ 04 $+ FEHLER: $systemhelper fehlt! $+ $chr(15)
+SystemDatVersionError=$chr(3) $+ 04 $+ FEHLER: Die Systemversion konnte nicht ermittelt werden! $+ $chr(15)
