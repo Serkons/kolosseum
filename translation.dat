@@ -1,0 +1,173 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;                         KOLOSSEUM
+;                     Sprach- und Textdatei
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; INHALTSVERZEICHNIS
+;
+; 1. Allgemeine Informationen
+; 2. Übersetzen von Textmeldungen
+; 3. Geschützte Bestandteile
+; 4. Farbgestaltung
+; 5. Textformatierung
+; 6. Formatierungsbeispiele
+; 7. Wichtige Hinweise
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 1. ALLGEMEINE INFORMATIONEN
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; Diese Datei enthält die Textmeldungen des Kolosseum-Bots.
+; Sie ermöglicht es dem Betreiber, das Spiel sprachlich
+; und optisch an seine eigenen Vorstellungen anzupassen,
+; ohne den eigentlichen Quellcode verändern zu müssen.
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 2. ÜBERSETZEN VON TEXTMELDUNGEN
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; Übersetzt werden dürfen sämtliche Meldungstexte rechts
+; vom ersten Gleichheitszeichen (=).
+;
+; Grammatik und Satzstellung dürfen an die gewünschte
+; Sprache angepasst werden.
+;
+; Beispiel:
+;
+; Deutsch:
+; SystemHelperMissing=Systemhelfer fehlt!
+;
+; Englisch:
+; SystemHelperMissing=System helper is missing!
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 3. GESCHÜTZTE BESTANDTEILE
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; Folgende Bestandteile dürfen NICHT verändert werden:
+;
+; - Sektionsnamen, beispielsweise [errors]
+; - Schlüsselnamen links vom Gleichheitszeichen
+; - Interne Variablen, beispielsweise %real.name
+; - Interne Identifier, beispielsweise $nick
+; - Platzhalter für dynamische Spielinhalte
+; - Interne Datei- und Datenbanknamen
+; - Festgelegte Befehlsnamen, beispielsweise !hilfe
+;
+; Platzhalter dürfen innerhalb einer Meldung verschoben,
+; jedoch nicht umbenannt oder entfernt werden.
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 4. FARBGESTALTUNG
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; Textfarben können mit $chr(3) angegeben werden.
+; Anschließend folgt die gewünschte Farbnummer.
+;
+; FARBPALETTE:
+;
+; 00 = Weiß             08 = Gelb
+; 01 = Schwarz          09 = Hellgrün
+; 02 = Dunkelblau       10 = Türkis
+; 03 = Grün             11 = Cyan
+; 04 = Rot              12 = Blau
+; 05 = Braun            13 = Pink
+; 06 = Violett          14 = Grau
+; 07 = Orange           15 = Hellgrau
+;
+; Weitere Farben:
+;
+; 16 bis 98 = Erweiterte IRC-Farbpalette
+; 99        = Standardfarbe
+;
+; Vordergrundfarbe:
+;
+; $chr(3) $+ 04
+;
+; Vordergrundfarbe mit Hintergrundfarbe:
+;
+; $chr(3) $+ 00,04
+;
+; Die erste Zahl bestimmt die Textfarbe.
+; Die zweite Zahl bestimmt die Hintergrundfarbe.
+;
+; Es wird empfohlen, Farbnummern immer zweistellig
+; anzugeben, beispielsweise 04 anstelle von 4.
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 5. TEXTFORMATIERUNG
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; $chr(2)  = Fettschrift
+; $chr(3)  = Farbgestaltung
+; $chr(15) = Alle Formatierungen zurücksetzen
+; $chr(22) = Vorder- und Hintergrundfarbe umkehren
+; $chr(29) = Kursivschrift
+; $chr(30) = Durchgestrichener Text
+; $chr(31) = Unterstrichener Text
+;
+; Die Formatierungscodes können miteinander kombiniert
+; werden.
+;
+; Innerhalb des mIRC-Scripteditors können entsprechende
+; Steuerzeichen auch über Tastenkombinationen eingefügt
+; werden:
+;
+; STRG + B = Fettschrift
+; STRG + K = Farbe
+; STRG + O = Formatierung zurücksetzen
+; STRG + R = Farben umkehren
+; STRG + I = Kursivschrift
+; STRG + E = Durchgestrichener Text
+; STRG + U = Unterstrichener Text
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 6. FORMATIERUNGSBEISPIELE
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; Roter Text:
+; Beispiel=$chr(3) $+ 04 Achtung! $+ $chr(15)
+;
+; Grüner Text:
+; Beispiel=$chr(3) $+ 03 Erfolgreich! $+ $chr(15)
+;
+; Fettschrift:
+; Beispiel=$chr(2) Wichtig! $+ $chr(15)
+;
+; Rote Fettschrift:
+; Beispiel=$chr(3) $+ 04 $+ $chr(2) Achtung! $+ $chr(15)
+;
+; Weißer Text auf rotem Hintergrund:
+; Beispiel=$chr(3) $+ 00,04 Warnung! $+ $chr(15)
+;
+; Unterstrichener Text:
+; Beispiel=$chr(31) Informationen $+ $chr(15)
+;
+; Mehrfarbiger Text:
+; Beispiel=$chr(3) $+ 04 Fehler: $chr(3) $+ 01 Datei fehlt! $+ $chr(15)
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 7. WICHTIGE HINWEISE
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+; - Vor Änderungen eine Sicherungskopie erstellen.
+; - Keine vorhandenen Sektionen oder Schlüssel entfernen.
+; - Keine Schlüssel innerhalb einer Sektion doppelt anlegen.
+; - Jede Meldung muss in einer einzelnen Zeile stehen.
+; - Die ursprüngliche Dateikodierung beibehalten.
+; - Formatierungen am Ende einer Meldung zurücksetzen.
+; - Auf ausreichenden Farbkontrast achten.
+; - Farben können je nach IRC-Client unterschiedlich sein.
+; - Mit Semikolon beginnende Zeilen dienen als Kommentare.
+;
+; Weitere Informationen zur IRC-Textformatierung:
+; https://www.mirc.com/help/html/control_codes.html
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; BEGINN DER TEXTMELDUNGEN
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[errors]
+VersionFileError=$chr(3) $+ 04 $+ FEHLER: version.ver ist entweder nicht vorhanden oder beschädigt! $+ $chr(15)
+SystemHelperMissing=$chr(3) $+ 04 $+ FEHLER: $systemhelper fehlt! $+ $chr(15)

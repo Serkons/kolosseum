@@ -10,7 +10,7 @@ alias systemhelper { return systemaliasses.als }
 
 on *:START: {
   if (!$exists($systemhelper)) {
-    echo -a 4ERROR: $systemhelper fehlt!
+    echo -a $readini(translation.dat, errors, SystemHelperMissing)
     halt
   }
   else {
