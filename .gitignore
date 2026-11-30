@@ -25,6 +25,7 @@ perform.ini
 /mirc.exe
 /mirc64.exe
 /mirc.chm
+/ircintro.chm
 /uninstall.exe
 *.lnk
 *.url
