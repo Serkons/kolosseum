@@ -473,3 +473,6 @@ Bestätigt: `!autobattle` schaltet die vorhandene Einstellung um; `!autobattle s
 ```
 
 Übersetzungsschlüssel unter [system]: AutomatedBattleOn und AutomatedBattleOff. Konkrete Texte und Statusmeldung noch festzulegen. Beim Ausschalten enthält das Snippet keine Timerabschaltung; Verhalten bereits gestarteter Ankündigungstimer bleibt zu klären. Keine eigenmächtige Codeänderung, keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Abschluss Autobattle-Befehlsplanung
+Bestätigt: Die separate Statusabfrage `!autobattle status` entfällt ebenso wie die früher vorgeschlagenen on/off-Argumente. Ausschließlich `!autobattle` (Level 50, control.mrc) bleibt als Umschaltbefehl bestehen. Das Nutzersnippet bleibt unverändert. Beim Ausschalten erfolgt keine zusätzliche Timerabschaltung im Befehl; clear_battle berücksichtigt die Einstellung beim nächsten Bereinigungszyklus und startet bei deaktiviertem System keinen neuen Ankündigungstimer. Ein bereits laufender Ankündigungstimer wird durch den Umschaltbefehl selbst nicht beendet. Eine allgemeine Statusübersicht könnte später den Autobattle-Status anzeigen; noch nicht beschlossen. Keine Scriptimplementierung oder Laufzeitprüfung.
