@@ -455,3 +455,21 @@ Option A bestätigt: Level 100 für die interne To-do-Verwaltung wird ausschlie�
 
 ## Administrative Systembefehle: Autobattle
 Bestätigt: `!autobattle on`, `!autobattle off` und `!autobattle status` in `control.mrc`, Zugriffslevel 50. On und off aktivieren bzw. deaktivieren das automatische Kampfsystem dauerhaft über `[system] AutomatedBattleSystem` in system.dat; status zeigt die aktuelle Einstellung. Kein neuer Konfigurationsschlüssel erforderlich. Das konkrete Verhalten bereits laufender Ankündigungstimer, offener Anmeldephasen und aktiver Kämpfe beim Umschalten wird noch abgestimmt. Nachrichtentexte werden gemäß Projektarchitektur extern verwaltet. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Korrektur der Autobattle-Befehlsstruktur: Toggle
+Bestätigt: `!autobattle` schaltet die vorhandene Einstellung um; `!autobattle status` zeigt sie unverändert an. Die früher vorgesehenen separaten on/off-Argumente entfallen. Modul control.mrc, Level 50. Unveränderte Nutzervorlage für den Umschaltabschnitt (einschließlich abschließender Klammer des umgebenden Blocks):
+
+```mirc
+ if ($readini(system.dat, system, automatedbattlesystem) = off) { 
+   writeini system.dat system automatedbattlesystem on
+   $display.message($readini(translation.dat, system, AutomatedBattleOn), global)
+   if (%battleis = off) { $clear_battle }
+ }
+ else {
+   writeini system.dat system automatedbattlesystem off
+   $display.message($readini(translation.dat, system, AutomatedBattleOff), global)
+ }
+ }
+```
+
+Übersetzungsschlüssel unter [system]: AutomatedBattleOn und AutomatedBattleOff. Konkrete Texte und Statusmeldung noch festzulegen. Beim Ausschalten enthält das Snippet keine Timerabschaltung; Verhalten bereits gestarteter Ankündigungstimer bleibt zu klären. Keine eigenmächtige Codeänderung, keine Scriptimplementierung oder Laufzeitprüfung.
