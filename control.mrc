@@ -16,4 +16,8 @@ on *:START: {
   else {
     /load -a $systemhelper
   }
+
+  echo -a $readini(translation.dat, startup, WelcomeMessage)
+  titlebar $readini(translation.dat, startup, TitleBar)
+
 }
