@@ -497,3 +497,19 @@ Bestätigt: `!reload <Dateiname>` wird als zusätzliche Komfortfunktion in contr
 
 ## Beenden des Bots
 Bestätigt: Die vorgeschlagenen Befehle !disconnect und !shutdown werden nicht umgesetzt. Das Trennen der IRC-Verbindung und das Beenden von mIRC bleiben dem Betreiber überlassen, analog zum Verbindungsaufbau. Bestehende Event- und Bereinigungsvorgaben bleiben unverändert. Keine Scriptimplementierung oder Konfigurationsänderung.
+
+## Administrativer Kampfabschluss und endbat
+Nutzervorgabe: `!end bat` anstelle des vorgeschlagenen `!stop bat`. Der Befehl leert `%player.list` und ruft `$endbat($3)` auf. Vorgesehenes administratives Zugriffslevel 50. Der Helfer dient dem allgemeinen Kampfabschluss. Verbindliche Reihenfolge:
+
+1. Siegesserie mittels `$return_winningstreak` über `set` in einer globalen Variable sichern.
+2. `$clear_timers` aufrufen.
+3. Wenn `%battleis` auf off steht, `halt` ausführen.
+4. Anzeigen, dass der Kampf vorbei ist.
+5. Ergebnis anhand `$1` verarbeiten: victory -> `$battle.end.victory`; defeat oder failure -> `$battle.end.failure`; draw -> `$battle.end.draw`.
+6. Spätere Shenron-Integration prüfen und bei Bedarf über `$db.shenronwish.turncheck` deaktivieren.
+7. Bei 1-gegen-1-KI-Duell Auszahlungen vornehmen (spätere Funktion).
+8. Monstern Einfluss gewähren über `$battle.reward.influence(monsterforces)` (spätere Funktion).
+9. Existierenden eigenen zufälligen Dungeon prüfen und bei positivem Ergebnis entfernen.
+10. Temporäre Variablen mittels unset löschen, `%battleis` auf off setzen und `$clear_battle` aufrufen.
+
+Die genaue Schreibweise der Siegesserienvariable, Behandlung eines fehlenden oder unbekannten Ergebnisparameters bei !end bat, Ausgabe und konkrete Implementierung der späteren Spielsysteme bleiben abzustimmen. Die Reihenfolge wird nicht eigenmächtig verändert. Keine Scriptimplementierung oder Laufzeitprüfung.
