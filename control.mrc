@@ -68,7 +68,7 @@ on *:START: {
     }
     else { echo -a $readini(translation.dat, startup, SysdatBattleChan) }
 
-    var %botpass $readini(system.dat, system, botpass)
+    var %botpass $readini(system.dat, n, system, botpass)
     if (%botpass == $null) {
       echo -a $readini(translation.dat, startup, BotPassIsMissing)
       var %botpass $input($readini(translation.dat, startup, BotPassInput), p, $readini(translation.dat, startup, BotPassInputTitle))
@@ -77,5 +77,8 @@ on *:START: {
       echo -a $readini(translation.dat, startup, SysdatBotPass)
 
     }
+
+    ;;$system_default_check
+
   }
 }
