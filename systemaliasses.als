@@ -50,4 +50,45 @@ system_defaults_check {
   if (%battleis == $null) { set %battleis off }
   if (%battleisopen == $null) { set %battleisopen off }
 
+  ; Remote-Scripte prüfen und laden
+
+  var %mrc.files attacks.mrc achievements.mrc ai.mrc auctionshouse.mrc battlecontrol.mrc character.mrc help.mrc items.mrc mechs.mrc shop.mrc shopnpcs.mrc skills.mrc style.mrc techs.mrc todo.mrc
+  var %i = 1
+
+  while (%i <= $numtok(%mrc.files,32)) {
+
+    var %module $gettok(%mrc.files,%i,32)
+
+    if ($exists(%module)) {
+      /load -rs %module
+      echo -a $readini(translation.dat, startup, ModuleLoaded)
+    }
+    else {
+      echo -a $readini(translation.dat, errors, ModuleMissing)
+    }
+
+    inc %i
+  }
+
+  echo -ag $readini(translation.dat, SystemCheck, CurrentScriptFilesLoaded)
+
+  ; Aliasdateien prüfen und laden
+  var %als.files battlealiases.als battleformulas.als bossaliases.als character.als dungeon.als errorcheck.als scoreboard.als
+  var %i 1
+
+  while (%i <= $numtok(%als.files, 32)) {
+    var %module $gettok(%als.files,%i,32)
+
+    if ($exists(%module)) {
+      /load -a %module
+      echo -a $readini(translation.dat, startup, ModuleLoaded)
+    } 
+    else {
+      echo -a $readini(translation.dat, errors, ModuleMissin)
+    }
+    inc %i
+  }
+
+  echo -ag $readini(translation.dat, SystemCheck, CurrentAliasesLoaded)
+
 }

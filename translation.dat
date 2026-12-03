@@ -180,6 +180,8 @@ BotNameIsMissing=$chr(3) $+ 04 $+ FEHLER: Es wurde kein Botname festgelegt! $+ $
 BotNameInputEmpty=$chr(3) $+ 04 $+ FEHLER: Der Botname darf nicht leer sein! $+ $chr(15)
 BattleChanIsMissing=$chr(3) $+ 04 $+ FEHLER: Es wurde kein Kampfkanal festgelegt! $+ $chr(15)
 BattleChanInputEmpty=$chr(3) $+ 04 $+ FEHLER: Der Kampfkanal darf nicht leer sein! Regulärer Start abgebrochen. $+ $chr(15)
+ModuleMissing=$chr(3) $+ 04 $+ FEHLER: Das Modul %module fehlt! $+ $chr(15)
+
 
 [startup]
 WelcomeMessage=$chr(3) $+ 10 $+ Willkommen bei Kolosseum $battle.version $+ $chr(15)
@@ -198,3 +200,8 @@ BotPassIsMissing=$chr(3) $+ 07 $+ Es wurde bisher kein Bot Kennwort festgelegt. 
 BotPassInput=Bitte gib hier das Botkennwort ein womit sich der Bot später Anmelden kann. (Erfordert NickServ). Wenn der Server kein Nickserv Hat lass dieses Feld leer.
 BotPassInputTitle=Kolosseum - BotPasswort
 SysdatBotPass=$chr(3) $+ 10 $+ Das Botkennwort ist derzeit: $chr(3) $+ 03 $+ $iif(%botpass == none,nicht festgelegt, festgelegt!) $+ $chr(15)
+ModuleLoaded=$chr(3) $+ 03 $+ Das Modul %module wurde erfolgreich geladen. $+ $chr(15)
+
+[SystemCheck]
+CurrentScriptFilesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Remote Skripte: $chr(3) $+ 04 $+ $script(0) $+ $chr(15)
+CurrentAliasesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Helfer (Aliases): $chr(3) $+ 04 $+ $alias(0) $+ $chr(15)
