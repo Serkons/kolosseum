@@ -194,3 +194,7 @@ SysdatBotName=$chr(3) $+ 10 $+ Botname: $chr(3) $+ 03 $+ %bot.name $+ $chr(15)
 BattleChanInput=Bitte gib den gewünschten IRC-Kampfkanal einschließlich des Rautezeichens (#) ein.
 BattleChanInputTitle=Kolosseum - Kampfkanal
 SysdatBattleChan=$chr(3) $+ 10 $+ Kampfkanal: $chr(3) $+ 03 $+ %battlechan $+ $chr(15)
+BotPassIsMissing=$chr(3) $+ 07 $+ Es wurde bisher kein Bot Kennwort festgelegt. $+ $chr(15)
+BotPassInput=Bitte gib hier das Botkennwort ein womit sich der Bot später Anmelden kann. (Erfordert NickServ). Wenn der Server kein Nickserv Hat lass dieses Feld leer.
+BotPassInputTitle=Kolosseum - BotPasswort
+SysdatBotPass=$chr(3) $+ 10 $+ Das Botkennwort ist derzeit: $chr(3) $+ 03 $+ $iif(%botpass == none,nicht festgelegt, festgelegt!) $+ $chr(15)
