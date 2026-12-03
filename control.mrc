@@ -58,5 +58,15 @@ on *:START: {
     }
     else { echo -a $readini(translation.dat, StartUp, SysdatBotName) }
 
+    set %battlechan $readini(system.dat, system, BattleChan)
+    if (%battlechan == $null) {
+      echo -a $readini(translation.dat, errors, BattleChanIsMissing)
+      set %battlechan $input($readini(translation.dat, startup, BattleChanInput), e, $readini(translation.dat, startup, BattleChanInputTitle))
+      if (%battlechan == $null) { echo -a $readini(translation.dat, errors, BattleChanInputEmpty) | halt }
+      writeini system.dat system BattleChan %battlechan
+      echo -a $readini(translation.dat, startup, SysdatBattleChan)
+    }
+    else { echo -a $readini(translation.dat, startup, SysdatBattleChan) }
+
   }
 }

@@ -178,14 +178,19 @@ BotAdminIsMissing=$chr(3) $+ 04 $+ FEHLER: Der Bot Administrator fehlt derzeit. 
 BotAdminInputEmpty=$chr(3) $+ 04 $+ FEHLER: Das Feld des Administrators darf nicht leer sein. Regulärer start abgebrochen. $+ $chr(15) 
 BotNameIsMissing=$chr(3) $+ 04 $+ FEHLER: Es wurde kein Botname festgelegt! $+ $chr(15)
 BotNameInputEmpty=$chr(3) $+ 04 $+ FEHLER: Der Botname darf nicht leer sein! $+ $chr(15)
+BattleChanIsMissing=$chr(3) $+ 04 $+ FEHLER: Es wurde kein Kampfkanal festgelegt! $+ $chr(15)
+BattleChanInputEmpty=$chr(3) $+ 04 $+ FEHLER: Der Kampfkanal darf nicht leer sein! Regulärer Start abgebrochen. $+ $chr(15)
 
 [startup]
 WelcomeMessage=$chr(3) $+ 10 $+ Willkommen bei Kolosseum $battle.version $+ $chr(15)
 TitleBar=Kolosseum $battle.version geschrieben von Serkons "Rene"
 SystemFileCreated=$chr(3) $+ 03 $+ Die Systemkonfiguration wurde erfolgreich erstellt. $+ $chr(15)
-BotAdminInput=Bitte gib den IRC-Nicknamen des Bot-Administrators ein. $+ $chr(15)
+BotAdminInput=Bitte gib den IRC-Nicknamen des Bot-Administrators ein.
 BotAdminInputTitle=Kolosseum - Administrator
 SysdatAdmins=$chr(3) $+ 03 Die Botadministratorliste ist aktuell: $chr(3) $+ 04 $+ %bot.admin $+ $chr(15)
 BotNameInput=Bitte gib den gewünschten IRC-Nicknamen deines Bots ein.
 BotNameInputTitle=Kolosseum - Botname
 SysdatBotName=$chr(3) $+ 10 $+ Botname: $chr(3) $+ 03 $+ %bot.name $+ $chr(15)
+BattleChanInput=Bitte gib den gewünschten IRC-Kampfkanal einschließlich des Rautezeichens (#) ein.
+BattleChanInputTitle=Kolosseum - Kampfkanal
+SysdatBattleChan=$chr(3) $+ 10 $+ Kampfkanal: $chr(3) $+ 03 $+ %battlechan $+ $chr(15)
