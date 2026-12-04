@@ -205,3 +205,5 @@ ModuleLoaded=$chr(3) $+ 03 $+ Das Modul %module wurde erfolgreich geladen. $+ $c
 [SystemCheck]
 CurrentScriptFilesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Remote Skripte: $chr(3) $+ 04 $+ $script(0) $+ $chr(15)
 CurrentAliasesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Helfer (Aliases): $chr(3) $+ 04 $+ $alias(0) $+ $chr(15)
+SystemVersionCurrent=$chr(3) $+ 03 $+ Die Systemkonfiguration ist aktuell. Version: %last.systemdat.version $+ $chr(15)
+SystemVersionMismatch=$chr(3) $+ 07 $+ Die Systemkonfigurationsversion weicht von der vorgesehenen Version ab. $+ $chr(15)

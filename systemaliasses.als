@@ -60,8 +60,7 @@ system_defaults_check {
     var %module $gettok(%mrc.files,%i,32)
 
     if ($exists(%module)) {
-      /load -rs %module
-      echo -a $readini(translation.dat, startup, ModuleLoaded)
+      /.load -rs %module
     }
     else {
       echo -a $readini(translation.dat, errors, ModuleMissing)
@@ -80,8 +79,8 @@ system_defaults_check {
     var %module $gettok(%als.files,%i,32)
 
     if ($exists(%module)) {
-      /load -a %module
-      echo -a $readini(translation.dat, startup, ModuleLoaded)
+      /.load -a %module
+
     } 
     else {
       echo -a $readini(translation.dat, errors, ModuleMissin)
@@ -91,4 +90,16 @@ system_defaults_check {
 
   echo -ag $readini(translation.dat, SystemCheck, CurrentAliasesLoaded)
 
+  ;;; Version der Systemkonfiguration Prüfen und bei Abgleich Migration Durchführen.
+  var %last.systemdat.version $readini(system.dat, version, SystemDatVersion)
+
+  if ($system.dat.version == 0) { return }
+
+  if (%last.systemdat.version != $system.dat.version) {
+    ;;;; Migration Starten:
+    echo -ag $readini(translation.dat, SystemCheck, SystemVersionMismatch)
+  }
+  else {
+    echo -ag $readini(translation.dat, SystemCheck, SystemVersionCurrent)
+  }
 }
