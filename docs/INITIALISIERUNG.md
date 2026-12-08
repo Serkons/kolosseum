@@ -513,3 +513,31 @@ Nutzervorgabe: `!end bat` anstelle des vorgeschlagenen `!stop bat`. Der Befehl l
 10. Temporäre Variablen mittels unset löschen, `%battleis` auf off setzen und `$clear_battle` aufrufen.
 
 Die genaue Schreibweise der Siegesserienvariable, Behandlung eines fehlenden oder unbekannten Ergebnisparameters bei !end bat, Ausgabe und konkrete Implementierung der späteren Spielsysteme bleiben abzustimmen. Die Reihenfolge wird nicht eigenmächtig verändert. Keine Scriptimplementierung oder Laufzeitprüfung.
+
+## Verbindlicher Ablauf für zukünftige Versionsupdates (08.12.2026)
+Die folgenden Regeln sind die aktuell bestätigte Vorgehensweise und präzisieren die ursprünglichen Planungsnotizen in den vorherigen Abschnitten.
+
+### Getrennte Versionsstände
+- `version.ver` ist die zentrale Quelle für beide aktuellen Versionsnummern:
+  - `[versions] Bot`: Version des Kolosseum-Programms.
+  - `[versions] systemdat`: Version der Systemkonfiguration.
+- `system.dat` enthält unter `[version] SystemDatVersion` die Version der Konfigurationsstruktur, die in dieser Installation bereits eingerichtet wurde.
+- `system.dat.default` enthält unter `[version] SystemDatVersion` denselben aktuellen Wert wie `[versions] systemdat` in `version.ver`. So erhalten Neuinstallationen unmittelbar den aktuellen Stand.
+
+### Wann werden Versionsnummern erhöht?
+- Neue Funktionen, Codeänderungen und Fehlerkorrekturen werden durch eine Erhöhung der Programmversion bei der entsprechenden Veröffentlichung kenntlich gemacht.
+- Die Systemdat-Version bleibt bei reinen Codeänderungen unverändert.
+- Die Systemdat-Version wird nur erhöht, wenn sich die Konfigurationsstruktur oder die vorgesehenen Konfigurationseinträge ändern. Das betrifft insbesondere neue, geänderte oder zu entfernende Schlüssel.
+
+### Vorgehen bei einer Änderung an system.dat
+1. Die Systemdat-Version in `version.ver` erhöhen.
+2. `system.dat.default` um die neue bzw. geänderte Standardkonfiguration ergänzen und dessen `SystemDatVersion` auf denselben Wert setzen.
+3. Die Migrationsroutine in `systemaliasses.als` anpassen, damit bestehende Installationen aktualisiert werden.
+4. Bei der Migration fehlende Einträge mit Standardwerten ergänzen. Bereits vorhandene individuelle Einstellungen bleiben erhalten und werden nicht pauschal überschrieben.
+5. Nach erfolgreicher Migration die installierte Version in `system.dat` unter `[version] SystemDatVersion` auf den aktuellen Wert setzen.
+6. Die Aktualisierung mit einer älteren vorhandenen `system.dat` testen.
+
+### Verhalten beim Start
+`system_defaults_check` vergleicht die installierte `SystemDatVersion` mit dem Wert aus `$system.dat.version`, der aus `version.ver` gelesen wird. Nur bei einer Abweichung wird die Migrationsroutine ausgeführt. Stimmen die Versionen überein, ist keine Migration notwendig. Kann die zentrale Systemdat-Version nicht gelesen werden und liefert der Versionshelfer den Fehlerwert `0`, wird die Migration abgebrochen.
+
+**Grundregel:** Die Programmversion beschreibt den Entwicklungsstand des Bots. Die Systemdat-Version beschreibt ausschließlich den Aufbau der Konfiguration. Beide Versionsstände werden unabhängig voneinander gepflegt.
