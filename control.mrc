@@ -68,17 +68,17 @@ on *:START: {
     }
     else { echo -a $readini(translation.dat, startup, SysdatBattleChan) }
 
-    var %botpass $readini(system.dat, n, system, botpass)
+    set %botpass $readini(system.dat, system, botpass)
     if (%botpass == $null) {
       echo -a $readini(translation.dat, startup, BotPassIsMissing)
-      var %botpass $input($readini(translation.dat, startup, BotPassInput), p, $readini(translation.dat, startup, BotPassInputTitle))
+      set %botpass $input($readini(translation.dat, startup, BotPassInput), p, $readini(translation.dat, startup, BotPassInputTitle))
       if (%botpass == $null) { var %botpass none }
       writeini system.dat system BotPass %botpass
-      echo -a $readini(translation.dat, startup, SysdatBotPass)
 
     }
+    echo -a $readini(translation.dat, startup, SysdatBotPass)
 
-    $system_default_check
+    $system_defaults_check
 
   }
   if (%first.run == true) || (%first.run == $null) {
@@ -104,11 +104,59 @@ on *:START: {
 
     if (%bot.admin != $null) {
       writeini system.dat system BotAdmin %bot.admin
-      .auser 100 %bot.admin
       echo -a $readini(translation.dat, startup, SysdatAdmins)
     }
 
+    ; Einrichten des Kampfkanals.
+
+    set %battlechan $input($readini(translation.dat, startup, BattleChanInput), e, $readini(translation.dat, startup, BattleChanInputTitle))
+
+    if (%battlechan != $null) {
+
+      ; Prüfen, ob die Raute am Anfang steht.
+
+      var %channellength $len(%battlechan)
+
+      if (%channellength > 1) && ($left(%battlechan,1) == $chr(35)) {
+        writeini system.dat system BattleChan %battlechan
+        echo -a $readini(translation.dat, startup, SysdatBattleChan)
+      }
+      else {
+        set %battlechan $null
+        echo -a $readini(translation.dat, Warnings, ChannelCharIsInName)
+      }
+    }
+
+    ; Einrichten des Botkennwortes
+
+    set %botpass $input($readini(translation.dat, startup, BotPassInput), p, $readini(translation.dat, startup, BotPassInputTitle))
+
+    if (%botpass == $null) { set %botpass none }
+    writeini system.dat system BotPass %botpass
+    echo -a $readini(translation.dat, startup, SysdatBotPass)
+
+    ;; Prüfen auf systemrelevante Daten:
+    if (%battlechan == $null) { echo -a $readini(translation.dat, Warnings, MissingBattleChan) }
+    if (%bot.name == $null) { echo -a $readini(translation.dat, Warnings, MissingBotName) }
+    if (%bot.admin == $null) { echo -a $readini(translation.dat, Warnings, MissingBotAdmin) }
+
+    if (%bot.admin != $null) && (%bot.name != $null) && (%battlechan != $null) {
+
+      set %first.run false
+      .auser 100 %bot.admin
+
+      $system_defaults_check
+
+    }
 
   }
+  ; Versionsprüfung
+
+  echo -a ***** Der Bot läuft stabil unter Mirc in der version 7.41 *****
+  echo -a Deine Aktuelle Version ist: $version
+
+  if ($version = 6.3) { echo -a $readini(translation.dat, warnings, UnstableVersion) }
+  if ($version > 6.3) && ($version < 7.41) { echo -a $readini(translation.dat, warnings, NotRecommendVersion) }
+  if ($version > 7.41) { echo -a $readini(translation.dat, warnings, NewVersionAsRecommend) }
 
 }

@@ -210,3 +210,12 @@ CurrentScriptFilesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Remote Skripte: $chr(
 CurrentAliasesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Helfer (Aliases): $chr(3) $+ 04 $+ $alias(0) $+ $chr(15)
 SystemVersionCurrent=$chr(3) $+ 03 $+ Die Systemkonfiguration ist aktuell. Version: %last.systemdat.version $+ $chr(15)
 SystemVersionMismatch=$chr(3) $+ 07 $+ Die Systemkonfigurationsversion weicht von der vorgesehenen Version ab. $+ $chr(15)
+
+[Warnings]
+MissingBattleChan=$chr(3) $+ 07 WARNUNG! $+ $chr(3) $+ 03 Der Botkanal fehlt. Stelle sicher das der Schlüssel BattleChan in der System.dat existiert und einen wert hat!
+ChannelCharIsInName=$chr(3) $+ 07 WARNUNG! $+ $chr(3) $+ 03 Der Botkanal ist ungültig die $chr(35) Muss sich am Anfang befinden Bitte korrigiere das.!
+MissingBotName=$chr(3) $+ 07 WARNUNG! $+ $chr(3) $+ 03 Der Botname fehlt für einen Betrieb auf einem Server ist dieser Name erforderlich Setze deswegen in der System.dat den Schlüssel BotName auf den Namen deines Bots.
+MissingBotAdmin=$chr(3) $+ 07 WARNUNG! $+ $chr(3) $+ 03 Der Administrator fehlt. Dieser ist erforderlich um das Skript zu steuern. Setze deswegen den Schlüssel BotAdmin auf den Nicknamen der den Bot Steuern soll.
+UnstableVersion=$chr(3) $+ 07 WARNUNG! $+ $chr(3) $+ 03 Du verwendest Mirc unter der Version 6.3. Es wird Empfohlen auf die Version 7.41 zu Aktualisieren. Es gibt in dieser Version probleme mit $readini und der Techniques.db
+NotRecommendVersion=$chr(3) $+ 07 WARNUNG! $+ $chr(3) $+ 03 Du verwendest eine Nichtempfohlene Version für dieses Script. Einige dinge könnten nicht funktionieren. Bitte Upgrade deinen Clienten.
+NewVersionAsRecommend=$chr(3) $+ 07 WARNUNG! $+ $chr(3) Deine Version ist neuer als die für diesen Bot empfohlene Version. Sie sollte zwar funktionieren, ist aber bisher nicht getestet und könnte daher Auffälligkeiten oder Fehler aufweisen. Falls Probleme auftreten, wird empfohlen, auf Version 7.41 zurückzugehen.
