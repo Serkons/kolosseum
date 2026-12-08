@@ -98,6 +98,17 @@ on *:START: {
       nick %bot.name
     echo -a $readini(translation.dat, startup, SysdatBotName)  }
 
+    ; Bot-Owner festlegen
+
+    set %bot.admin $input($readini(translation.dat, startup, BotAdminInput), e, $readini(translation.dat, startup, BotAdminInputTitle))
+
+    if (%bot.admin != $null) {
+      writeini system.dat system BotAdmin %bot.admin
+      .auser 100 %bot.admin
+      echo -a $readini(translation.dat, startup, SysdatAdmins)
+    }
+
+
   }
 
 }
