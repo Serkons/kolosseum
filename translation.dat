@@ -201,6 +201,9 @@ BotPassInput=Bitte gib hier das Botkennwort ein womit sich der Bot später Anmel
 BotPassInputTitle=Kolosseum - BotPasswort
 SysdatBotPass=$chr(3) $+ 10 $+ Das Botkennwort ist derzeit: $chr(3) $+ 03 $+ $iif(%botpass == none,nicht festgelegt, festgelegt!) $+ $chr(15)
 ModuleLoaded=$chr(3) $+ 03 $+ Das Modul %module wurde erfolgreich geladen. $+ $chr(15)
+FirstRunWelcome1=Willkommen bei Kolosseum $battle.version
+FirstRunWelcome2=Dies ist der erste Start des Bots. Die Systemkonfiguration wurde noch nicht eingerichtet.
+FirstRunWelcome3=Ich begleite dich jetzt Schritt für Schritt durch die Ersteinrichtung. Bitte folge den jeweiligen Eingabeaufforderungen.
 
 [SystemCheck]
 CurrentScriptFilesLoaded=$chr(3) $+ 03 $+ Aktuell geladene Remote Skripte: $chr(3) $+ 04 $+ $script(0) $+ $chr(15)

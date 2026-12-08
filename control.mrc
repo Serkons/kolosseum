@@ -17,7 +17,6 @@ on *:START: {
     /load -a $systemhelper
   }
 
-  echo -a $readini(translation.dat, startup, WelcomeMessage)
   titlebar $readini(translation.dat, startup, TitleBar)
 
   ; Systemkonfiguration prüfen und gegebenfalls erstellen
@@ -38,6 +37,7 @@ on *:START: {
 
   }
   if (%first.run == false) {
+    echo -a $readini(translation.dat, startup, WelcomeMessage)
     set %bot.admin $readini(system.dat, system, BotAdmin)
     if (%bot.admin == $null) { echo -a $readini(translation.dat, errors, BotAdminIsMissing)
       set %bot.admin $input($readini(translation.dat, startup, BotAdminInput), e, $readini(translation.dat, startup, BotAdminInputTitle))
@@ -78,7 +78,26 @@ on *:START: {
 
     }
 
-    ;;$system_default_check
+    $system_default_check
 
   }
+  if (%first.run == true) || (%first.run == $null) {
+
+
+    ; Begrüßung zur Ersteinrichtung
+    echo -a $readini(translation.dat, startup, FirstRunWelcome1)
+    echo -a $readini(translation.dat, startup, FirstRunWelcome2)
+    echo -a $readini(translation.dat, startup, FirstRunWelcome3)
+
+    ; Bot-Namen festlegen
+
+    set %bot.name $input($readini(translation.dat, startup, BotNameInput), e, $readini(translation.dat, startup, BotNameInputTitle))
+
+    if (%bot.name != $null) {
+      writeini system.dat system BotName %bot.name
+      nick %bot.name
+    echo -a $readini(translation.dat, startup, SysdatBotName)  }
+
+  }
+
 }

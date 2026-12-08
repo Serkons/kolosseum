@@ -28,17 +28,17 @@ system_defaults_check {
 
   ; Verzeichnisvariablen initialisieren
 
-  if (%player_folder == $null) { set %player_folder $readini(system.dat, system, CharacterFolder) $+ \ }
-  if (%boss_folder == $null) { set %boss_folder $readini(system.dat, system, BossFolder) $+ \ }
-  if (%monster_folder == $null) { set %monster_folder $readini(system.dat, system, MonsterFolder) $+ \ }
-  if (%npc_folder == $null) { set %npc_folder $readini(system.dat, system, NPCFolder) $+ \ }
-  if (%summon_folder == $null) { set %summon_folder $readini(system.dat, system, SummonsFolder) $+ \ }
-  if (%dungeon_folder == $null) { set %dungeon_folder $readini(system.dat, system, DungeonFolder) $+ \ }
-  if (%db_folder == $null) { set %db_folder $readini(system.dat, system, DBFolder) $+ \ }
-  if (%list_folder == $null) { set %list_folder $readini(system.dat, system, listFolder) $+ \ }
-  if (%text_folder == $null) { set %text_folder $readini(system.dat, system, TextFolder) $+ \ }
-  if (%help_folder == $null) { set %help_folder $readini(system.dat, system, HelpFolder) $+ \ }
-  if (%documentation_folder == $null) { set %documentation_folder $readini(system.dat, system, DocumentationsFolder) $+ \ }
+  if (%player_folder == $null) { set %player_folder Characters\ }
+  if (%boss_folder == $null) { set %boss_folder Bosses\ }
+  if (%monster_folder == $null) { set %monster_folder monsters\ }
+  if (%npc_folder == $null) { set %npc_folder npcs\ }
+  if (%summon_folder == $null) { set %summon_folder summons\ }
+  if (%dungeon_folder == $null) { set %dungeon_folder Dungeons\ }
+  if (%db_folder == $null) { set %db_folder dbs\ }
+  if (%list_folder == $null) { set %list_folder lst\ }
+  if (%text_folder == $null) { set %text_folder txts\ }
+  if (%help_folder == $null) { set %help_folder help-files\ }
+  if (%documentation_folder == $null) { set %documentation_folder documentation\ }
 
   ; Unterverzeichnisse
 
@@ -83,7 +83,7 @@ system_defaults_check {
 
     } 
     else {
-      echo -a $readini(translation.dat, errors, ModuleMissin)
+      echo -a $readini(translation.dat, errors, ModuleMissing)
     }
     inc %i
   }
@@ -96,8 +96,30 @@ system_defaults_check {
   if ($system.dat.version == 0) { return }
 
   if (%last.systemdat.version != $system.dat.version) {
-    ;;;; Migration Starten:
+
+    ; Migration starten
+
     echo -ag $readini(translation.dat, SystemCheck, SystemVersionMismatch)
+
+    ; Allgemeine Systemeinstellungen
+
+    if ($readini(system.dat, system, AutomatedBattleSystem) = $null) { writeini system.dat system AutomatedBattleSystem on }
+    if ($readini(system.dat, system, TimeBetweenBattles) = $null) { writeini system.dat system TimeBetweenBattles 120 }
+    if ($readini(system.dat, system, TimeToEnter) = $null) { writeini system.dat system TimeToEnter 120 }
+    if ($readini(system.dat, system, EnableDNSCheck) = $null) { writeini system.dat system EnableDNSCheck true }
+    if ($readini(system.dat, system, MaxCharacters) = $null) { writeini system.dat system MaxCharacters 2 }
+    if ($readini(system.dat, system, EnableAutoZap) = $null) { writeini system.dat system EnableAutoZap true }
+    if ($readini(system.dat, system, AutoZapDays) = $null) { writeini system.dat system AutoZapDays 180 }
+
+    ; Sicherheitseinstellungen
+
+    if ($readini(system.dat, security, MaxLoginAttempts) = $null) { writeini system.dat security MaxLoginAttempts 5 }
+    if ($readini(system.dat, security, LoginPenaltyStage1) = $null) { writeini system.dat security LoginPenaltyStage1 300 }
+    if ($readini(system.dat, security, LoginPenaltyStage2) = $null) { writeini system.dat security LoginPenaltyStage2 14400 }
+
+    ; Systemkonfigurationsversion aktualisieren
+
+    writeini system.dat version SystemDatVersion $system.dat.version
   }
   else {
     echo -ag $readini(translation.dat, SystemCheck, SystemVersionCurrent)
