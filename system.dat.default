@@ -8,17 +8,6 @@ EnableAutoZap=true
 AutoZapDays=180
 BotAdmin=
 BattleChan=
-CharacterFolder=Characters
-BossFolder=Bosses
-MonsterFolder=monsters
-NPCFolder=npcs
-SummonsFolder=summons
-DungeonFolder=Dungeons
-DBFolder=dbs
-listFolder=lst
-TextFolder=txts
-HelpFolder=help-files
-DocumentationsFolder=documentation
 
 [security]
 MaxLoginAttempts=5

@@ -72,7 +72,7 @@ on *:START: {
     if (%botpass == $null) {
       echo -a $readini(translation.dat, startup, BotPassIsMissing)
       set %botpass $input($readini(translation.dat, startup, BotPassInput), p, $readini(translation.dat, startup, BotPassInputTitle))
-      if (%botpass == $null) { var %botpass none }
+      if (%botpass == $null) { set %botpass none }
       writeini system.dat system BotPass %botpass
 
     }
