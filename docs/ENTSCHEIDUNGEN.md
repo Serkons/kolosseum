@@ -29,3 +29,26 @@
 - Nach erfolgreicher Migration wird `[version] SystemDatVersion` in der installierten `system.dat` auf die aktuelle Version aus `version.ver` gesetzt. Ist die installierte Version bereits aktuell, ist keine Konfigurationsmigration erforderlich.
 - Für neue Installationen müssen `version.ver` und `system.dat.default` zueinander passen. Die Versionsnummern werden nicht unabhängig voneinander an mehreren Stellen gepflegt.
 - Vor jeder Veröffentlichung wird geprüft, ob eine Codeänderung nur die Programmversion oder zusätzlich die Systemdat-Version betrifft. Änderungen an der Konfigurationsstruktur werden mit einer Migration für bestehende Installationen getestet.
+
+## 09.12.2026 – Separates Administrator-Login als Sicherheitsvoraussetzung
+Die bisherige automatische Vergabe administrativer Zugriffsrechte allein anhand eines Nicknames aus `%bot.admin` wird verworfen. Ein IRC-Nickname ist kein ausreichender Identitätsnachweis: Ein fremder Nutzer könnte bei abwesendem Administrator dessen nicht geschützten Nickname übernehmen und durch einen Kanalbeitritt sonst unberechtigt Administratorrechte erhalten.
+
+Verbindliche neue Architekturentscheidung:
+- `%bot.admin` bleibt als Zulassungsliste bestehen. Ein Nickname auf dieser Liste ist eine notwendige, aber ausdrücklich keine hinreichende Voraussetzung für administrative Rechte.
+- Administratorrechte werden ausschließlich nach einem erfolgreichen separaten Administrator-Login vergeben.
+- Für den Login müssen alle Prüfungen erfolgreich sein: aktueller Nickname steht in `%bot.admin`, ein dazugehöriges Administratorkonto ist vorhanden und das zugehörige Kennwort wird korrekt nachgewiesen.
+- Ein Nutzer ohne passenden Eintrag in `%bot.admin` oder ohne angelegtes Administratorkonto kann sich nicht als Administrator anmelden. Ein Nickname allein darf kein Administratorkonto erzeugen oder ersetzen.
+- Nach erfolgreicher Anmeldung erhält der Administrator vorläufig Zugriffslevel 50. Level 100 bleibt der bestehenden, ausschließlich manuell vergebenen internen To-do-Verwaltung vorbehalten.
+- Die Administratoranmeldung gilt nur für die aktuelle IRC-Verbindung. Bei Disconnect, Verbindungsabbruch, Bot-Neustart und Nicknamewechsel wird die aktive Administratorberechtigung zurückgesetzt. Nach einem Nicknamewechsel ist eine erneute Anmeldung erforderlich, sofern der neue Nickname ebenfalls in `%bot.admin` steht und dem Administratorkonto zugeordnet ist.
+- Ein Kanalbeitritt allein (`ON JOIN`) darf keine Administratorrechte vergeben. Kanalereignisse können höchstens zur Erkennung bzw. Überwachung verwendet werden.
+- Administrative Befehle müssen eine gültige aktive Administratorberechtigung voraussetzen. Die bloße Anwesenheit im Kanal oder ein Standardzugriffslevel von mIRC stellt keine Anmeldung dar.
+- NickServ kann einen zusätzlichen Schutz für IRC-Nicknames bieten, ist aber keine Voraussetzung und ersetzt das Kolosseum-Administrator-Login nicht.
+
+Sicherheits- und Speichergrundsätze:
+- Administratorkennwörter dürfen niemals im Klartext in GitHub, im Quellcode, in öffentlichen Konfigurationsdateien oder in Logs gespeichert werden.
+- Es werden nur geeignete, gesalzene Kennworthashes gespeichert. Das konkrete Hashverfahren und die technische Umsetzung werden vor der Implementierung festgelegt.
+- Persistente Administrator-Kontodaten werden außerhalb des GitHub-Repositories auf dem Betreiber-System gespeichert. Eine zur Laufzeit verwendete Hash-Tabelle kann daraus im Arbeitsspeicher aufgebaut werden; sie ist nicht selbst der dauerhafte Speicher.
+- Kontenerstellung, Zuordnung zur Administratorliste, Kennwortänderung, Fehlversuche und Schutz gegen wiederholtes Raten werden vor der Implementierung gesondert spezifiziert.
+
+Diese Entscheidung ersetzt alle früheren Planungen, nach denen `ON JOIN` oder ein Nicknamewechsel allein anhand von `%bot.admin` Level 50 vergeben bzw. erhalten sollte. Das bisherige automatische Administratorverfahren wird nicht implementiert. Das separate Administrator-Login ist zunächst eine Architekturentscheidung; es ist noch nicht implementiert oder praktisch getestet.
+
