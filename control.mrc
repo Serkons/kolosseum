@@ -56,7 +56,7 @@ on *:START: {
       writeini system.dat system BotName %bot.name
       echo -a $readini(translation.dat, StartUp, SysdatBotName)
     }
-    else { echo -a $readini(translation.dat, StartUp, SysdatBotName) }
+    else { echo -a $readini(translation.dat, StartUp, SysdatBotName) | /mnick %bot.name }
 
     set %battlechan $readini(system.dat, system, BattleChan)
     if (%battlechan == $null) {
@@ -161,4 +161,35 @@ on *:START: {
 
   $license_check
 
+}
+
+on *:CONNECT: {
+  if ($me == %bot.name) {
+    $identifytonickserv
+    .timerJoin 1 2 join %battlechan
+  }
+  else {
+    set %bot.connectnick $me
+    var %bot.pass $readini(system.dat, system, botpass)
+
+    if (%bot.pass != $null) && (%bot.pass != none) {
+      .msg NickServ GHOST %bot.name %bot.pass
+      .timerNick 1 3 nick %bot.name
+    }
+    else {
+      nick %bot.name
+    }
+  }
+}
+
+on *:DISCONNECT: {
+  .timerJoin off
+  .timerNick off
+  unset %bot.connectnick
+}
+
+on 3:NICK: {
+  .auser 1 $nick
+  mode %battlechan -v $newnick
+  .flush 1
 }

@@ -162,3 +162,12 @@ license_check {
     }
   }
 }
+
+;;;;;;;;;;;;;;;;;;;
+; NickServ Identify
+;;;;;;;;;;;;;;;;;;;
+
+identifytonickserv {
+  var %bot.pass $readini(system.dat, system, botpass)
+  if (%bot.pass != $null) && (%bot.pass != none) { /.msg nickserv identify %bot.pass }
+}
