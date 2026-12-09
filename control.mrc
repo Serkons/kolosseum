@@ -159,4 +159,6 @@ on *:START: {
   if ($version > 6.3) && ($version < 7.41) { echo -a $readini(translation.dat, warnings, NotRecommendVersion) }
   if ($version > 7.41) { echo -a $readini(translation.dat, warnings, NewVersionAsRecommend) }
 
+  $license_check
+
 }

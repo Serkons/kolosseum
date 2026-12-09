@@ -125,3 +125,40 @@ system_defaults_check {
     echo -ag $readini(translation.dat, SystemCheck, SystemVersionCurrent)
   }
 }
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Copyright-Integritätsprüfung
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+license_check {
+
+  ; Copyright-Text in codierter Form
+
+  var %copyright M2V]L;W-S975M($ES="!E:6X@<W1R871E9VES8VAE<B!R;VQL96YB87-I97)TM97(@2V%M<&9S:6UU;&%T;W(N($5N='=I8VME;'0@=F]N(%-E<FMO;G,@06MAM(")296[#J2(@+2!/<&5N4V]U<F-E($=I=&AU8CH@:'1T<',Z+R]G:71H=6(N58V]M+U-E<FMO;G,O:V]L;W-S975M````
+
+  ; Erwarteter SHA-256-Prüfwert
+
+  var %copyright.hash d37e97c9629389b060007731a74f48f3ab4d603a64d4a9c9fdb4cf3bcba92e39
+
+  ; Prüfen, ob die Key-Datei existiert
+
+  if (!$exists(key)) {
+    write -c key %copyright
+  }
+
+  ; Inhalt der Key-Datei überprüfen
+
+  if ($sha256($read(key,n,1)) != %copyright.hash) {
+
+    ; Ursprünglichen Inhalt wiederherstellen
+
+    write -c key %copyright
+
+    ; Wiederherstellung erneut überprüfen
+
+    if ($sha256($read(key,n,1)) != %copyright.hash) {
+      return
+    }
+  }
+}
