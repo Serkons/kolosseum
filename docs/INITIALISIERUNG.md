@@ -14,13 +14,13 @@ Die NickServ-Identifizierung erfolgt beim ON CONNECT unabhängig von der Nicknam
 ## Verbindliche Ablaufvorgabe für ON CONNECT
 Vom Nutzer bestätigter Ablauf für die Verarbeitung einer bereits durch mIRC hergestellten IRC-Verbindung:
 
-1. Beim ON CONNECT wird zunächst `$identifytonickserv` aufgerufen. Der Helfer arbeitet unabhängig im Hintergrund und sendet nur dann eine IDENTIFY-Nachricht, wenn BotPass gültig vorhanden ist.
-2. Kolosseum vergleicht den aktuellen Nickname `$me` mit dem in `%bot.name` gespeicherten gewünschten Nickname.
-3. Stimmen beide überein, ist die Nickname-Prüfung abgeschlossen. Der Kanalbeitritt wird für zwei Sekunden später vorbereitet.
+1. Kolosseum vergleicht beim ON CONNECT den aktuellen Nickname `$me` mit dem in `%bot.name` gespeicherten gewünschten Nickname.
+2. Sobald der gewünschte Nickname tatsächlich aktiv ist, wird `$identifytonickserv` aufgerufen. Der Helfer arbeitet unabhängig vom Join-Aufschub und sendet nur dann eine IDENTIFY-Nachricht, wenn BotPass gültig vorhanden ist.
+3. Stimmen beide überein, ist die Nickname-Prüfung abgeschlossen. `$identifytonickserv` wird aufgerufen und der Kanalbeitritt für zwei Sekunden später vorbereitet.
 4. Stimmen sie nicht überein, wird der gewünschte Nickname angefordert:
    - Mit gültigem BotPass wird NickServ zunächst per GHOST aufgefordert, eine möglicherweise bestehende Sitzung des gewünschten Nicknames freizugeben. Drei Sekunden später wird der Nickname-Wechsel angefordert.
    - Ohne gültiges BotPass wird der gewünschte Nickname direkt angefordert.
-5. Nach einer Nickname-Anforderung wartet Kolosseum auf die tatsächliche Bestätigung des Servers. Erst wenn `$me == %bot.name` gilt, ist die Nickname-Prüfung erfolgreich und der zweisekündige Join-Aufschub darf beginnen.
+5. Nach einer Nickname-Anforderung wartet Kolosseum auf die tatsächliche Bestätigung des Servers. Erst wenn `$me == %bot.name` gilt, ist die Nickname-Prüfung erfolgreich. Dann wird `$identifytonickserv` aufgerufen und der zweisekündige Join-Aufschub darf beginnen.
 6. Solange `$me != %bot.name` gilt, bleibt der Kanalbeitritt gesperrt. Eine bloße Nickname-Anforderung gilt nicht als erfolgreiche Änderung.
 
 Der automatische Join erfolgt somit immer erst nach erfolgreicher Nickname-Prüfung und anschließendem Aufschub von zwei Sekunden. Der Join darf nicht durch einen unbedingten Timer direkt beim CONNECT ausgelöst werden. Die konkrete Event- und Timer-Syntax wird im Codeentwurf separat geprüft. Noch keine Scriptimplementierung oder Laufzeitprüfung.
