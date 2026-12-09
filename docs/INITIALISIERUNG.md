@@ -9,21 +9,22 @@ Bestätigt: Die Datei `key` im Hauptverzeichnis enthält einen kodierten Urheber
 ## Verbindliche Handhabung von BotPass
 Das ursprüngliche START-Snippet sieht ein optionales NickServ-Kennwort vor. Bei fehlendem oder leerem BotPass wird das Kennwort interaktiv abgefragt. Bleibt die Eingabe leer, wird `none` gespeichert; beim nächsten Start erfolgt deshalb keine erneute Abfrage. Der Schreibfehler `%bosspass` ist zu `%botpass` zu korrigieren. Das Kennwort darf nicht in Klartext-Statusmeldungen ausgegeben werden.
 
-Die NickServ-Identifizierung erfolgt beim ON CONNECT unabhängig von der Nickname-Prüfung im Hintergrund über `$identifytonickserv`. Der Helfer prüft selbst, ob BotPass weder leer noch `none` ist. Eine fehlende Kennwortangabe verhindert daher nicht den Versuch, den gewünschten Nickname direkt anzunehmen. GHOST wird ausschließlich bei abweichendem aktuellem Nickname und vorhandenem gültigem BotPass angefordert.
+Die Nickname-Festlegung erfolgt bereits beim ON START: Nachdem `%bot.name` aus `system.dat` gelesen und bestätigt wurde, setzt `/mnick %bot.name` den gewünschten Nickname als mIRC-Hauptnickname. BotPass bleibt optional. Bei leerer Eingabe wird `none` gespeichert. Die NickServ-Identifizierung erfolgt beim ON CONNECT über `$identifytonickserv`; der Helfer prüft selbst, ob BotPass weder leer noch `none` ist, und sendet nur bei gültigem Passwort eine IDENTIFY-Nachricht. Für den bestätigten Startablauf ist kein GHOST-Verfahren erforderlich.
 
-## Verbindliche Ablaufvorgabe für ON CONNECT
-Vom Nutzer bestätigter Ablauf für die Verarbeitung einer bereits durch mIRC hergestellten IRC-Verbindung:
+## Verbindliche Code-Vorgabe für ON CONNECT
+Vom Nutzer bestätigter und praktisch getesteter Ablauf für die Verarbeitung einer durch mIRC hergestellten IRC-Verbindung:
 
-1. Kolosseum vergleicht beim ON CONNECT den aktuellen Nickname `$me` mit dem in `%bot.name` gespeicherten gewünschten Nickname.
-2. Sobald der gewünschte Nickname tatsächlich aktiv ist, wird `$identifytonickserv` aufgerufen. Der Helfer arbeitet unabhängig vom Join-Aufschub und sendet nur dann eine IDENTIFY-Nachricht, wenn BotPass gültig vorhanden ist.
-3. Stimmen beide überein, ist die Nickname-Prüfung abgeschlossen. `$identifytonickserv` wird aufgerufen und der Kanalbeitritt für zwei Sekunden später vorbereitet.
-4. Stimmen sie nicht überein, wird der gewünschte Nickname angefordert:
-   - Mit gültigem BotPass wird NickServ zunächst per GHOST aufgefordert, eine möglicherweise bestehende Sitzung des gewünschten Nicknames freizugeben. Drei Sekunden später wird der Nickname-Wechsel angefordert.
-   - Ohne gültiges BotPass wird der gewünschte Nickname direkt angefordert.
-5. Nach einer Nickname-Anforderung wartet Kolosseum auf die tatsächliche Bestätigung des Servers. Erst wenn `$me == %bot.name` gilt, ist die Nickname-Prüfung erfolgreich. Dann wird `$identifytonickserv` aufgerufen und der zweisekündige Join-Aufschub darf beginnen.
-6. Solange `$me != %bot.name` gilt, bleibt der Kanalbeitritt gesperrt. Eine bloße Nickname-Anforderung gilt nicht als erfolgreiche Änderung.
+1. Bereits beim ON START wird der gewünschte Nickname aus `%bot.name` übernommen und mit `/mnick %bot.name` als mIRC-Hauptnickname festgelegt.
+2. Beim ON CONNECT vergleicht Kolosseum den aktuellen Nickname `$me` mit dem gewünschten Nickname `%bot.name`.
+3. Stimmen beide überein, wird `$identifytonickserv` aufgerufen. Der Helfer prüft eigenständig den in `system.dat` gespeicherten BotPass und sendet nur dann eine IDENTIFY-Nachricht an NickServ, wenn ein gültiges Passwort vorhanden ist.
+4. Anschließend wird der automatische Kanalbeitritt mit einem Aufschub von zwei Sekunden vorbereitet. Beigetreten wird dem in `%battlechan` gespeicherten Kanal.
+5. Stimmen `$me` und `%bot.name` nicht überein, wird der automatische Kanalbeitritt nicht ausgelöst.
 
-Der automatische Join erfolgt somit immer erst nach erfolgreicher Nickname-Prüfung und anschließendem Aufschub von zwei Sekunden. Der Join darf nicht durch einen unbedingten Timer direkt beim CONNECT ausgelöst werden. Die konkrete Event- und Timer-Syntax wird im Codeentwurf separat geprüft. Noch keine Scriptimplementierung oder Laufzeitprüfung.
+Die Nickname-Festlegung erfolgt somit bereits beim START. Das ON-CONNECT-Event übernimmt nur noch die Prüfung des Nicknames, die NickServ-Identifizierung und die Vorbereitung des verzögerten Kanalbeitritts. Ein GHOST-Verfahren oder eine nachträgliche Nickname-Korrektur beim CONNECT ist für diesen Ablauf nicht mehr vorgesehen.
+
+**Praktische Tests:** Die Nickname-Festlegung beim START, der automatische Beitritt zum konfigurierten Kanal nach zwei Sekunden und die NickServ-Identifizierung mit gültigem BotPass wurden erfolgreich getestet.
+
+Der zusätzliche `ON NICK`-Event für die spätere Verwaltung von Zugriffsleveln ist davon unabhängig. Die vorgesehene Definition `on 3:NICK:` bleibt eine separate Funktion und ist noch nicht praktisch getestet.
 
 ## System-Defaults-Helfer
 `$system_defaults_check` in `systemaliasses.als` initialisiert beim Start fehlende Verzeichnisvariablen anhand der Werte aus `system.dat` sowie fehlende Kampfvariablen (`%battleis=off`, `%battleisopen=off`). Bereits gesetzte Variablen bleiben nach Nutzervorgabe bestehen. Anschließend werden die benötigten MRC- und ALS-Module geladen. `control.mrc` und der aktuell ausführende Helfer bzw. dessen Aliasdatei dürfen nicht erneut geladen werden. Die bereitgestellte historische Modulliste dient als Referenz; Abweichungen zur verbindlichen neuen Modul- und Verzeichnisstruktur müssen vor Implementierung abgestimmt werden. Insbesondere muss der Helfer vor seinem ersten Aufruf verfügbar sein.
