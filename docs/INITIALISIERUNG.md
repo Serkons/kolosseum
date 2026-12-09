@@ -547,3 +547,22 @@ Die folgenden Regeln sind die aktuell bestätigte Vorgehensweise und präzisiere
 `system_defaults_check` vergleicht die installierte `SystemDatVersion` mit dem Wert aus `$system.dat.version`, der aus `version.ver` gelesen wird. Nur bei einer Abweichung wird die Migrationsroutine ausgeführt. Stimmen die Versionen überein, ist keine Migration notwendig. Kann die zentrale Systemdat-Version nicht gelesen werden und liefert der Versionshelfer den Fehlerwert `0`, wird die Migration abgebrochen.
 
 **Grundregel:** Die Programmversion beschreibt den Entwicklungsstand des Bots. Die Systemdat-Version beschreibt ausschließlich den Aufbau der Konfiguration. Beide Versionsstände werden unabhängig voneinander gepflegt.
+
+## Verbindliches Sicherheitskonzept: separates Administrator-Login (09.12.2026)
+Diese Festlegung hat Vorrang vor früheren ON-JOIN- und ON-NICK-Notizen zur automatischen Administratorberechtigung.
+
+Die Administratorliste `%bot.admin` bleibt erhalten, wird aber ausschließlich als Zulassungsliste verwendet. Ein Nickname auf dieser Liste erhält weder beim Betreten des Kanals noch durch einen Nicknamewechsel automatisch Level 50.
+
+Administrative Rechte werden erst nach erfolgreichem separatem Administrator-Login vergeben. Dafür müssen gleichzeitig gelten:
+1. Der aktuelle IRC-Nickname steht in `%bot.admin`.
+2. Für diesen Nickname ist ein Administratorkonto eingerichtet und zugeordnet.
+3. Das zugehörige Kennwort wird korrekt geprüft.
+
+Nach erfolgreichem Login erhält das Konto vorläufig Level 50. Level 100 bleibt der bestehenden internen To-do-Verwaltung vorbehalten und wird weiterhin ausschließlich manuell vergeben. Ein Nickname ohne passende Zulassung und ohne Administratorkonto kann sich nicht selbst registrieren oder Administratorrechte erlangen.
+
+Die Anmeldung gilt nur für die aktuelle IRC-Verbindung. Bei Disconnect, Verbindungsabbruch, Bot-Neustart oder Nicknamewechsel wird die aktive Administratorberechtigung aufgehoben. Nach einem Nickwechsel ist eine erneute Anmeldung erforderlich; sie ist nur möglich, wenn der neue Nickname ebenfalls in `%bot.admin` steht und dem Administratorkonto zugeordnet ist. `ON JOIN` darf keine Administratorrechte mehr vergeben. NickServ bleibt ein optionaler zusätzlicher Schutz und ersetzt diese Prüfung nicht.
+
+Administratorkennwörter werden nicht im Klartext gespeichert. Vorgesehen sind gesalzene Kennworthashes in einem persistenten Speicher außerhalb des GitHub-Repositories. Eine Laufzeit-Hash-Tabelle kann die Daten aus diesem lokalen Speicher laden, ist aber nicht der dauerhafte Speicher. Das konkrete Hashverfahren, Kontenverwaltung, Kennwortänderung, Schutz vor Login-Raten und die genaue Speichertechnik sind noch offen und werden vor der Implementierung festgelegt. Zugangsdaten und Kennworthashes dürfen nicht in Logs oder im öffentlichen Quellcode erscheinen.
+
+Diese Vorgabe ersetzt insbesondere die früheren ON-NICK-Notizen zur automatischen Erteilung oder Beibehaltung von Level 50 anhand der Administratorliste. Das neue Login-System ist beschlossen, aber noch nicht implementiert oder getestet.
+
